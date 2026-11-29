@@ -35,3 +35,27 @@
 .ab .out div { background: var(--soft); border-radius: 8px; padding: 10px 12px; }
 .ab .out b { display: block; font-size: 1.3rem; font-variant-numeric: tabular-nums; }
 .ab .out span { font-size: .78rem; color: var(--ink-2); }
+
+/* Classical ML interactive widgets */
+.widget{--bg:var(--md-default-bg-color);--text-primary:var(--md-default-fg-color);--text-secondary:var(--md-default-fg-color--light);--border:var(--md-default-fg-color--lightest);--bg-neutral:var(--md-code-bg-color);--radius:8px;
+  border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin:1.2rem 0;background:var(--bg);font-size:.75rem}
+.widget .controls{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-bottom:10px;color:var(--text-secondary)}
+.widget .controls label{display:flex;align-items:center;gap:6px}
+.widget .val{min-width:30px;color:var(--text-primary)}
+.widget .legend{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:8px;font-size:.7rem;color:var(--text-secondary)}
+.widget .legend span{display:flex;align-items:center;gap:4px}
+.widget .legend i{display:inline-block;width:10px;height:10px;border-radius:2px}
+.widget .legend i.dot{border-radius:50%}
+.widget .chartbox{position:relative;width:100%}
+.widget canvas{max-width:100%}
+.widget .metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:10px}
+.widget .metrics div{background:var(--bg-neutral);border-radius:var(--radius);padding:10px 12px}
+.widget .metrics span{display:block;font-size:.65rem;color:var(--text-secondary)}
+.widget .metrics b{font-size:1rem;font-weight:500}
+.widget .wnote{font-size:.7rem;color:var(--text-secondary);margin:8px 0 0}
+.widget .res{background:var(--bg-neutral);border-radius:var(--radius);padding:12px 14px;margin:6px 0 10px}
+.widget .tb{width:100%;border-collapse:collapse;font-size:.7rem}
+.widget .tb th,.widget .tb td{border:1px solid var(--border);padding:4px 8px;text-align:left}
+.widget .tb th{color:var(--text-secondary);font-weight:500}
+.widget button{font:inherit;padding:4px 12px;border:1px solid var(--border);border-radius:var(--radius);background:transparent;color:var(--text-primary);cursor:pointer}
+.widget button:hover{background:var(--bg-neutral)}

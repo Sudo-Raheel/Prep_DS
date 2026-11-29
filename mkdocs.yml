@@ -20,6 +20,14 @@ nav:
       - AUC & ROC: classification/auc.md
       - Naive Bayes for fraud: classification/naive-bayes.md
       - Q&A: classification/qa.md
+  - Classical ML algorithms:
+      - Overview: classical-ml/index.md
+      - Logistic regression: classical-ml/logistic-regression.md
+      - Support vector machines: classical-ml/svm.md
+      - Naive Bayes: classical-ml/naive-bayes.md
+      - k-Nearest Neighbors: classical-ml/knn.md
+      - Decision trees: classical-ml/decision-trees.md
+      - Cross-model comparison: classical-ml/comparison.md
   - Statistical inference:
       - p-values and tests:
           - Overview: statistical-inference/p-value/index.md
@@ -49,7 +57,11 @@ markdown_extensions:
   - def_list
   - pymdownx.details
   - pymdownx.arithmatex: {generic: true}
-  - pymdownx.superfences
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
   - pymdownx.tilde
   - pymdownx.tasklist: {custom_checkbox: true}
   - tables
@@ -60,3 +72,5 @@ extra_javascript:
   - javascripts/mathjax.js
   - https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.min.js
   - javascripts/ab-testing.js
+  - https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js
+  - javascripts/classic-ml.js
