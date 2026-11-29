@@ -31,6 +31,7 @@ nav:
           - Wilcoxon signed-rank: statistical-inference/p-value/wilcoxon.md
           - Chi-square independence: statistical-inference/p-value/chi-square.md
           - One-way ANOVA: statistical-inference/p-value/anova.md
+      - A/B testing: statistical-inference/ab-testing.md
       - Q&A: statistical-inference/qa.md
   - Probability:
       - First-step expectation: probability/expectation-first-step.md
@@ -49,6 +50,7 @@ markdown_extensions:
   - pymdownx.details
   - pymdownx.arithmatex: {generic: true}
   - pymdownx.superfences
+  - pymdownx.tilde
   - pymdownx.tasklist: {custom_checkbox: true}
   - tables
   - toc: {permalink: true}
@@ -57,3 +59,4 @@ extra_css:
 extra_javascript:
   - javascripts/mathjax.js
   - https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.min.js
+  - javascripts/ab-testing.js

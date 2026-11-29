@@ -2,3 +2,36 @@
 .md-typeset .admonition, .md-typeset details { font-size: inherit; }
 .md-typeset .admonition-title, .md-typeset summary { font-weight: 600; }
 .md-typeset img { display: block; margin: 1em auto; background: #fff; border-radius: 4px; }
+
+/* A/B testing page: live figures and calculator, colours mapped to the site theme */
+.ab {
+  --ink: var(--md-default-fg-color); --ink-2: var(--md-default-fg-color--light);
+  --card: var(--md-default-bg-color); --bg: var(--md-default-bg-color);
+  --line: var(--md-default-fg-color--lightest); --soft: var(--md-code-bg-color);
+  --accent: var(--md-primary-fg-color);
+  --c-h0: #7c7b74; --c-help: #1D9E75; --c-hurt: #D85A30; --c-alpha: #E24B4A; --c-weak: #BA7517; --c-warn: #EF9F27;
+}
+[data-md-color-scheme="slate"] .ab {
+  --c-h0: #9a998f; --c-help: #2fbf8f; --c-hurt: #ef7a4e; --c-alpha: #ec6665; --c-weak: #d89a3a; --c-warn: #f0a93a;
+}
+.md-typeset .ab figure { display: block; width: auto; max-width: 100%; margin: 1.2em 0; background: var(--card);
+  border: 1px solid var(--line); border-radius: 10px; padding: 12px 12px 8px; }
+.ab figure svg { display: block; width: 100%; max-width: 560px; margin: 0 auto; height: auto; }
+.md-typeset .ab figcaption { font-size: .85rem; color: var(--ink-2); margin: 8px 0 0; max-width: none; font-style: normal; }
+.ab .tp { fill: var(--ink); } .ab .ts { fill: var(--ink-2); }
+.ab .key { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: .8rem; color: var(--ink-2); margin-top: 6px; }
+.ab .key span { display: inline-flex; align-items: center; gap: 6px; }
+.ab .key i { width: 12px; height: 12px; border-radius: 2px; display: inline-block; }
+.ab .row { display: flex; flex-wrap: wrap; gap: 8px; }
+.ab button { font: inherit; font-size: .8rem; background: var(--card); color: var(--ink); border: 1px solid var(--line);
+  border-radius: 8px; padding: 5px 11px; cursor: pointer; }
+.ab button:hover { border-color: var(--accent); }
+.ab button[aria-pressed="true"] { border-color: var(--accent); background: var(--soft); font-weight: 600; }
+.ab .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px 18px; margin: 14px 0; }
+.ab .ctl, .ab .out { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 10px 0; }
+.ab .ctl label { display: flex; flex-direction: column; font-size: .8rem; color: var(--ink-2); gap: 3px; }
+.ab input[type=number], .ab select { font: inherit; font-size: .9rem; padding: 6px 8px; border: 1px solid var(--line);
+  border-radius: 6px; background: var(--bg); color: var(--ink); width: 100%; }
+.ab .out div { background: var(--soft); border-radius: 8px; padding: 10px 12px; }
+.ab .out b { display: block; font-size: 1.3rem; font-variant-numeric: tabular-nums; }
+.ab .out span { font-size: .78rem; color: var(--ink-2); }
