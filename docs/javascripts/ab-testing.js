@@ -161,3 +161,39 @@ put('figTwoSided',{x0:-5,x1:5,B:150,H:262,title:'Two-sided test with H1 on both 
  calc();
 })();
 })();
+
+// Section 12 figure (precision test in z-units).
+(function(){
+if(!document.getElementById('figPrec'))return;
+var TW=380;
+function svgPlot(o){
+  var L=20,R=360,B=o.B,x0=o.x0,x1=o.x1;
+  function px(x){return L+(x-x0)/(x1-x0)*(R-L);}
+  function g(z){return Math.exp(-z*z/2)/2.5066283;}
+  function def(c){c.sd=c.sd||1;c.peak=c.peak||92;return c;}
+  function yv(c,x){return B-g((x-c.m)/c.sd)*c.peak/0.3989423;}
+  function area(c,a,b){c=def(c);var p='M'+px(a).toFixed(1)+' '+B,n=70,dx=(b-a)/n;for(var i=0;i<=n;i++){var x=a+i*dx;p+=' L'+px(x).toFixed(1)+' '+yv(c,x).toFixed(1);}return p+' L'+px(b).toFixed(1)+' '+B+' Z';}
+  function ln(c){c=def(c);var p='',n=170,dx=(x1-x0)/n;for(var i=0;i<=n;i++){var x=x0+i*dx;p+=(i?' L':'M')+px(x).toFixed(1)+' '+yv(c,x).toFixed(1);}return p;}
+  var s='<svg viewBox="0 0 '+TW+' '+o.H+'" role="img"><title>'+o.title+'</title><desc>'+o.desc+'</desc>';
+  (o.areas||[]).forEach(function(a){s+='<path d="'+area(a.c,a.a,a.b)+'" style="fill:'+a.fill+';fill-opacity:'+a.op+'"/>';});
+  (o.curves||[]).forEach(function(c){s+='<path d="'+ln(c)+'" fill="none" style="stroke:'+c.color+'" stroke-width="2"'+(c.dash?' stroke-dasharray="'+c.dash+'"':'')+'/>';});
+  s+='<line x1="'+L+'" y1="'+B+'" x2="'+R+'" y2="'+B+'" style="stroke:var(--c-h0)"/>';
+  (o.vlines||[]).forEach(function(v){s+='<line x1="'+px(v.x).toFixed(1)+'" y1="'+v.y1+'" x2="'+px(v.x).toFixed(1)+'" y2="'+v.y2+'" style="stroke:'+(v.color||'var(--ink-2)')+'" stroke-width="'+(v.w||1)+'"'+(v.dash?' stroke-dasharray="'+v.dash+'"':'')+'/>';});
+  (o.markers||[]).forEach(function(m){var x=px(m.x).toFixed(1);s+='<line x1="'+x+'" y1="'+B+'" x2="'+x+'" y2="'+(m.y+10)+'" style="stroke:var(--ink)" stroke-width="1.5"/><circle cx="'+x+'" cy="'+m.y+'" r="10" style="fill:var(--card);stroke:var(--ink)" stroke-width="1.5"/><text x="'+x+'" y="'+m.y+'" text-anchor="middle" dominant-baseline="central" font-size="13" font-weight="600" class="tp">'+m.t+'</text>';});
+  (o.brackets||[]).forEach(function(b){var xa=px(b.a),xb=px(b.b);s+='<path d="M'+xa+' '+(b.y-6)+' V'+b.y+' H'+xb+' V'+(b.y-6)+'" fill="none" style="stroke:var(--ink-2)"/><text x="'+((xa+xb)/2)+'" y="'+(b.y+16)+'" text-anchor="middle" font-size="12" class="tp">'+b.t+'</text>';});
+  (o.texts||[]).forEach(function(t){var x=t.raw?t.x:px(t.x);s+='<text x="'+x+'" y="'+t.y+'" text-anchor="'+(t.a||'middle')+'" font-size="12"'+(t.w?' font-weight="'+t.w+'"':'')+' class="'+(t.c==='s'?'ts':'tp')+'">'+t.t+'</text>';});
+  return s+'</svg>';
+}
+function put(id,o){document.getElementById(id).innerHTML=svgPlot(o);}
+var H0={m:0,color:'var(--c-h0)'},AL='var(--c-alpha)',HELP='var(--c-help)',MISS='var(--c-h0)';
+function mk(m,color,dash){return {m:m,color:color,dash:dash};}
+var c=1.96;
+put('figPrec',{x0:-4,x1:6.5,B:150,H:222,title:'Precision test in z-units',desc:'H0 centered at 0, H1 centered at 2.80, cutoffs at plus and minus 1.96, and an observed z of 3.32.',
+ areas:[{c:mk(2.8),a:c,b:6.5,fill:HELP,op:.5},{c:mk(2.8),a:-4,b:c,fill:MISS,op:.3},{c:H0,a:-4,b:-c,fill:AL,op:.75},{c:H0,a:c,b:6.5,fill:AL,op:.75}],
+ curves:[H0,mk(2.8,HELP,'6 3')],
+ vlines:[{x:-c,y1:40,y2:156,dash:'4 3'},{x:c,y1:40,y2:156,dash:'4 3'}],
+ markers:[{x:3.32,y:84,t:'z'}],
+ texts:[{x:0,y:24,t:'H0: no difference',w:500},{x:2.8,y:24,t:'H1: θ = 2.80',w:500},
+  {x:-c,y:168,t:'−1.96',c:'s'},{x:0,y:168,t:'0',c:'s'},{x:c,y:168,t:'+1.96',c:'s'},{x:2.8,y:184,t:'θ = 2.80',c:'s'},{x:4.6,y:134,t:'80%',w:600},
+  {x:1.25,y:208,t:'z = δ̂ / SE (standard errors)',c:'s'}]});
+})();

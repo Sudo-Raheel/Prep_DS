@@ -416,3 +416,92 @@ Break-even precision    flag if p·gain > (1−p)·cost, e.g. p > 1/3 for $2 vs 
 ## 11. Still to cover
 
 Lesson 6 on pitfalls: multiple testing, peeking (stopping early or checking results as they arrive), and the unit of randomization. Later topics on the agreed list include Bayesian versus maximum-likelihood views. These notes will be extended after those discussions.
+
+## 12. Extension: fraud precision and known distributions
+
+Add-on to the A/B testing notes: a fraud example in z-scores, and when Bernoulli and other known distributions apply.
+
+### 12.1 Precision of the flagged set (fraud)
+
+The same machinery, applied to a fraud metric. Two models (A: old, B: new) each flag the same fixed budget of transactions, for example the top 1% by score. Investigators label every flagged item. **Precision** = flagged items that are truly fraud / flagged items.
+
+#### Why Bernoulli applies
+
+- For each flagged item, X = 1 if fraud and X = 0 if not: a two-outcome variable.
+- Precision p̂ is the *average* of n such values (n = number of flagged items per arm, which is the sample size here, not the total traffic).
+- With independent items, the count of frauds is Binomial(n, p), Var(X) = p(1−p), SE(p̂) = √(p(1−p)/n), and the CLT makes p̂ approximately normal.
+
+#### The problem in z-scores
+
+```text
+δ    = p_B − p_A                (true difference in precision; positive = B better)
+SE   = √( V / n ),  V = p_A(1−p_A) + p_B(1−p_B)
+Z    = δ̂ / SE                  (observed gap, in standard errors)
+Under H0: Z ~ Normal(0, 1)          reject if |Z| > 1.96
+Under H1: Z ~ Normal(θ, 1),   θ = δ / SE = δ·√n / √V   (signal-to-noise ratio)
+Power  ≈ Φ( θ − 1.96 )          80% power needs θ = 2.80,  90% needs 3.24
+```
+
+Every precision A/B test reduces to two unit-width bell curves: one at 0 and one at θ. Two experiments with the same θ have the same power.
+
+#### Planning example: 30% → 36%
+
+- V = 0.3 × 0.7 + 0.36 × 0.64 = 0.21 + 0.2304 = 0.4404; δ = 0.06.
+- With n = 960 flagged items per arm: SE = √(0.4404 / 960) ≈ 0.0214 (2.1 points), so θ = 0.06 / 0.0214 ≈ **2.80** and power ≈ 80%.
+- The cutoff on the observed gap is 1.96 × 0.0214 ≈ 4.2 points; the MDE (true effect with 80% power) is 2.80 × 0.0214 ≈ 6.0 points.
+- Sample size by formula: n = 7.84 × 0.4404 / 0.06² ≈ 960 per arm. This is far smaller than the roughly 70,000 needed for a rare-event leakage rate, because the denominator is the flagged items, where fraud is dense.
+
+| Flagged items per arm | SE (points) | θ = 6 / SE | Power |
+|-----------------------|-------------|------------|-------|
+| 480                   | 3.0         | 1.98       | ≈ 51% |
+| 960                   | 2.1         | 2.80       | ≈ 80% |
+| 1,290                 | 1.8         | 3.25       | ≈ 90% |
+| 1,920                 | 1.5         | 3.96       | ≈ 98% |
+
+Quadrupling n doubles θ. If the true gain were only 2 points, the same 960 per arm would give θ ≈ 0.93 and power of roughly 15%.
+
+<div class="ab" markdown="0">
+<figure>
+<div id="figPrec"></div>
+<div class="key"><span><i style="background:var(--c-help);opacity:.7"></i>Power: 80% of H₁ beyond +1.96</span><span><i style="background:var(--c-h0);opacity:.5"></i>Miss (β)</span><span><i style="background:var(--c-alpha);opacity:.8"></i>False alarm (α)</span></div>
+<figcaption>Precision test in z-units. H₀ is centered at 0, H₁ at θ = 2.80 (30% → 36% with 960 flagged items per arm). The marker z shows an observed result of 3.32 from the example below, far beyond the cutoff.</figcaption>
+</figure>
+</div>
+
+#### Observed-data example
+
+Model A flags 3,000 items and 30% are fraud. Model B flags 3,000 and 34% are fraud.
+
+- δ̂ = 0.34 − 0.30 = 0.04 (4 points).
+- SE = √( 0.30·0.70/3000 + 0.34·0.66/3000 ) = √(7.0 × 10⁻⁵ + 7.48 × 10⁻⁵) ≈ 0.0120 (1.2 points).
+- Z = 0.04 / 0.0120 ≈ **3.32**, beyond 1.96, so reject H₀. Two-sided p ≈ 0.0009.
+- 95% interval: 4 ± 1.96 × 1.2 ≈ 4 ± 2.4, so about (1.6, 6.4) points. It excludes 0, matching the test.
+- Report: "B's precision is higher by about 4 points (95% interval 1.6 to 6.4)", then check recall, cost and guardrails.
+
+#### Design points for fraud
+
+- **Fixed flag budget.** Precision rises when fewer items are flagged, so both models must flag the same volume (or be compared at equal recall).
+- **Unit.** Randomize and analyze at the account or card level; several flagged transactions from one fraudster are correlated, which makes the true variance larger than p(1−p)/n.
+- **Labels.** Flagged items get investigated, so precision has no selection problem; recall does, so keep a random audit of unflagged items. Wait for mature labels (chargebacks can take weeks).
+- **Precision alone is not enough.** A model can raise precision by flagging only obvious cases. Also report recall (or fraud caught per unit of review capacity), net money saved, and false-decline rate as a guardrail.
+- **Shadow mode.** If both models flag many of the same items, the arms overlap: use a paired method (the covariance term matters).
+
+### 12.2 When a known distribution applies, and when not
+
+A "known" distribution (Bernoulli, Binomial, Poisson, Normal) gives an exact formula for the variance, so no resampling is needed. It is only as good as its assumptions.
+
+| Distribution | Use when | Variance of the estimate | Breaks when | Fallback |
+|----|----|----|----|----|
+| **Bernoulli / Binomial** | Each unit has a 0/1 outcome, units are independent, and each has (on average) the same probability p. Examples: click is invalid, flagged item is fraud, transaction declined. | p(1−p)/n for a rate; V/n for a difference | Dependent units (same account, bot bursts, rings); drifting p over time; very few events (n·p \< 10). | Cluster at the account level; exact (Clopper-Pearson) or Wilson interval; bootstrap over accounts. |
+| **Normal, via the CLT** | The statistic is an average (or difference of averages) of many independent values with finite variance. Justifies SE, z-scores and ±1.96. | σ²/n, with σ² estimated from the data | Heavy tails (loss amounts, a few huge frauds dominate); small n; strong skew; dependence. | Bootstrap; log transform; trimmed or capped metric; permutation test. |
+| **Poisson** | Counts of rare events in a fixed exposure (fraud cases per day, alerts per hour) with a constant rate and independent events. | Variance = mean = λ | Overdispersion (variance \> mean): clustered events, bursts, rate that changes by day. | Negative binomial; model at a coarser unit. |
+| **No standard form** | The statistic is a nonlinear function of the whole dataset: AUCPR, F1, precision at fixed recall, medians, quantiles, ratio metrics. | No simple formula | – | Bootstrap (paired if the same examples), permutation test, or the delta method for ratios. |
+
+#### Checks before trusting the formula
+
+1.  **Binary outcome?** If yes, Bernoulli is exact for the variance *given independence*. The approximations are the normal shape of the average and plugging in p̂.
+2.  **Independent units?** Ask whether one fraudster, merchant or account contributes many rows. If so, make the account the unit of analysis, or resample whole accounts.
+3.  **Enough events?** Roughly n·p ≥ 10 and n·(1−p) ≥ 10 per arm for the normal approximation. Otherwise use exact or Wilson intervals.
+4.  **Stable over time?** If the rate drifts (adversaries adapt), a pooled p is not one Bernoulli. Check week by week.
+5.  **Is the metric an average?** If not (AUCPR, medians, quantiles), use the bootstrap or a permutation test.
+6.  **Empirical check.** Run an A/A test (both arms the same system) many times: about 5% should come out significant at α = 0.05. More than 5% means the variance is understated, usually because of dependence. Or bootstrap at the account level and compare its SE with √(p(1−p)/n); a ratio above 1 is the design effect.
