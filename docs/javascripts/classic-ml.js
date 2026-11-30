@@ -219,3 +219,42 @@ h+='<line x1="'+sx+'" y1="6" x2="'+sx+'" y2="50" stroke="#6250d6" stroke-width="
 $('.sv').innerHTML=h}
 t.oninput=draw;draw();
 })();
+(function(){
+const root=document.getElementById('w-poly');if(!root)return;const $=s=>root.querySelector(s);
+let seed=3;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+const gauss=()=>Math.sqrt(-2*Math.log(rnd()+1e-9))*Math.cos(2*Math.PI*rnd());
+const f=x=>Math.sin(Math.PI*x);
+const TR=[],TE=[];
+for(let i=0;i<15;i++){const x=-1+2*(i+0.5)/15+0.08*gauss();TR.push([Math.max(-1,Math.min(1,x)),f(x)+0.3*gauss()])}
+for(let i=0;i<200;i++){const x=-1+2*rnd();TE.push([x,f(x)+0.3*gauss()])}
+const feat=(x,d)=>{const r=[];let p=1;for(let k=0;k<=d;k++){r.push(p);p*=x}return r};
+function fit(d,lam){const m=d+1,A=[],b=new Array(m).fill(0);
+for(let i=0;i<m;i++)A.push(new Array(m).fill(0));
+for(const[x,y]of TR){const r=feat(x,d);for(let i=0;i<m;i++){b[i]+=r[i]*y;for(let j=0;j<m;j++)A[i][j]+=r[i]*r[j]}}
+for(let i=1;i<m;i++)A[i][i]+=lam+1e-9;
+for(let c=0;c<m;c++){let p=c;for(let r=c+1;r<m;r++)if(Math.abs(A[r][c])>Math.abs(A[p][c]))p=r;
+[A[c],A[p]]=[A[p],A[c]];[b[c],b[p]]=[b[p],b[c]];
+for(let r=c+1;r<m;r++){const k=A[r][c]/A[c][c];for(let j=c;j<m;j++)A[r][j]-=k*A[c][j];b[r]-=k*b[c]}}
+const w=new Array(m).fill(0);for(let i=m-1;i>=0;i--){let s=b[i];for(let j=i+1;j<m;j++)s-=A[i][j]*w[j];w[i]=s/A[i][i]}return w}
+const pred=(w,x)=>{let s=0,p=1;for(const c of w){s+=c*p;p*=x}return s};
+const mse=(w,D)=>D.reduce((a,[x,y])=>a+(pred(w,x)-y)**2,0)/D.length;
+const norm=w=>Math.hypot(...w.slice(1));
+const cv=$('.cv'),ctx=cv.getContext('2d');
+function draw(){const d=+$('.deg').value,lv=+$('.lam').value,lam=lv<=-7?0:Math.pow(10,lv);
+$('.dv').textContent=d;$('.lv').textContent=lam===0?'0':(lam<0.01?lam.toExponential(0):lam<1?lam.toFixed(2):lam.toFixed(lam<10?1:0));
+const w=fit(d,lam);
+const W=cv.parentElement.clientWidth,H=320;cv.width=W;cv.height=H;
+const cs=getComputedStyle(root);const grid=cs.getPropertyValue('--border').trim();const ink=cs.getPropertyValue('--text-secondary').trim();
+const X0=-1.1,X1=1.1,Y0=-2,Y1=2,sx=x=>(x-X0)/(X1-X0)*W,sy=y=>H-(y-Y0)/(Y1-Y0)*H,cl=y=>Math.max(Y0-1,Math.min(Y1+1,y));
+ctx.clearRect(0,0,W,H);ctx.strokeStyle=grid;ctx.lineWidth=1;ctx.strokeRect(.5,.5,W-1,H-1);
+ctx.beginPath();ctx.moveTo(sx(0),0);ctx.lineTo(sx(0),H);ctx.moveTo(0,sy(0));ctx.lineTo(W,sy(0));ctx.stroke();
+const curve=(g,col,lw,dash)=>{ctx.setLineDash(dash);ctx.strokeStyle=col;ctx.lineWidth=lw;ctx.beginPath();
+for(let i=0;i<=300;i++){const x=X0+(X1-X0)*i/300,y=sy(cl(g(x)));i?ctx.lineTo(sx(x),y):ctx.moveTo(sx(x),y)}ctx.stroke();ctx.setLineDash([])};
+curve(f,ink,1.5,[6,4]);curve(x=>pred(w,x),'#6250d6',2.5,[]);
+ctx.fillStyle='#2a78d6';for(const[x,y]of TR){ctx.beginPath();ctx.arc(sx(x),sy(y),5,0,7);ctx.fill()}
+$('.m1').textContent=mse(w,TR).toFixed(3);$('.m2').textContent=mse(w,TE).toFixed(3);
+const nw=norm(w);$('.m3').textContent=nw<1000?nw.toFixed(1):nw.toExponential(1)}
+$('.deg').oninput=draw;$('.lam').oninput=draw;
+window.addEventListener('resize',draw);
+draw();
+})();

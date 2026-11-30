@@ -1,6 +1,6 @@
-# 1. Logistic regression
+# 2. Logistic regression
 
-## 1.1 Setup
+## 2.1 Setup
 
 Binary labels $y\in\{0,1\}$ and features $x\in\mathbb R^d$. The model assumes the **log-odds are linear** in $x$:
 
@@ -10,7 +10,7 @@ $$
 
 Useful identity: $\sigma'(z)=\sigma(z)\,(1-\sigma(z))$.
 
-## 1.2 Loss from maximum likelihood
+## 2.2 Loss from maximum likelihood
 
 Each label is Bernoulli with $\hat p_i=\sigma(z_i)$:
 
@@ -24,7 +24,7 @@ $$
 \mathcal L(w,b)=-\frac1n\sum_{i=1}^n\Big[y_i\log\hat p_i+(1-y_i)\log(1-\hat p_i)\Big]
 $$
 
-## 1.3 Gradient derivation
+## 2.3 Gradient derivation
 
 For one sample, with $\ell=-[y\log\hat p+(1-y)\log(1-\hat p)]$ and $\hat p=\sigma(z)$:
 
@@ -44,13 +44,13 @@ $$
 
 This has the same form as the gradient of linear regression with squared loss. Both are members of the exponential-family / GLM class with a canonical link.
 
-## 1.4 Hessian, convexity, and Newton’s method
+## 2.4 Hessian, convexity, and Newton’s method
 
 **Notation.** To keep the algebra clean, absorb the bias into the weights: append a constant 1 to every input, $x_i\leftarrow[x_i;1]$, and write $w\leftarrow[w;b]$. Then $z_i=w^\top x_i$, and $X$ is the $n\times(d+1)$ matrix whose $i$-th row is $x_i^\top$. (This is only for the derivation. Later sections treat $b$ separately.)
 
 ### Derivation, step by step
 
-The **Hessian** is the matrix of second derivatives, $H_{jk}=\partial^2\mathcal L/\partial w_j\partial w_k$. Equivalently, it is what you get by differentiating the gradient (a vector) once more with respect to $w$. From §1.3 the gradient of one sample’s loss is
+The **Hessian** is the matrix of second derivatives, $H_{jk}=\partial^2\mathcal L/\partial w_j\partial w_k$. Equivalently, it is what you get by differentiating the gradient (a vector) once more with respect to $w$. From §2.3 the gradient of one sample’s loss is
 
 $$
 \nabla_w\ell_i=(\hat p_i-y_i)\,x_i .
@@ -109,7 +109,7 @@ When is it *strictly* positive? The sum is zero only if every term is zero, so $
 - $H\succ0$ (positive definite) if and only if $X$ has full column rank, meaning no feature is a linear combination of the others and $n\ge d+1$.
 - If features are collinear, some direction $v$ has $v^\top Hv=0$. The loss is flat along it, and the minimizer is not unique.
 
-**One more fact that matters later.** For any finite $w$ every $s_i>0$, so $H$ is positive definite (given full rank). But when $\lVert w\rVert$ becomes large, the $\hat p_i$ approach 0 or 1, every $s_i\to0$, and $H\to0$. The loss surface does not become non-convex. It becomes **flatter and flatter**, with no strong curvature to pin down a minimum. This is the seed of the separable-data problem in §1.9.
+**One more fact that matters later.** For any finite $w$ every $s_i>0$, so $H$ is positive definite (given full rank). But when $\lVert w\rVert$ becomes large, the $\hat p_i$ approach 0 or 1, every $s_i\to0$, and $H\to0$. The loss surface does not become non-convex. It becomes **flatter and flatter**, with no strong curvature to pin down a minimum. This is the seed of the separable-data problem in §2.9.
 
 ### Newton’s method and IRLS
 
@@ -123,7 +123,7 @@ $$
 
 **A bound on the step size.** Since $s_i\le\frac14$, we get $H\preceq\frac1{4n}X^\top X$. So plain gradient descent is guaranteed to converge with step size $\eta\le 1/L$, where $L=\lambda_{\max}(X^\top X)/(4n)$.
 
-## 1.5 Why not squared error on a sigmoid?
+## 2.5 Why not squared error on a sigmoid?
 
 For a positive example ($y=1$), the gradient of the loss with respect to the logit $z$ is:
 
@@ -152,7 +152,7 @@ For a positive example ($y=1$), the gradient of the loss with respect to the log
 
 When the model is **confidently wrong** (large negative $z$ for a positive example), cross-entropy keeps a large gradient and corrects the mistake. Squared error’s extra $\hat p(1-\hat p)$ factor shrinks the gradient toward zero, so learning stalls exactly where the error is worst. Squared error on a sigmoid is also non-convex in $w$.
 
-## 1.6 Training behaviour (interactive)
+## 2.6 Training behaviour (interactive)
 
 <div class="widget" id="w-lr" markdown="0">
 <div class="controls">
@@ -184,17 +184,17 @@ The widget trained a 2-D logistic regression by full-batch gradient descent with
 | Separable classes, $\lambda=0$ | Accuracy reaches 100%, but $\lVert w\rVert$ keeps growing and the loss keeps shrinking toward 0 as you train longer. The MLE does not exist. |
 | Separable classes, $\lambda=0.1$ | $\lVert w\rVert$ converges to a finite value, and the contours stay a finite distance apart. |
 
-## 1.7 Interview points
+## 2.7 Interview points
 
 - **Regularization:** L2 adds $\frac\lambda2\lVert w\rVert^2$, which is a Gaussian prior (MAP). L1 is a Laplace prior and yields sparsity. Don’t regularize the bias $b$.
-- **Separable data:** the MLE does not exist because $\lVert w\rVert\to\infty$ and the loss $\to0$. Regularization (or early stopping) fixes this. Full explanation in §1.9. Note that logistic regression does *not* assume the classes are separable. It assumes the log-odds are linear.
+- **Separable data:** the MLE does not exist because $\lVert w\rVert\to\infty$ and the loss $\to0$. Regularization (or early stopping) fixes this. Full explanation in §2.9. Note that logistic regression does *not* assume the classes are separable. It assumes the log-odds are linear.
 - **Multiclass:** softmax gives $\nabla_W=\frac1n(\hat P-Y)^\top X$, the same pattern as the binary case.
 - **Calibration:** logistic regression is usually well calibrated, unlike SVMs and boosted trees.
 - **Class imbalance:** use class weights or threshold tuning, and judge by PR-AUC rather than accuracy.
 
-## 1.8 Practice questions and worked answers
+## 2.8 Practice questions and worked answers
 
-> Of the original four questions, a generic “99.9% accuracy on fraud data” question was removed as off-topic. The separable-data question was skipped at the time and is now covered in full in §1.9 (including the follow-up questions about the Hessian, why $b$ is not regularized, and what “the MLE does not exist” means).
+> Of the original four questions, a generic “99.9% accuracy on fraud data” question was removed as off-topic. The separable-data question was skipped at the time and is now covered in full in §2.9 (including the follow-up questions about the Hessian, why $b$ is not regularized, and what “the MLE does not exist” means).
 
 ### Q1. Softmax + cross-entropy gradient
 
@@ -238,16 +238,16 @@ Each step first multiplies the weights by a factor slightly below 1 (hence “we
 
 **Points worth stating in an interview:**
 
-- **Strict convexity:** the Hessian becomes $\frac1nX^\top SX+\lambda I\succeq\lambda I$. This gives a unique minimizer, a better-conditioned problem, and a finite $w$ even on separable data. The derivation of the Hessian is in §1.4, and the step-by-step argument for why this works is in §1.9.
+- **Strict convexity:** the Hessian becomes $\frac1nX^\top SX+\lambda I\succeq\lambda I$. This gives a unique minimizer, a better-conditioned problem, and a finite $w$ even on separable data. The derivation of the Hessian is in §2.4, and the step-by-step argument for why this works is in §2.9.
 - **Bayesian view:** the penalty is a MAP estimate with prior $w\sim\mathcal N(0,\sigma^2I)$ and $\lambda=\frac1{n\sigma^2}$. Larger $\lambda$ means a tighter prior.
 - **Convention trap:** scikit-learn puts $C$ on the data term, so $C\approx\frac1{\lambda n}$. Small $C$ means strong regularization.
 - **L2 vs weight decay:** identical for plain SGD but different for adaptive optimizers like Adam, because Adam rescales the $\lambda w$ term along with the gradient. AdamW decouples the decay.
 - **Scale your features:** the penalty treats all weights equally, so unscaled features are penalized unevenly.
-- **Why $b$ is not penalized:** see §1.9.
+- **Why $b$ is not penalized:** see §2.9.
 
-## 1.9 Deep dive: separable data, the MLE, and why regularization helps
+## 2.9 Deep dive: separable data, the MLE, and why regularization helps
 
-This section answers four follow-up questions: what the Hessian derivation says (§1.4), what “separable” means, why the MLE fails to exist, and why $b$ is not regularized.
+This section answers four follow-up questions: what the Hessian derivation says (§2.4), what “separable” means, why the MLE fails to exist, and why $b$ is not regularized.
 
 ### What “linearly separable” means, and what logistic regression actually assumes
 
@@ -378,14 +378,14 @@ which is finite even when $\mu_{\min}=0$ (collinear features, or the flat separa
 4.  **Translation invariance.** If you shift every input by a constant vector $a$ (so $x\to x+a$), an unpenalized model gives the same weights $w$ and just changes $b$ by $-w^\top a$. If $b$ were penalized, the fit would depend on the arbitrary origin of your features. This is the same reason ridge regression leaves the intercept out (and why people center features).
 5.  **Practical gotcha.** In scikit-learn, the default `lbfgs`-family solvers leave the intercept unpenalized, but the `liblinear` solver treats it as one more regularized feature. This difference can change results.
 
-## 1.10 Assumptions and inductive bias
+## 2.10 Assumptions and inductive bias
 
 **Assumptions**
 
 - The **log-odds are linear** in the features, so the decision boundary is linear in whatever feature space you provide.
 - Labels are Bernoulli given $x$, and samples are independent.
-- Features are not perfectly collinear. Otherwise the coefficients are not unique (§1.4).
-- It does **not** require Gaussian features, and it does **not** require the classes to be separable (§1.9).
+- Features are not perfectly collinear. Otherwise the coefficients are not unique (§2.4).
+- It does **not** require Gaussian features, and it does **not** require the classes to be separable (§2.9).
 
 **Inductive bias**
 
@@ -398,5 +398,5 @@ which is finite even when $\mu_{\min}=0$ (collinear features, or the flat separa
 |------------------|------------------|------------------|------------------|
 | Nonlinear structure | Underfitting | Compare against a tree ensemble, or add polynomial or interaction terms and see if validation improves | Feature engineering, splines, interactions |
 | Correlated features | Unstable, sign-flipping coefficients | Variance inflation factor (VIF), condition number of $X^\top X$ | Drop or combine features, L2 regularization |
-| Complete separation | Huge weights, probabilities at 0 or 1 | Solver warnings, very large coefficients | L2 or Firth penalty (§1.9) |
+| Complete separation | Huge weights, probabilities at 0 or 1 | Solver warnings, very large coefficients | L2 or Firth penalty (§2.9) |
 | Non-i.i.d. rows | Optimistic validation scores | Compare random and group or time splits | Group or time-based cross-validation |

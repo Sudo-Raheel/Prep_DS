@@ -1,6 +1,6 @@
-# 2. Support vector machines (SVM)
+# 3. Support vector machines (SVM)
 
-## 2.1 Geometry: where the margin comes from
+## 3.1 Geometry: where the margin comes from
 
 Labels are $y\in\{-1,+1\}$ (not 0/1), and the classifier is $f(x)=w^\top x+b$ with prediction $\mathrm{sign}(f(x))$.
 
@@ -27,7 +27,7 @@ $$
 
 This is a convex quadratic program (QP) with a unique solution. It exists only when the data is linearly separable.
 
-## 2.2 Soft margin and hinge loss
+## 3.2 Soft margin and hinge loss
 
 Real data overlaps, so add slack $\xi_i\ge0$ and charge for it:
 
@@ -43,7 +43,7 @@ $$
 
 This has the same structure as regularized logistic regression, with hinge loss in place of log loss. $C$ is the inverse of the regularization strength, so a large $C$ means a hard penalty on violations. The hinge loss is exactly zero beyond the margin, so confident points contribute nothing to the gradient, whereas log loss never reaches zero.
 
-## 2.3 Effect of $C$ (interactive)
+## 3.3 Effect of $C$ (interactive)
 
 <div class="widget" id="w-svm" markdown="0">
 <div class="controls">
@@ -74,7 +74,7 @@ The widget fit a linear SVM to overlapping 2-D clusters and let you vary $C$ on 
 
 The widget’s optimizer was an approximate subgradient method, so margins could be slightly off at extreme $C$. The qualitative picture is what matters.
 
-## 2.4 The dual (what makes kernels possible)
+## 3.4 The dual (what makes kernels possible)
 
 Start from the soft-margin primal and add multipliers $\alpha_i\ge0$ for the margin constraints and $\mu_i\ge0$ for $\xi_i\ge0$:
 
@@ -110,7 +110,7 @@ $$
 f(x)=\sum_{i\in SV}\alpha_iy_i\,x_i^\top x+b
 $$
 
-## 2.5 Kernels
+## 3.5 Kernels
 
 Replace $x_i^\top x_j$ with $k(x_i,x_j)=\phi(x_i)^\top\phi(x_j)$. This gives a linear classifier in feature space $\phi(x)$, which is nonlinear in the input space, and you never compute $\phi$ explicitly.
 
@@ -126,7 +126,7 @@ Mercer’s condition requires $k$ to be symmetric positive semi-definite (the Gr
 
 For RBF, $\gamma$ sets the reach of each support vector. Large $\gamma$ gives tiny bumps around points and overfits. Small $\gamma$ gives a smooth, nearly linear boundary.
 
-## 2.6 Interview points
+## 3.6 Interview points
 
 - **Hinge vs logistic loss:** hinge is exactly zero beyond the margin, which gives sparsity in the support vectors. Log loss gives calibrated probabilities and is smooth. SVM outputs are not probabilities, so use Platt scaling or isotonic regression to calibrate them.
 - **Scaling:** always standardize features, since the margin and RBF distance are scale-sensitive.
@@ -135,7 +135,7 @@ For RBF, $\gamma$ sets the reach of each support vector. Large $\gamma$ gives ti
 - **Tuning:** grid or random search over $C$ and $\gamma$, both on a log scale, with cross-validation.
 - **Why maximize the margin?** The margin controls capacity (the VC-bound intuition). A larger margin means a smaller effective capacity and better generalization.
 
-## 2.7 Practice questions and worked answers
+## 3.7 Practice questions and worked answers
 
 ### Q1. Reading the KKT conditions
 
@@ -186,7 +186,7 @@ So there is an explicit feature map, and $k$ is a valid kernel.
 
 **A sum of valid kernels is valid.** Take $k=k_1+k_2$. For any points the Gram matrix is $K=K_1+K_2$, and a sum of PSD matrices is PSD, so Mercer’s condition holds. Equivalently, $k$ corresponds to the concatenated feature map $[\phi_1(x);\phi_2(x)]$, since $[\phi_1;\phi_2]^\top[\phi_1';\phi_2']=k_1+k_2$. Products of kernels are also valid (Schur product theorem), which is how you build things like polynomial kernels from linear ones.
 
-## 2.8 Assumptions and inductive bias
+## 3.8 Assumptions and inductive bias
 
 **Assumptions**
 
@@ -197,9 +197,9 @@ So there is an explicit feature map, and $k$ is a valid kernel.
 
 **Inductive bias**
 
-- Prefers the **maximum-margin** boundary, on the theory that a wide margin generalizes better (§2.1).
+- Prefers the **maximum-margin** boundary, on the theory that a wide margin generalizes better (§3.1).
 - With the RBF kernel it also assumes **smoothness**: nearby points share labels, and $\gamma$ sets how local “nearby” is.
-- The solution is **sparse**, since it depends only on the support vectors (§2.4).
+- The solution is **sparse**, since it depends only on the support vectors (§3.4).
 
 **What breaks when violated**
 

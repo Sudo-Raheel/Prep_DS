@@ -1,6 +1,6 @@
-# 4. k-Nearest Neighbors (k-NN)
+# 5. k-Nearest Neighbors (k-NN)
 
-## 4.1 The algorithm
+## 5.1 The algorithm
 
 k-NN is a **non-parametric, lazy** learner. “Training” just stores the data. To predict at a query $x$:
 
@@ -10,7 +10,7 @@ k-NN is a **non-parametric, lazy** learner. “Training” just stores the data.
 
 There is no loss function or gradient, and the decision boundary is implicit. It is a locally constant estimate of $P(y\mid x)$, namely the fraction of neighbors in class $c$.
 
-## 4.2 Distance metrics
+## 5.2 Distance metrics
 
 The **Minkowski** family is $d_p(x,z)=\big(\sum_j|x_j-z_j|^p\big)^{1/p}$, where $p=2$ gives Euclidean and $p=1$ gives Manhattan. Other options:
 
@@ -20,7 +20,7 @@ The **Minkowski** family is $d_p(x,z)=\big(\sum_j|x_j-z_j|^p\big)^{1/p}$, where 
 
 **The metric *is* the model.** k-NN has no way to learn which features matter, so the metric must encode it. That is why feature scaling is mandatory: a feature with a large range (income in rupees vs. age in years) dominates the distance and silences the others.
 
-## 4.3 Choosing $k$ (bias-variance)
+## 5.3 Choosing $k$ (bias-variance)
 
 - **$k=1$:** very flexible, jagged boundary. Training error is 0 because each point is its own neighbor. Low bias, high variance.
 - **Large $k$:** smooth boundary, more averaging. At $k=n$ it predicts the majority class everywhere. High bias, low variance.
@@ -28,7 +28,7 @@ The **Minkowski** family is $d_p(x,z)=\big(\sum_j|x_j-z_j|^p\big)^{1/p}$, where 
 - **Cover-Hart (1967):** as $n\to\infty$, the 1-NN error is at most $2R^*(1-R^*)\le2R^*$, where $R^*$ is the Bayes error. So even $k=1$ is within a factor of 2 of optimal. As $k\to\infty$ with $k/n\to0$, k-NN becomes consistent (error $\to R^*$).
 - **Distance weighting:** weight neighbor $i$ by $\frac1{d(x,x_i)}$ or $e^{-d^2/h}$ so closer points count more.
 
-## 4.4 Decision regions (interactive)
+## 5.4 Decision regions (interactive)
 
 <div class="widget" id="w-knn" markdown="0">
 <div class="controls">
@@ -56,7 +56,7 @@ The widget drew k-NN decision regions over a 2-D, two-class scatter, with a slid
 | y-weight $10\times$ | Distance is dominated by the y-coordinate and the regions turn into horizontal bands. This is what an unscaled large-range feature does. |
 | y-weight $0.1\times$ | The opposite: y is effectively ignored. |
 
-## 4.5 The curse of dimensionality
+## 5.5 The curse of dimensionality
 
 k-NN relies on “near” points being informative, and that breaks down in high dimensions:
 
@@ -76,14 +76,14 @@ k-NN relies on “near” points being informative, and that breaks down in high
 
 **Mitigations:** feature selection, dimensionality reduction (PCA, or learned embeddings, after which k-NN works well in the embedding space), a learned metric (metric learning, Mahalanobis), and more data.
 
-## 4.6 Computational cost
+## 5.6 Computational cost
 
 - **Brute force:** $O(nd)$ per query, with $O(nd)$ memory, because you keep all the data. Prediction is slow and training is free, the reverse of most models.
 - **KD-tree:** splits space along axes. Queries are roughly $O(\log n)$ in low dimension but degrade toward brute force for $d\gtrsim20$.
 - **Ball tree:** nested hyperspheres, which holds up better than KD-trees in moderately higher dimension.
 - **Approximate NN (ANN):** locality-sensitive hashing (LSH), or graph-based indexes such as HNSW (as in FAISS, ScaNN). They trade a small loss in recall for large speedups, and they are what vector databases use.
 
-## 4.7 Interview points
+## 5.7 Interview points
 
 - **Pros:** no training, naturally multiclass, can model arbitrary boundaries, simple, and a strong baseline when features are meaningful.
 - **Cons:** slow and memory-heavy at prediction time, sensitive to scaling and irrelevant features, hurt by high dimension, and weak on imbalanced data.
@@ -92,7 +92,7 @@ k-NN relies on “near” points being informative, and that breaks down in high
 - **Regression variant:** average (or distance-weighted average) of the neighbors’ targets. It is not extrapolative, since predictions stay within the range of training targets.
 - **Imbalanced classes:** with a 1:1000 ratio, a majority vote almost never picks the minority class. Use a lower threshold on the neighbor fraction, class-weighted votes, or resampling.
 
-## 4.8 Practice questions and worked answers
+## 5.8 Practice questions and worked answers
 
 ### Q1. Variance of $k=1$ and the effect of $k$
 
@@ -141,19 +141,19 @@ To keep neighborhoods genuinely small you would need exponentially more data. Fo
 3.  **Resample the training set**, either by undersampling the majority class or oversampling the minority (e.g. SMOTE), then recompute neighborhoods. Keep the validation set at the natural class ratio.
 4.  **Tune $k$** and evaluate with **PR-AUC, recall at a fixed precision, or F-beta**, not accuracy.
 
-## 4.9 Assumptions and inductive bias
+## 5.9 Assumptions and inductive bias
 
 **Assumptions**
 
 - **Locality (smoothness):** points that are close under your metric tend to have similar labels.
-- The **distance metric is meaningful**: features are scaled and relevant (§4.2).
-- There is **enough data near each query**, which fails in high dimensions (§4.5).
+- The **distance metric is meaningful**: features are scaled and relevant (§5.2).
+- There is **enough data near each query**, which fails in high dimensions (§5.5).
 - Training and test points come from the same distribution.
 
 **Inductive bias**
 
 - The prediction is **locally constant**, a vote or average over the neighbours.
-- Flexibility is controlled by $k$: a small $k$ gives low bias and high variance, a large $k$ the reverse (§4.3).
+- Flexibility is controlled by $k$: a small $k$ gives low bias and high variance, a large $k$ the reverse (§5.3).
 - With Euclidean distance it implicitly treats **all features as equally important**.
 
 **What breaks when violated**
@@ -162,5 +162,5 @@ To keep neighborhoods genuinely small you would need exponentially more data. Fo
 |------------------|------------------|------------------|------------------|
 | Unscaled or irrelevant features | One feature dominates, or noise features drown the signal | Compare with and without scaling, and drop features to see the effect | Standardize, feature selection, learned metric |
 | High dimension | Nearest and farthest neighbours are almost equally far | Ratio $d_{\min}/d_{\max}$ of nearest to farthest distances approaches 1 | PCA or learned embeddings, then k-NN in the lower dimension |
-| Imbalanced classes | The vote almost never picks the minority class | Recall on the minority class | Lower the vote threshold, class-weighted votes, resampling (§4.8 Q4) |
+| Imbalanced classes | The vote almost never picks the minority class | Recall on the minority class | Lower the vote threshold, class-weighted votes, resampling (§5.8 Q4) |
 | Too little data per region | High variance, jagged boundary | Validation error much worse than leave-one-out at small $k$ | Larger $k$, more data |

@@ -1,6 +1,6 @@
-# 5. Decision trees (Gini vs entropy)
+# 6. Decision trees (Gini vs entropy)
 
-## 5.1 The idea
+## 6.1 The idea
 
 A decision tree recursively partitions feature space with **axis-aligned splits** such as “$x_j\le t$”. Each leaf stores a prediction, a majority class for classification or a mean for regression. The result is a piecewise-constant function.
 
@@ -18,7 +18,7 @@ flowchart TD
     G --> A
 ```
 
-## 5.2 Impurity measures
+## 6.2 Impurity measures
 
 For a node with class proportions $p_1,\dots,p_K$:
 
@@ -54,9 +54,9 @@ All three are zero for a pure node and maximal for a uniform node. The chart bel
 |       0.90 | 0.180 |          0.469 |       0.234 |             0.100 |
 |       1.00 | 0.000 |          0.000 |       0.000 |             0.000 |
 
-Shape: Gini and entropy are smooth, strictly concave curves peaking at $p=0.5$. Misclassification is a straight-sided tent (piecewise linear), which is its weakness (§5.3).
+Shape: Gini and entropy are smooth, strictly concave curves peaking at $p=0.5$. Misclassification is a straight-sided tent (piecewise linear), which is its weakness (§6.3).
 
-## 5.3 Choosing a split
+## 6.3 Choosing a split
 
 For a split of a node of size $n$ into children of sizes $n_L,n_R$:
 
@@ -80,7 +80,7 @@ Both have 200 errors out of 800, so error is 25% for each. But B creates a pure 
 - Entropy is a bit more sensitive near the extremes (its slope blows up as $p\to0$), so it reacts more to a small admixture of the minority class.
 - If asked which is better, say that it rarely matters, and that tuning depth, leaf size, and pruning matters far more.
 
-## 5.4 Split explorer
+## 6.4 Split explorer
 
 <div class="widget" id="w-split" markdown="0">
 <div class="wnote" style="margin-top:0">Drag to choose the split position (between two neighboring points):</div>
@@ -120,15 +120,15 @@ Parent: Gini $=0.5$, entropy $=1$ bit. Hand-computed results for some split posi
 Observations from the widget:
 
 - The best split is after point 7 under **both** Gini and entropy, so the two criteria agree here.
-- Splits after points 4, 6, and 8 all have the same error (3 out of 14, about 21%), yet their Gini gains differ (0.200 vs 0.167). This is the misclassification weakness from §5.3: ties on error that Gini and entropy break correctly.
+- Splits after points 4, 6, and 8 all have the same error (3 out of 14, about 21%), yet their Gini gains differ (0.200 vs 0.167). This is the misclassification weakness from §6.3: ties on error that Gini and entropy break correctly.
 
-## 5.5 Candidate splits
+## 6.5 Candidate splits
 
 - **Continuous feature:** sort the values and consider thresholds at the midpoints between adjacent *distinct* values. With one pass over the sorted data you update the class counts incrementally, so one feature costs $O(n\log n)$ for the sort and $O(n)$ for the scan. Over all $d$ features that is $O(dn\log n)$ per node.
 - **Categorical feature with $K$ levels:** there are $2^{K-1}-1$ binary partitions. For binary classification (or regression) you can sort the levels by their class mean and only try $K-1$ cuts, which is provably optimal for Gini, entropy, and squared error.
 - **No feature scaling needed.** Splits depend only on the ordering of a feature, so any monotone transform leaves the tree unchanged.
 
-## 5.6 Overfitting, stopping, and pruning
+## 6.6 Overfitting, stopping, and pruning
 
 A tree grown until all leaves are pure reaches zero training error and memorizes the noise, so it has high variance.
 
@@ -144,7 +144,7 @@ A tree grown until all leaves are pure reaches zero training error and memorizes
 
 - **Regression trees:** the impurity is the variance (MSE), the leaf value is the mean, and the split criterion is variance reduction.
 
-## 5.7 Interview points
+## 6.7 Interview points
 
 - **Pros:** interpretable, handles mixed feature types, no scaling, captures nonlinearity and interactions, and is fast to predict.
 - **Cons:** high variance (small data changes can change the whole tree), axis-aligned boundaries (a diagonal boundary needs a staircase), piecewise-constant predictions that cannot extrapolate, and greedy construction.
@@ -154,7 +154,7 @@ A tree grown until all leaves are pure reaches zero training error and memorizes
 - **Missing values:** CART uses surrogate splits, and modern libraries (e.g. XGBoost, LightGBM, newer scikit-learn) learn a default direction for missing values.
 - **Class imbalance:** use `class_weight`, and note that Gini-based splits can ignore a small minority class unless you weight or resample.
 
-## 5.8 Practice questions and worked answers
+## 6.8 Practice questions and worked answers
 
 ### Q1. Gini and entropy gain
 
@@ -242,13 +242,13 @@ Practical speedups: presort features once (instead of per node), or use **histog
 
 **Why no scaling is needed:** a split depends only on the *rank order* of the feature values, because the candidate partitions are “all points below a cut vs. all points above”. Any strictly monotone transformation (standardizing, min-max, $\log$) preserves the order, so it gives exactly the same partitions and the same tree (only the numeric threshold value changes). This contrasts with k-NN, SVMs, and gradient-trained models, which depend on distances or magnitudes.
 
-## 5.9 Assumptions and inductive bias
+## 6.9 Assumptions and inductive bias
 
 **Assumptions**
 
 - The label is roughly **piecewise constant over axis-aligned boxes** of feature space.
 - A greedy sequence of one-feature splits can discover that structure, so a good split should look informative **on its own** (the first split on a feature must already help).
-- Only the **ordering** of a feature matters, not its scale (§5.5).
+- Only the **ordering** of a feature matters, not its scale (§6.5).
 
 **Inductive bias**
 
@@ -261,5 +261,5 @@ Practical speedups: presort features once (instead of per node), or use **histog
 |------------------|------------------|------------------|------------------|
 | Diagonal or smooth boundary | Many splits needed, a staircase approximation | A linear model or a rotated feature set (PCA) does much better | Add combined features such as $x_1-x_2$, or use a linear or kernel model |
 | Pure interaction structure (XOR) | No single split looks informative, so greedy splitting stalls | Features are individually uncorrelated with the label but jointly predictive | Add interaction features, or use ensembles |
-| Deep, unpruned tree | Perfect training accuracy, large train-test gap (§5.6) | Compare training and cross-validated accuracy against depth | Pruning, depth and leaf-size limits |
-| High variance generally | Small data changes give a different tree | Retrain on bootstrap samples and compare the trees | Bagging, random forests, boosting (§5.7) |
+| Deep, unpruned tree | Perfect training accuracy, large train-test gap (§6.6) | Compare training and cross-validated accuracy against depth | Pruning, depth and leaf-size limits |
+| High variance generally | Small data changes give a different tree | Retrain on bootstrap samples and compare the trees | Bagging, random forests, boosting (§6.7) |

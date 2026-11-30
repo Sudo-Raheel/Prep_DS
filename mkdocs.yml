@@ -22,6 +22,7 @@ nav:
       - Q&A: classification/qa.md
   - Classical ML algorithms:
       - Overview: classical-ml/index.md
+      - Linear regression: classical-ml/linear-regression.md
       - Logistic regression: classical-ml/logistic-regression.md
       - Support vector machines: classical-ml/svm.md
       - Naive Bayes: classical-ml/naive-bayes.md

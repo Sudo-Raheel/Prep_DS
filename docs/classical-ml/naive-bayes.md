@@ -1,6 +1,6 @@
-# 3. Naive Bayes
+# 4. Naive Bayes
 
-## 3.1 The model
+## 4.1 The model
 
 Naive Bayes (NB) is a **generative** classifier. It models $P(x,y)$ and applies Bayes’ rule:
 
@@ -20,7 +20,7 @@ $$
 \hat y=\arg\max_c\Big[\log P(y=c)+\sum_{j=1}^d\log P(x_j\mid y=c)\Big]
 $$
 
-## 3.2 Training is counting (MLE)
+## 4.2 Training is counting (MLE)
 
 The priors are $\hat P(y=c)=n_c/n$. The likelihood depends on the feature type:
 
@@ -34,7 +34,7 @@ Here $N_{cj}$ is the total count of word $j$ in class $c$, and $N_c=\sum_jN_{cj}
 
 Training is a single pass over the data with no optimization, which is why NB is so fast and scalable.
 
-## 3.3 Laplace (additive) smoothing
+## 4.3 Laplace (additive) smoothing
 
 If a word never appears in class $c$ in training, then $\hat\theta_{cj}=0$. Any test document containing it gets $P(x\mid c)=0$, and the whole product is killed by one unseen word. The fix is **additive smoothing**, with $V$ the vocabulary size:
 
@@ -42,9 +42,9 @@ $$
 \hat\theta_{cj}=\frac{N_{cj}+\alpha}{N_c+\alpha V}
 $$
 
-With $\alpha=1$ this is Laplace smoothing. It is the **posterior mean** under a symmetric Dirichlet($\alpha$) prior. (An earlier draft of these notes called it “MAP-style”, which was loose. See Q2 in §3.7 for the precise statement.) A larger $\alpha$ pulls all words toward uniform and trades variance for bias.
+With $\alpha=1$ this is Laplace smoothing. It is the **posterior mean** under a symmetric Dirichlet($\alpha$) prior. (An earlier draft of these notes called it “MAP-style”, which was loose. See Q2 in §4.8 for the precise statement.) A larger $\alpha$ pulls all words toward uniform and trades variance for bias.
 
-## 3.4 Worked smoothing demo
+## 4.4 Worked smoothing demo
 
 <div class="widget" id="w-nb" markdown="0">
 <div class="wnote" style="margin-top:0">Training counts (spam total 60, ham total 53, prior spam 0.4). Pick the words in your message (counts shown as spam/ham):</div>
@@ -87,7 +87,7 @@ A toy multinomial spam filter. Vocabulary $V=7$, class totals $N_{\text{spam}}=6
 - Small $\alpha$ (about 0.1 to 1) makes the posterior finite, and the per-word log ratios show which words push toward spam or ham.
 - Large $\alpha$ (about 3) shrinks all the log ratios toward 0, pulling the model toward the priors. This is the bias side.
 
-## 3.5 Why it works despite being “wrong”
+## 4.5 Why it works despite being “wrong”
 
 The independence assumption is almost never true, yet NB often classifies well:
 
@@ -95,7 +95,7 @@ The independence assumption is almost never true, yet NB often classifies well:
 - **Low variance.** It estimates $O(dK)$ parameters, so it behaves well with little data and in high dimensions. This is the bias-variance trade in action.
 - **The cost:** posteriors are **poorly calibrated** and usually pushed toward 0 or 1. Correlated features get “double counted”, so if features A and B carry the same signal, the evidence is added twice.
 
-## 3.6 Link to logistic regression (generative vs discriminative)
+## 4.6 Link to logistic regression (generative vs discriminative)
 
 For Gaussian NB with a **shared** per-feature variance $\sigma_j^2$ across classes, the log-odds are linear in $x$:
 
@@ -115,7 +115,7 @@ So it has exactly the logistic-regression form, but the parameters come from cou
 
 This is the Ng and Jordan (2002) comparison: NB reaches its (higher) asymptotic error with far fewer samples, while LR eventually wins as $n$ grows.
 
-## 3.7 Interview points
+## 4.7 Interview points
 
 - Work in log space, since a product of hundreds of small probabilities underflows.
 - Pick the variant by feature type: Gaussian for continuous, multinomial for counts and TF-IDF, Bernoulli for binary presence.
@@ -124,7 +124,7 @@ This is the Ng and Jordan (2002) comparison: NB reaches its (higher) asymptotic 
 - Don’t trust the probabilities. Calibrate them (Platt or isotonic) if you need them.
 - Smoothing $\alpha$ is a hyperparameter tuned by cross-validation, and the unseen-word problem is the classic follow-up question.
 
-## 3.8 Practice questions and worked answers
+## 4.8 Practice questions and worked answers
 
 ### Q1. Duplicating a feature $k$ times
 
@@ -176,7 +176,7 @@ So the log-odds equal $w^\top x+b$, with $w_j$ the **log odds ratio** of feature
 - **Relax independence:** semi-naive models such as TAN (tree-augmented NB) or averaged one-dependence estimators (AODE).
 - **Switch to a discriminative model** such as logistic regression if calibrated probabilities matter most, since it learns weights that account for correlated features.
 
-## 3.9 Assumptions and inductive bias
+## 4.9 Assumptions and inductive bias
 
 **Assumptions**
 
@@ -187,14 +187,14 @@ So the log-odds equal $w^\top x+b$, with $w_j$ the **log odds ratio** of feature
 
 **Inductive bias**
 
-- A **high-bias, low-variance** model. Evidence from each feature is added in log space, so features never interact and each contributes additively (§3.1, §3.6).
+- A **high-bias, low-variance** model. Evidence from each feature is added in log space, so features never interact and each contributes additively (§4.1, §4.6).
 - It works well when data is scarce, because it estimates only $O(dK)$ parameters.
 
 **What breaks when violated**
 
 | Violation | Symptom | How to check | Usual fix |
 |------------------|------------------|------------------|------------------|
-| Correlated features | Overconfident probabilities, double-counted evidence (§3.8 Q1, Q4) | Pairwise correlations or mutual information between features within a class | Remove redundant features, calibrate (Platt or isotonic), or use a semi-naive model such as TAN |
+| Correlated features | Overconfident probabilities, double-counted evidence (§4.8 Q1, Q4) | Pairwise correlations or mutual information between features within a class | Remove redundant features, calibrate (Platt or isotonic), or use a semi-naive model such as TAN |
 | Wrong distribution form | Poor likelihoods, for example for skewed continuous features | Histogram per class against the fitted Gaussian | Transform (e.g. $\log$), bin the feature, or use KDE |
-| Unseen feature values | Zero probabilities that wipe out a class | Count zeros per class | Additive smoothing $\alpha$ (§3.3) |
+| Unseen feature values | Zero probabilities that wipe out a class | Count zeros per class | Additive smoothing $\alpha$ (§4.3) |
 | Need for good probabilities | High accuracy but a poor Brier score or log loss | Reliability diagram | Calibration, or switch to logistic regression |
