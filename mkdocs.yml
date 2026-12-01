@@ -29,6 +29,15 @@ nav:
       - k-Nearest Neighbors: classical-ml/knn.md
       - Decision trees: classical-ml/decision-trees.md
       - Cross-model comparison: classical-ml/comparison.md
+  - Deep learning basics:
+      - Overview: deep-learning/index.md
+      - Backpropagation: deep-learning/backpropagation.md
+      - Loss functions: deep-learning/loss-functions.md
+      - SGD vs Adam: deep-learning/sgd-vs-adam.md
+      - Dropout: deep-learning/dropout.md
+      - Batch normalization: deep-learning/batch-normalization.md
+      - Overfitting: deep-learning/overfitting.md
+      - Part 1 at a glance: deep-learning/summary.md
   - Statistical inference:
       - p-values and tests:
           - Overview: statistical-inference/p-value/index.md
@@ -75,3 +84,4 @@ extra_javascript:
   - javascripts/ab-testing.js
   - https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js
   - javascripts/classic-ml.js
+  - javascripts/deep-learning.js
