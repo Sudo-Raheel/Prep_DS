@@ -38,6 +38,16 @@ nav:
       - Batch normalization: deep-learning/batch-normalization.md
       - Overfitting: deep-learning/overfitting.md
       - Part 1 at a glance: deep-learning/summary.md
+  - ML breadth mock round:
+      - Overview: ml-breadth/index.md
+      - Categorical features: ml-breadth/categorical-features.md
+      - Fundamentals: ml-breadth/fundamentals.md
+      - Dropout and normalization: ml-breadth/dropout-and-normalization.md
+      - Adam vs SGD: ml-breadth/adam-vs-sgd.md
+      - Evaluation metrics: ml-breadth/metrics.md
+      - Imbalanced data: ml-breadth/imbalanced-data.md
+      - Anomaly detection: ml-breadth/anomaly-detection.md
+      - Common slips and scorecard: ml-breadth/slips-and-scores.md
   - Statistical inference:
       - p-values and tests:
           - Overview: statistical-inference/p-value/index.md
