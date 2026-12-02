@@ -3,7 +3,6 @@ site_description: Data Science interview prep notes
 theme:
   name: material
   features:
-    - navigation.sections
     - navigation.top
     - search.suggest
     - content.code.copy
