@@ -46,7 +46,6 @@ nav:
       - Evaluation metrics: ml-breadth/metrics.md
       - Imbalanced data: ml-breadth/imbalanced-data.md
       - Anomaly detection: ml-breadth/anomaly-detection.md
-      - Common slips and scorecard: ml-breadth/slips-and-scores.md
   - Statistical inference:
       - p-values and tests:
           - Overview: statistical-inference/p-value/index.md

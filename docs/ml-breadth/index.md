@@ -13,13 +13,11 @@ Covered so far: a warm-up tutorial on categorical features, then Mock Questions 
 5.  [Evaluation metrics](metrics.md): Q6 precision/recall/F1, Q7 ROC-AUC vs PR-AUC
 6.  [Imbalanced data](imbalanced-data.md): Q8 undersampling, oversampling, SMOTE, calibration
 7.  [Anomaly detection](anomaly-detection.md): Q9 isolation forest, Q10 autoencoders
-8.  [Common slips and scorecard](slips-and-scores.md)
 
 ## Conventions
 
 - Every abbreviation and symbol is spelled out where it first appears in each page.
 - Each answer is written the way you could say it aloud in about 2 minutes.
-- "Common slips" are the mistakes made during the mock, so you can avoid repeating them. They are collected on [one page](slips-and-scores.md).
 - Where a topic already has a full derivation elsewhere on this site, the page links to it: [Deep learning basics](../deep-learning/index.md), [AUC and ROC](../classification/auc.md), [Classical ML algorithms](../classical-ml/index.md).
 
 ## Questions at a glance
