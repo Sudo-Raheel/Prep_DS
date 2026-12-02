@@ -46,6 +46,15 @@ nav:
       - Evaluation metrics: ml-breadth/metrics.md
       - Imbalanced data: ml-breadth/imbalanced-data.md
       - Anomaly detection: ml-breadth/anomaly-detection.md
+      - Bias-variance, CV, leakage: ml-breadth/bias-variance-cv-leakage.md
+      - Loss functions: ml-breadth/loss-functions.md
+      - Logistic regression: ml-breadth/logistic-regression.md
+      - Trees and forests: ml-breadth/trees-and-forests.md
+      - Gradient boosting: ml-breadth/gradient-boosting.md
+      - Optimization and training: ml-breadth/training-dynamics.md
+      - Thresholds and retrieval: ml-breadth/thresholds-and-retrieval.md
+      - Cost-sensitive and label noise: ml-breadth/cost-sensitive-and-label-noise.md
+      - Clustering: ml-breadth/clustering.md
   - Statistical inference:
       - p-values and tests:
           - Overview: statistical-inference/p-value/index.md

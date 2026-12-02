@@ -1,10 +1,13 @@
 # ML breadth mock round
 
-**Checkpoint v1: questions, answers and discussions.** Prepared 2 Dec 2026 for Interview 1 (Science Breadth) on 4 Dec.
+Questions, answers and discussions from the mock rounds for Interview 1 (Science Breadth) on 4 Dec 2026.
 
-Covered so far: a warm-up tutorial on categorical features, then Mock Questions 1 to 10 from the checklist. Next up: transformers (Question 11, self-attention), then attention complexity, the full transformer, and positional information.
+- **Checkpoint v1** (prepared 2 Dec): the categorical-features warm-up and Questions 1 to 10.
+- **Checkpoint v2** (prepared 3 Dec): Questions 12 to 29, plus the open items.
 
 ## Contents
+
+**Checkpoint v1**
 
 1.  [Categorical features](categorical-features.md) (warm-up tutorial)
 2.  [Fundamentals](fundamentals.md): Q1 under/overfitting, Q2 L1 vs L2
@@ -14,10 +17,25 @@ Covered so far: a warm-up tutorial on categorical features, then Mock Questions 
 6.  [Imbalanced data](imbalanced-data.md): Q8 undersampling, oversampling, SMOTE, calibration
 7.  [Anomaly detection](anomaly-detection.md): Q9 isolation forest, Q10 autoencoders
 
+**Checkpoint v2**
+
+8.  [Bias-variance, cross-validation, leakage](bias-variance-cv-leakage.md): Q12, Q13, Q14
+9.  [Loss functions](loss-functions.md): Q15 MSE, MAE, Huber, hinge
+10. [Logistic regression](logistic-regression.md): Q16
+11. [Decision trees and random forests](trees-and-forests.md): Q17, Q18
+12. [Gradient boosted trees and ensembles](gradient-boosting.md): Q19 (six parts), Q20
+13. [Optimization and training](training-dynamics.md): Q21 vanishing gradients, Q22 SGD and batch size
+14. [Metrics for thresholds and retrieval](thresholds-and-retrieval.md): Q23 precision@k and cost threshold, Q24 retriever metrics
+15. [Cost-sensitive learning and label noise](cost-sensitive-and-label-noise.md): Q25 focal loss, Q26 label noise
+16. [Clustering](clustering.md): Q28 k-means, Q29 DBSCAN
+
+(There is no Q11 or Q27 page: Q11 is the transformer question that starts the next checkpoint, and Q27 was not part of these notes.)
+
 ## Conventions
 
-- Every abbreviation and symbol is spelled out where it first appears in each page.
+- Every abbreviation and symbol is defined where it first appears on a page.
 - Each answer is written the way you could say it aloud in about 2 minutes.
+- "Assumptions and inductive bias" are given for the main algorithms.
 - Where a topic already has a full derivation elsewhere on this site, the page links to it: [Deep learning basics](../deep-learning/index.md), [AUC and ROC](../classification/auc.md), [Classical ML algorithms](../classical-ml/index.md).
 
 ## Questions at a glance
@@ -35,9 +53,46 @@ Covered so far: a warm-up tutorial on categorical features, then Mock Questions 
 | Q8 | Undersampling, oversampling, SMOTE, calibration | [Imbalanced data](imbalanced-data.md) |
 | Q9 | Isolation forest | [Anomaly detection](anomaly-detection.md#mock-q9-isolation-forest) |
 | Q10 | Autoencoder anomaly detection | [Anomaly detection](anomaly-detection.md#mock-q10-autoencoder-anomaly-detection) |
+| Q12 | Bias-variance trade-off | [Bias-variance, CV, leakage](bias-variance-cv-leakage.md#q12-bias-variance-trade-off) |
+| Q13 | Cross-validation | [Bias-variance, CV, leakage](bias-variance-cv-leakage.md#q13-cross-validation) |
+| Q14 | Data leakage | [Bias-variance, CV, leakage](bias-variance-cv-leakage.md#q14-data-leakage) |
+| Q15 | MSE, MAE, Huber, hinge | [Loss functions](loss-functions.md) |
+| Q16 | Logistic regression | [Logistic regression](logistic-regression.md) |
+| Q17 | Decision trees | [Trees and forests](trees-and-forests.md#q17-decision-trees) |
+| Q18 | Random forest | [Trees and forests](trees-and-forests.md#q18-random-forest) |
+| Q19 | Gradient boosted trees | [Gradient boosting](gradient-boosting.md#q19-gradient-boosted-trees-taught-in-six-parts) |
+| Q20 | Bagging vs boosting vs stacking | [Gradient boosting](gradient-boosting.md#q20-bagging-vs-boosting-vs-stacking) |
+| Q21 | Vanishing and exploding gradients | [Optimization and training](training-dynamics.md#q21-vanishing-and-exploding-gradients) |
+| Q22 | Gradient descent, batch size, learning rate | [Optimization and training](training-dynamics.md#q22-gradient-descent-sgd-mini-batch-batch-size-and-learning-rate) |
+| Q23 | Precision@k, recall at fixed precision, cost threshold | [Thresholds and retrieval](thresholds-and-retrieval.md#q23-precisionk-recall-at-fixed-precision-threshold-from-cost) |
+| Q24 | Evaluating a retriever | [Thresholds and retrieval](thresholds-and-retrieval.md#q24-evaluating-a-retriever) |
+| Q25 | Cost-sensitive learning, focal loss | [Label noise](cost-sensitive-and-label-noise.md#q25-cost-sensitive-learning-and-focal-loss) |
+| Q26 | Label noise | [Label noise](cost-sensitive-and-label-noise.md#q26-label-noise) |
+| Q28 | k-means | [Clustering](clustering.md#q28-k-means) |
+| Q29 | DBSCAN | [Clustering](clustering.md#q29-dbscan) |
 
-## Next in the checklist
+## Still open (as of 3 Dec)
 
-Transformers (Section 9 of the checklist): self-attention mathematics (queries, keys, values, scaled dot product, why divide by the square root of the key dimension, multi-head attention); attention complexity $O(n^2)$; the transformer end to end (encoder vs decoder, masked vs next-token pre-training, causal masking); parameters in an attention layer; positional encodings.
+**All the 5s in sections 1 to 8 of the checklist are done.**
 
-Still open from the 5s: nothing outside Section 9, except a quick pass at PCA, k-means, DBSCAN and Gaussian mixtures (sample questions 24 and 25), calibration, and Cohen's kappa.
+**4s still open (highest priority)**
+
+1. DBSCAN and HDBSCAN: finish (varying density, how to choose $\varepsilon$ and minPts, why HDBSCAN helps, use for coordinated bot networks).
+2. PCA (covariance matrix, eigenvectors and eigenvalues, explained variance, relation to SVD, when it fails).
+3. Backpropagation (chain rule).
+4. Overfitting controls in deep networks (weight decay, dropout, early stopping, data augmentation).
+5. Weak supervision (parked; formal answer: label model, assumptions, failure).
+6. Stacking (only a one-liner), k-means++ (parked), AdamW (skipped; one-line version in [Adam vs SGD](adam-vs-sgd.md#adamw-one-sentence-is-enough)).
+
+**3s still open**
+
+- MLE vs MAP vs full Bayesian; generative vs discriminative.
+- Feature engineering beyond encoding (missing values, outliers); feature selection (filter, wrapper, embedded); curse of dimensionality (only touched).
+- Linear regression (assumptions, normal equations, multicollinearity, residuals); SVM (kernel trick, support vectors, $C$, large-data cost).
+- SHAP, permutation importance, partial dependence.
+- Weight initialization and learning-rate schedules (only touched).
+- Bootstrap confidence intervals (only touched); Cohen's kappa; MAP and other ranking metrics.
+- Ensembles for imbalance; positive-unlabeled learning; semi-supervised learning; label selection bias and delayed labels (only touched).
+- Gaussian mixture models and EM; local outlier factor, one-class SVM, KDE, Mahalanobis, robust statistics; evaluating clustering and anomaly detection without labels.
+- SVD and low-rank factorization; t-SNE and UMAP; autoencoders vs PCA (only touched); variational autoencoder basics.
+- Activation functions and their gradients; RNN, LSTM, GRU; embeddings for categorical features (only touched).
