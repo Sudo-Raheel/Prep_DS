@@ -2,12 +2,15 @@
 
 ## 3.1 Geometry: where the margin comes from
 
+In a Support Vector Machine, the **margin** is the empty space (a buffer zone) between the decision boundary and the closest data points from each class. Rather than drawing just any line (hyperplane) that separates the two groups, an SVM looks for the boundary that leaves the **widest possible gap** between them. The closest points, the ones that pin the gap down, are the **support vectors**.
+
 Labels are $y\in\{-1,+1\}$ (not 0/1), and the classifier is $f(x)=w^\top x+b$ with prediction $\mathrm{sign}(f(x))$.
 
 The distance from $x_i$ to the hyperplane $w^\top x+b=0$ is $\dfrac{|w^\top x_i+b|}{\lVert w\rVert}$, which for a correctly classified point equals $\dfrac{y_if(x_i)}{\lVert w\rVert}$.
 
 The margin is the distance to the closest point. The scale of $(w,b)$ is arbitrary, so fix it by requiring $\min_iy_if(x_i)=1$. The margin is then $\dfrac1{\lVert w\rVert}$ on each side, a **total width of $\dfrac2{\lVert w\rVert}$**.
 
+```text
 class +1  (y f(x) >= 1)
        o  o         o
                        f(x) = +1  - - - - - - -   <- margin boundary
@@ -18,6 +21,7 @@ class +1  (y f(x) >= 1)
        []   []     []
             class -1  (y f(x) >= 1)
        (s = support vector, lying on or inside a margin boundary)
+```
 
 Maximizing the margin means minimizing $\lVert w\rVert$. The **hard-margin primal** is:
 
@@ -40,6 +44,31 @@ At the optimum $\xi_i=\max(0,\,1-y_if(x_i))$. Substituting gives the unconstrain
 $$
 \boxed{\ \tfrac12\lVert w\rVert^2+C\sum_i\max\big(0,\,1-y_if(x_i)\big)\ }
 $$
+
+### The hinge loss, term by term
+
+The loss for a single point, with $f(x)=w^\top x+b$ and $y\in\{-1,+1\}$, is:
+
+$$
+\ell\big(y,f(x)\big)=\max\big(0,\;1-y\cdot f(x)\big)
+$$
+
+The product $y\cdot f(x)$ is the quantity to watch. It is positive when the prediction has the right sign, and it reaches $1$ exactly on the margin boundary.
+
+| Where the point sits | Value of $y\cdot f(x)$ | Loss | Meaning |
+|---|---|---|---|
+| Outside the margin, correct side | $\ge 1$ | $0$ | Correct with a margin of at least 1, so there is no penalty |
+| Inside the margin, correct side | $0< y\cdot f(x)<1$ | $1-y\,f(x)$, between 0 and 1 | The sign is right, but the point lies inside the desired buffer zone, so a small linear penalty applies |
+| Wrong side of the boundary | $y\cdot f(x)<0$ | $1-y\,f(x)>1$ | Misclassified, and the penalty grows linearly with how far past the boundary the point is |
+
+![Hinge loss plotted against y times f(x): zero to the right of 1, sloping up to the left](img/hinge-loss.png)
+
+**Why "hinge"?** Plotted against $y\cdot f(x)$, the loss is a piecewise-linear curve with a sharp bend (the hinge) at $y\cdot f(x)=1$. To the right of the bend it is flat at $0$, and to the left it slopes upward as a straight line.
+
+Two consequences follow, and the rest of the chapter relies on them:
+
+- **Sparsity.** Points with $y\cdot f(x)\ge1$ contribute zero loss and zero gradient, so only points on or inside the margin (the support vectors) shape the solution.
+- **Link to the slack variables.** The slack $\xi_i$ above is exactly this loss: $\xi_i=\max(0,1-y_if(x_i))$. So $\xi_i=0$ outside the margin, $0<\xi_i\le1$ inside it, and $\xi_i>1$ when misclassified.
 
 This has the same structure as regularized logistic regression, with hinge loss in place of log loss. $C$ is the inverse of the regularization strength, so a large $C$ means a hard penalty on violations. The hinge loss is exactly zero beyond the margin, so confident points contribute nothing to the gradient, whereas log loss never reaches zero.
 
