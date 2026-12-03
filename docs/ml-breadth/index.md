@@ -5,6 +5,7 @@ Questions, answers and discussions from the mock rounds for Interview 1 (Science
 - **Checkpoint v1** (prepared 2 Dec): the categorical-features warm-up and Questions 1 to 10.
 - **Checkpoint v2** (prepared 3 Dec): Questions 12 to 29, plus the open items.
 - **Checkpoint v3** (3 Dec): DBSCAN and HDBSCAN in depth.
+- **Checkpoint v4** (3 Dec): final definitions for DBSCAN/HDBSCAN, graph clustering, PCA, time series, self-supervised learning and GANs.
 
 ## Contents
 
@@ -29,7 +30,15 @@ Questions, answers and discussions from the mock rounds for Interview 1 (Science
 14. [Metrics for thresholds and retrieval](thresholds-and-retrieval.md): Q23 precision@k and cost threshold, Q24 retriever metrics
 15. [Cost-sensitive learning and label noise](cost-sensitive-and-label-noise.md): Q25 focal loss, Q26 label noise
 16. [Clustering](clustering.md): Q28 k-means, Q29 DBSCAN
-17. [DBSCAN and HDBSCAN](dbscan-hdbscan.md): parameters, k-distance plot, HDBSCAN, bot networks (checkpoint v3)
+17. [DBSCAN and HDBSCAN](dbscan-hdbscan.md): parameters, k-distance plot, HDBSCAN, bot networks (checkpoint v3, final definitions in v4)
+
+**Checkpoint v4**
+
+18. [Graph clustering for bot rings](graph-clustering.md): GCN embeddings, Louvain, spectral
+19. [PCA](pca.md)
+20. [Time series anomalies](time-series.md) (parked)
+21. [Self-supervised learning](self-supervised-learning.md): masked and contrastive pretraining, linear probe
+22. [GANs and oversampling](gans.md)
 
 (There is no Q11 or Q27 page: Q11 is the transformer question that starts the next checkpoint, and Q27 was not part of these notes.)
 
@@ -73,17 +82,11 @@ Questions, answers and discussions from the mock rounds for Interview 1 (Science
 | Q28 | k-means | [Clustering](clustering.md#q28-k-means) |
 | Q29 | DBSCAN | [Clustering](clustering.md#q29-dbscan) |
 
-## Still open (as of 3 Dec)
+## Still open (as of v4, 3 Dec)
 
-**All the 5s in sections 1 to 8 of the checklist are done.**
+**Next:** weak supervision, a quick-fire round, time series (revisit), backpropagation, overfitting controls in deep networks, stacking (only a one-liner), k-means++ (parked), AdamW (one-line version in [Adam vs SGD](adam-vs-sgd.md#adamw-one-sentence-is-enough)), Gaussian mixtures and EM.
 
-**4s still open (highest priority)**
-
-1. PCA (covariance matrix, eigenvectors and eigenvalues, explained variance, relation to SVD, when it fails).
-2. Backpropagation (chain rule).
-3. Overfitting controls in deep networks (weight decay, dropout, early stopping, data augmentation).
-4. Weak supervision (parked; formal answer: label model, assumptions, failure).
-5. Stacking (only a one-liner), k-means++ (parked), AdamW (skipped; one-line version in [Adam vs SGD](adam-vs-sgd.md#adamw-one-sentence-is-enough)).
+**Deferred:** transformers and checklist sections 9 to 17.
 
 **3s still open**
 
@@ -94,6 +97,6 @@ Questions, answers and discussions from the mock rounds for Interview 1 (Science
 - Weight initialization and learning-rate schedules (only touched).
 - Bootstrap confidence intervals (only touched); Cohen's kappa; MAP and other ranking metrics.
 - Ensembles for imbalance; positive-unlabeled learning; semi-supervised learning; label selection bias and delayed labels (only touched).
-- Gaussian mixture models and EM; local outlier factor, one-class SVM, KDE, Mahalanobis, robust statistics; evaluating clustering and anomaly detection without labels.
-- SVD and low-rank factorization; t-SNE and UMAP; autoencoders vs PCA (only touched); variational autoencoder basics.
+- Local outlier factor, one-class SVM, KDE, Mahalanobis, robust statistics; evaluating clustering and anomaly detection without labels.
+- SVD and low-rank factorization; t-SNE and UMAP; variational autoencoder basics.
 - Activation functions and their gradients; RNN, LSTM, GRU; embeddings for categorical features (only touched).

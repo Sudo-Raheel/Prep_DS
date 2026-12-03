@@ -56,6 +56,11 @@ nav:
       - Cost-sensitive and label noise: ml-breadth/cost-sensitive-and-label-noise.md
       - Clustering: ml-breadth/clustering.md
       - DBSCAN and HDBSCAN: ml-breadth/dbscan-hdbscan.md
+      - Graph clustering for bot rings: ml-breadth/graph-clustering.md
+      - PCA: ml-breadth/pca.md
+      - Time series anomalies: ml-breadth/time-series.md
+      - Self-supervised learning: ml-breadth/self-supervised-learning.md
+      - GANs and oversampling: ml-breadth/gans.md
   - Statistical inference:
       - p-values and tests:
           - Overview: statistical-inference/p-value/index.md
