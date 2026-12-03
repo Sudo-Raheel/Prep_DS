@@ -12,7 +12,7 @@ $$(\text{new state's expectation} + 1)\times(\text{probability of that branch}),
 
 **Question:** A fair coin is tossed until two Heads appear in a row (HH). What is the expected number of tosses?
 
-![image](figs/exp_tikz1.png)
+![image](figs/exp_tree1.png)
 
 **Answer:**
 
@@ -37,7 +37,7 @@ $$\boxed{E_0=6}.$$
 
 **Question:** A fair coin is tossed repeatedly until the first Head appears. What is the expected number of tosses?
 
-![image](figs/exp_tikz2.png)
+![image](figs/exp_tree2.png)
 
 **Answer:**
 
@@ -53,7 +53,7 @@ $$\boxed{E=2}.$$
 
 **Question:** A fair six-sided die is rolled until the first 6 appears. What is the expected number of rolls?
 
-![image](figs/exp_tikz3.png)
+![image](figs/exp_tree3.png)
 
 **Answer:**
 
@@ -71,7 +71,7 @@ $$\boxed{E=6}.$$
 
 States: $E_0$ = nothing matched, $E_1$ = last toss H, $E_2$ = last two tosses HH.
 
-![image](figs/exp_tikz4.png)
+![image](figs/exp_tree4.png)
 
 Note that from $E_2$ another H leaves you in $E_2$, since the last two tosses are still HH.
 
@@ -107,7 +107,7 @@ $$E(\text{current state}) = \sum P(\text{next state})\bigl[E(\text{next state})+
 
 **Question:** How does first-step analysis help in Gambler’s Ruin problems?
 
-![image](figs/exp_tikz5.png)
+![image](figs/exp_tree5.png)
 
 **Answer:**
 
