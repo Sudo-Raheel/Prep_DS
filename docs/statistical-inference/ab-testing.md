@@ -231,6 +231,27 @@ power ≈ Φ( |δ|/SE − 1.96 )        (the far tail is negligible)
 n per group = ( z(1−α/2) + z(1−β) )² · V / δ²
 ```
 
+$$
+n=\frac{\left(z_{1-\alpha/2}+z_{1-\beta}\right)^2\,V}{\delta^2}
+$$
+
+**What each symbol means**
+
+| Symbol | Name | Meaning | Value in the running example |
+|---|---|---|---|
+| $n$ | Sample size per group | Number of clicks in **each** arm (A and B), not the total. Total traffic is $2n$. This is what the formula solves for. | about 70,000 |
+| $\delta$ | Minimum detectable effect (MDE) | The smallest true difference in rates, $p_B-p_A$, that you want the test to catch. It is a planning choice from the business, not something you measure. Only its size matters, so the sign does not. | $0.001$ (0.5% down to 0.4%) |
+| $V$ | Variance factor | $V=p_A(1-p_A)+p_B(1-p_B)$, the sum of the two Bernoulli variances per click. It measures how noisy one click is. It is not the variance of $\hat\delta$: that is $V/n$. | $0.00896$ |
+| $p_A,\,p_B$ | Rates in the two arms | The baseline rate and the rate you expect under the new version, used as planning values. | $0.005,\ 0.004$ |
+| $\alpha$ | Significance level | The false-alarm probability you accept: the chance of declaring an effect when there is none (Type I error). | $0.05$ |
+| $z_{1-\alpha/2}$ | Critical value for $\alpha$ | The point on the standard normal curve that leaves $\alpha/2$ in each tail (two-sided test). It sets the cutoff under $H_0$. | $1.96$ |
+| $\beta$ | Type II error rate | The chance of missing a real effect of size $\delta$. Power is $1-\beta$. | $0.20$ |
+| $z_{1-\beta}$ | Critical value for power | The point on the standard normal curve with $1-\beta$ of the area below it. It sets how far the $H_1$ curve must sit past the cutoff. | $0.84$ for 80% power ($1.28$ for 90%) |
+
+How to read it: the top, $\left(z_{1-\alpha/2}+z_{1-\beta}\right)^2$, is the price of your risk choices (false alarms and misses). For $\alpha=0.05$ and 80% power it is $(1.96+0.84)^2\approx7.84$. The bottom, $\delta^2$, is how small an effect you want to see. The $V$ on top is how noisy each click is. So **more noise, stricter error rates, or a smaller target effect all need more data**, and halving $\delta$ needs four times the clicks.
+
+Plugging in: $n = 7.84\times0.00896\,/\,0.001^2\approx70{,}000$ per group.
+
 Derivation: δ/SE = z~1−α/2~ + z~1−β~ with SE = √(V/n), solved for n.
 
 - **Baseline 0.5% → 0.4% (δ = 0.001), 80% power, α = 0.05:** n = 7.84 × 0.00896 / 10⁻⁶ ≈ 70,000 per group (about 140,000 in total).
@@ -387,6 +408,8 @@ SE of the gap           √( V / n ),  V = pA(1−pA) + pB(1−pB)
 Power                   Φ( |δ|/SE − 1.96 )
 Detectable effect       (1.96 + 0.84) × SE = 2.80 × SE   (α = 0.05, power 80%)
 Sample size per group   (z(1−α/2) + z(1−β))² · V / δ²
+                        n = clicks per group, δ = smallest effect to detect, V = pA(1−pA) + pB(1−pB),
+                        α = false-alarm rate, 1−β = power, z(·) = standard normal quantile
 Break-even precision    flag if p·gain > (1−p)·cost, e.g. p > 1/3 for $2 vs $1
 ```
 
