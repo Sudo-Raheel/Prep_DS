@@ -210,7 +210,7 @@ $$\mu_j\leftarrow\mu_j+\frac1{n_j}(x-\mu_j)$$
 
 ## Q29. DBSCAN
 
-*Part A taught; the rest is still open.*
+*The full discussion (choosing $\varepsilon$ and minPts, HDBSCAN, high dimensions, coordinated bots) is on [DBSCAN and HDBSCAN](dbscan-hdbscan.md).*
 
 Symbols: $\varepsilon$ (epsilon, `eps`) the neighborhood radius; minPts (`min_samples`) the minimum number of points within $\varepsilon$ (counting itself).
 
@@ -220,4 +220,4 @@ Symbols: $\varepsilon$ (epsilon, `eps`) the neighborhood radius; minPts (`min_sa
 
 **Algorithm.** Take an unvisited point; if it is core, start a cluster and expand through all core points reachable within $\varepsilon$ (border points join but do not expand); points reached from no core point are noise. No $k$ is needed, clusters can have arbitrary shapes, and noise gets an explicit label.
 
-**Example (1-D).** Points $1,2,3,4,10,20,21$ with $\varepsilon=1.5$ and minPts $=3$ give one cluster $\{1,2,3,4\}$ and noise $\{10,20,21\}$. With minPts $=2$ (the open check question) the clusters become $\{1,2,3,4\}$ and $\{20,21\}$, with 10 as noise.
+**Example (1-D).** Points $1,2,3,4,10,20,21$ with $\varepsilon=1.5$ and minPts $=3$ give one cluster $\{1,2,3,4\}$ and noise $\{10,20,21\}$. With minPts $=2$ the clusters become $\{1,2,3,4\}$ and $\{20,21\}$, with 10 as noise.
