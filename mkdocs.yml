@@ -90,6 +90,7 @@ nav:
           - Formula sheet: probability/basics/formula-sheet.md
       - First-step expectation: probability/expectation-first-step.md
       - MLE and MAP: probability/mle-map.md
+      - Q&A: probability/qa.md
   - Model evaluation:
       - Overview: model-evaluation/index.md
       - Data drift: model-evaluation/drift.md
