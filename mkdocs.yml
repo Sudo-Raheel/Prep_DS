@@ -37,6 +37,8 @@ nav:
       - Batch normalization: deep-learning/batch-normalization.md
       - Overfitting: deep-learning/overfitting.md
       - Part 1 at a glance: deep-learning/summary.md
+  - Transformers:
+      - Illustrated: transformers/illustrated.md
   - ML breadth mock round:
       - Overview: ml-breadth/index.md
       - Categorical features: ml-breadth/categorical-features.md
@@ -123,3 +125,4 @@ extra_javascript:
   - javascripts/classic-ml.js
   - javascripts/deep-learning.js
   - javascripts/probability-basics.js
+  - javascripts/transformers-illustrated.js
