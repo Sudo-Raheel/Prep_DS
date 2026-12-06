@@ -67,6 +67,12 @@ $$
 
 The square makes direction irrelevant: a large error in either direction is worth fixing. Dividing by $H$ turns the gradient into the right step size (gradient over curvature, a Newton step), like the minimum $-b^2/4a$ of a parabola $ax^2+bx$.
 
+**Why $H$ is needed.** $G$ is the slope of the parabola and $H$ its curvature; without $H$ there is no step size and no way to say how much loss a correction removes.
+
+- **$H$ normalizes for node size.** $G$ grows with $n$, so $G^2$ grows like $n^2$ and would always favour big nodes. With squared error ($h=1$, $H=n$): 100 samples with error 0.1 give $G^2=100$, one sample with error 1 gives $G^2=1$, yet each correction removes the same loss, 0.5. $G^2/H$ gives 1 and 1, correctly.
+- **$H$ measures sensitivity for log loss.** $h=p(1-p)$ is small for confidently wrong samples, where the loss is nearly linear in the logit and a large step keeps paying off. Same $G=-1$: an uncertain node ($H=2.0$) gets $w=+0.5$ and removes 0.25; a confidently wrong node ($H=0.2$) gets $w=+5.0$ and removes 2.5.
+- **First-order boosting** (classic GBM) effectively sets $h=1$: splits by variance reduction of the gradients, leaf values by a separate line search. Second-order (XGBoost, LightGBM) uses the true curvature in both.
+
 **Worked example.** Six samples, all at $p=0.2$: two frauds ($g=-0.8$ each) and four legit ($g=+0.2$ each); every $h=0.16$; $\lambda=0$. Sorted by amount: legit × 4, then fraud × 2.
 
 | Node | Samples | $G$ | $H$ | Score $G^2/H$ |
