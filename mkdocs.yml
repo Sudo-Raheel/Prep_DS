@@ -27,6 +27,7 @@ nav:
       - Naive Bayes: classical-ml/naive-bayes.md
       - k-Nearest Neighbors: classical-ml/knn.md
       - Decision trees: classical-ml/decision-trees.md
+      - Gradient boosting: classical-ml/gradient-boosting.md
       - Cross-model comparison: classical-ml/comparison.md
   - Deep learning basics:
       - Overview: deep-learning/index.md

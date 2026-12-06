@@ -1,6 +1,6 @@
 # Classic ML Models: Interview Tutorial Notes
 
-Covers six model families, each with a tutorial, derivations, interview points, and worked practice questions.
+Covers six model families (plus a chapter on gradient boosting), each with a tutorial, derivations, interview points, and worked practice questions.
 
 ## Contents
 
@@ -10,7 +10,8 @@ Covers six model families, each with a tutorial, derivations, interview points, 
 4.  [Naive Bayes](naive-bayes.md)
 5.  [k-Nearest Neighbors (k-NN)](knn.md)
 6.  [Decision trees (Gini vs entropy)](decision-trees.md)
-7.  [Cross-model comparison](comparison.md)
+7.  [Gradient boosting for binary classification](gradient-boosting.md)
+8.  [Cross-model comparison](comparison.md)
 
 > **Interactive notes.** The widgets in these chapters are live, so drag the sliders and click the buttons. Each one is followed by a short written summary of what it shows.
 
