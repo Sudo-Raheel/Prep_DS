@@ -1,0 +1,3729 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Data Science interview prep notes">
+      
+      
+      
+      
+        <link rel="prev" href="../cost-sensitive-and-label-noise/">
+      
+      
+        <link rel="next" href="../dbscan-hdbscan/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Clustering - Prep DS</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#unsupervised-learning-clustering" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Prep DS" class="md-header__button md-logo" aria-label="Prep DS" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Prep DS
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Clustering
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Prep DS" class="md-nav__button md-logo" aria-label="Prep DS" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Prep DS
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cheatsheet/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cheat sheet
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Classification
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Classification
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../classification/logit-multiclass/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Logistic & multiclass
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../classification/auc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AUC & ROC
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../classification/naive-bayes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Naive Bayes for fraud
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../classification/qa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Q&A
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Classical ML algorithms
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Classical ML algorithms
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../classical-ml/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../classical-ml/linear-regression/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Linear regression
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../classical-ml/logistic-regression/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Logistic regression
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../classical-ml/svm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Support vector machines
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../classical-ml/naive-bayes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Naive Bayes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../classical-ml/knn/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    k-Nearest Neighbors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../classical-ml/decision-trees/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Decision trees
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../classical-ml/gradient-boosting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Gradient boosting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../classical-ml/comparison/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cross-model comparison
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deep learning basics
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Deep learning basics
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deep-learning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deep-learning/backpropagation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backpropagation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deep-learning/loss-functions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Loss functions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deep-learning/sgd-vs-adam/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SGD vs Adam
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deep-learning/dropout/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dropout
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deep-learning/batch-normalization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Batch normalization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deep-learning/overfitting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overfitting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deep-learning/summary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 1 at a glance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Transformers
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Transformers
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../transformers/illustrated/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Illustrated
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ML breadth mock round
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ML breadth mock round
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../categorical-features/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Categorical features
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fundamentals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fundamentals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dropout-and-normalization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dropout and normalization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../adam-vs-sgd/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Adam vs SGD
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../metrics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Evaluation metrics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../imbalanced-data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Imbalanced data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../anomaly-detection/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Anomaly detection
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../bias-variance-cv-leakage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bias-variance, CV, leakage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../loss-functions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Loss functions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../logistic-regression/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Logistic regression
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../trees-and-forests/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Trees and forests
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../gradient-boosting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Gradient boosting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../training-dynamics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Optimization and training
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../thresholds-and-retrieval/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Thresholds and retrieval
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cost-sensitive-and-label-noise/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cost-sensitive and label noise
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Clustering
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Clustering
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#q28-k-means" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q28. k-means
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Q28. k-means">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#lloyds-algorithm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lloyd's algorithm
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#choosing-k" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Choosing \(k\)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#assumptions-and-inductive-bias" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Assumptions and inductive bias
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#failure-cases-one-by-one" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Failure cases, one by one
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Failure cases, one by one">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-non-convex-shapes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Non-convex shapes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-different-sizes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Different sizes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-different-densities" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Different densities
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-elongated-or-correlated-clusters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Elongated or correlated clusters
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-outliers-pull-the-mean" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Outliers pull the mean
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6-high-dimensions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. High dimensions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#7-unscaled-features" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Unscaled features
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#8-local-minima" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Local minima
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mini-batch-k-means" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mini-batch k-means
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#q29-dbscan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q29. DBSCAN
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dbscan-hdbscan/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DBSCAN and HDBSCAN
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../graph-clustering/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Graph clustering for bot rings
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pca/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PCA
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../time-series/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Time series anomalies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../self-supervised-learning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Self-supervised learning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../gans/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GANs and oversampling
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Statistical inference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Statistical inference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_8_1" id="__nav_8_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    p-values and tests
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    p-values and tests
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../statistical-inference/p-value/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../statistical-inference/p-value/t-distribution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    t-distribution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../statistical-inference/p-value/one-sample-t/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    One-sample t-test
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../statistical-inference/p-value/two-sample-t/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Two-sample t-test
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../statistical-inference/p-value/paired-t/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Paired t-test
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../statistical-inference/p-value/z-test/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    z-test
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../statistical-inference/p-value/wilcoxon/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Wilcoxon signed-rank
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../statistical-inference/p-value/chi-square/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chi-square independence
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../statistical-inference/p-value/anova/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    One-way ANOVA
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../statistical-inference/ab-testing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    A/B testing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../statistical-inference/qa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Q&A
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Probability
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Probability
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_9_1" id="__nav_9_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Basics
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_9_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Basics
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../probability/basics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../probability/basics/conditional-probability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Conditional probability
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../probability/basics/total-probability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Total probability and trees
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../probability/basics/bayes-theorem/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Bayes' theorem
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../probability/basics/independence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Independence
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../probability/basics/expectation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Expectation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../probability/basics/variance-covariance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Variance and covariance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../probability/basics/bernoulli-binomial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7a. Bernoulli and Binomial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../probability/basics/poisson-exponential/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7b. Poisson and Exponential
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../probability/basics/normal-clt/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7c. Normal and CLT
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../probability/basics/qa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview Q&A
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../probability/basics/formula-sheet/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Formula sheet
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../probability/expectation-first-step/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    First-step expectation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../probability/mle-map/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MLE and MAP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../probability/qa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Q&A
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" >
+        
+          
+          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Model evaluation
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Model evaluation
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../model-evaluation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../model-evaluation/drift/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data drift
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../optimization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Optimization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sql/roadmap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SQL roadmap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../system-design/roadmap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    System design roadmap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../puzzles/fermi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Puzzles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../general-qa/interview-questions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    General Q&A
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#q28-k-means" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q28. k-means
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Q28. k-means">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#lloyds-algorithm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lloyd's algorithm
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#choosing-k" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Choosing \(k\)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#assumptions-and-inductive-bias" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Assumptions and inductive bias
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#failure-cases-one-by-one" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Failure cases, one by one
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Failure cases, one by one">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-non-convex-shapes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Non-convex shapes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-different-sizes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Different sizes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-different-densities" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Different densities
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-elongated-or-correlated-clusters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Elongated or correlated clusters
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-outliers-pull-the-mean" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Outliers pull the mean
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6-high-dimensions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. High dimensions
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#7-unscaled-features" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Unscaled features
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#8-local-minima" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Local minima
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mini-batch-k-means" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mini-batch k-means
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#q29-dbscan" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q29. DBSCAN
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="unsupervised-learning-clustering">Unsupervised learning: clustering<a class="headerlink" href="#unsupervised-learning-clustering" title="Permanent link">&para;</a></h1>
+<p><em>In progress.</em> k-means and DBSCAN so far.</p>
+<h2 id="q28-k-means">Q28. k-means<a class="headerlink" href="#q28-k-means" title="Permanent link">&para;</a></h2>
+<p>Symbols: <span class="arithmatex">\(x_i\)</span> data points (<span class="arithmatex">\(n\)</span> of them, <span class="arithmatex">\(d\)</span> dimensions); <span class="arithmatex">\(k\)</span> clusters; <span class="arithmatex">\(\mu_j\)</span> (mu) the centroid of cluster <span class="arithmatex">\(j\)</span>; <span class="arithmatex">\(c_i\)</span> the cluster of point <span class="arithmatex">\(i\)</span>.</p>
+<p><strong>Objective</strong> (inertia, or within-cluster sum of squares), summed over all points (dividing by <span class="arithmatex">\(n\)</span> gives the MSE; the minimizer is the same):</p>
+<div class="arithmatex">\[J=\sum_i\|x_i-\mu_{c_i}\|^2.\]</div>
+<h3 id="lloyds-algorithm">Lloyd's algorithm<a class="headerlink" href="#lloyds-algorithm" title="Permanent link">&para;</a></h3>
+<p>Initialize <span class="arithmatex">\(k\)</span> centroids; assign each point to its nearest centroid; move each centroid to the <strong>mean</strong> of its points; repeat until assignments stop changing.</p>
+<ul>
+<li>Each step cannot raise <span class="arithmatex">\(J\)</span> (the mean minimizes the sum of squared distances), so it converges, but only to a <strong>local</strong> minimum that depends on initialization (use restarts).</li>
+<li>Cost per iteration is about <span class="arithmatex">\(n\cdot k\cdot d\)</span>.</li>
+<li><strong>Example:</strong> points <span class="arithmatex">\(1,2,9,10\)</span> with initial centroids 1 and 2 end with clusters <span class="arithmatex">\(\{1,2\}\)</span> and <span class="arithmatex">\(\{9,10\}\)</span>.</li>
+</ul>
+<p><strong>k-means++ (parked).</strong> Pick the first centroid at random; each next centroid is chosen with probability proportional to its squared distance from the nearest chosen centroid, to spread the starting points. It changes only the initialization; <span class="arithmatex">\(k\)</span> stays fixed.</p>
+<h3 id="choosing-k">Choosing <span class="arithmatex">\(k\)</span><a class="headerlink" href="#choosing-k" title="Permanent link">&para;</a></h3>
+<p><span class="arithmatex">\(J\)</span> always decreases with <span class="arithmatex">\(k\)</span> (zero at <span class="arithmatex">\(k=n\)</span>), so look for diminishing returns.</p>
+<ul>
+<li><strong>Elbow:</strong> plot <span class="arithmatex">\(J\)</span> against <span class="arithmatex">\(k\)</span> and look for where the drop flattens (often ambiguous).</li>
+<li><strong>Silhouette:</strong> <span class="arithmatex">\(s(i)=\dfrac{b-a}{\max(a,b)}\)</span>, where <span class="arithmatex">\(a\)</span> is the average distance to the point's own cluster and <span class="arithmatex">\(b\)</span> the average distance to the nearest other cluster. Near <span class="arithmatex">\(+1\)</span> is good, near 0 on a boundary, negative probably misassigned (<span class="arithmatex">\(a=2,\ b=6\)</span> gives 0.67). Average over points and pick the best <span class="arithmatex">\(k\)</span> (about <span class="arithmatex">\(n^2\)</span> cost, so sample).</li>
+<li>Also the gap statistic, stability across restarts, and the practical purpose.</li>
+</ul>
+<h3 id="assumptions-and-inductive-bias">Assumptions and inductive bias<a class="headerlink" href="#assumptions-and-inductive-bias" title="Permanent link">&para;</a></h3>
+<p>Roughly spherical clusters of similar size and density with the Euclidean distance; hard assignment of every point (no noise); linear (Voronoi) boundaries; <span class="arithmatex">\(k\)</span> known; features on comparable scales; the mean is meaningful. It is a special case of a Gaussian mixture with equal spherical covariances and hard assignments.</p>
+<h3 id="failure-cases-one-by-one">Failure cases, one by one<a class="headerlink" href="#failure-cases-one-by-one" title="Permanent link">&para;</a></h3>
+<p>All of these come from the same two facts about k-means: it describes a cluster by <strong>one centre point</strong>, and it measures "closeness to the centre" with <strong>plain Euclidean distance, the same in every direction</strong>. Each failure below breaks one of those.</p>
+<table>
+<thead>
+<tr>
+<th>Failure</th>
+<th>Root cause</th>
+<th>Remedy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Non-convex shapes</td>
+<td>Nearest-centre assignment can only make convex cells</td>
+<td>DBSCAN (density connectivity), spectral clustering</td>
+</tr>
+<tr>
+<td>Different sizes (spreads)</td>
+<td>One shared, round spread for all clusters</td>
+<td>Gaussian mixture, over-cluster then merge</td>
+</tr>
+<tr>
+<td>Different densities</td>
+<td>Same issue for k-means; for DBSCAN a single <span class="arithmatex">\(\varepsilon\)</span></td>
+<td>Gaussian mixture, HDBSCAN, OPTICS</td>
+</tr>
+<tr>
+<td>Elongated or correlated clusters</td>
+<td>Distance is the same in every direction</td>
+<td>Full-covariance Gaussian mixture, Mahalanobis distance</td>
+</tr>
+<tr>
+<td>Outliers pull the mean</td>
+<td>The mean minimizes <em>squared</em> distance</td>
+<td>k-medians, k-medoids, remove outliers, DBSCAN</td>
+</tr>
+<tr>
+<td>High dimensions</td>
+<td>Distances bunch together</td>
+<td>PCA, autoencoder or other embeddings first</td>
+</tr>
+<tr>
+<td>Unscaled features</td>
+<td>The largest-unit feature dominates distance</td>
+<td>Standardize (or robust-scale)</td>
+</tr>
+<tr>
+<td>Local minima</td>
+<td>The objective is not convex in the centres</td>
+<td>Restarts, k-means++</td>
+</tr>
+</tbody>
+</table>
+<p>The figures below use synthetic data made with scikit-learn.</p>
+<h4 id="1-non-convex-shapes">1. Non-convex shapes<a class="headerlink" href="#1-non-convex-shapes" title="Permanent link">&para;</a></h4>
+<p><strong>Two different meanings of "convex".</strong> Convex <em>optimization</em> is a property of the loss: one valley, no bad local minima. Convex <em>shape</em> is a property of a region: for any two points inside it, the straight line between them stays inside. A crescent is not a convex shape, because the segment between its two tips passes through the hollow. The failure here is about <strong>shapes</strong>. (k-means' loss is itself <em>not</em> convex, which is why local minima appear in failure 8.)</p>
+<p><strong>Why k-means can only produce convex clusters.</strong> A point goes to the nearest centre. The boundary between centres <span class="arithmatex">\(\mu_1\)</span> and <span class="arithmatex">\(\mu_2\)</span> is where <span class="arithmatex">\(\|x-\mu_1\|^2=\|x-\mu_2\|^2\)</span>. Expanding, the <span class="arithmatex">\(\|x\|^2\)</span> terms cancel and what is left is linear in <span class="arithmatex">\(x\)</span>:</p>
+<div class="arithmatex">\[2\,x\cdot(\mu_2-\mu_1)=\|\mu_2\|^2-\|\mu_1\|^2,\]</div>
+<p>a straight line (a plane in higher dimensions), the perpendicular bisector of the two centres. Each cluster is the set of points on the correct side of <span class="arithmatex">\(k-1\)</span> such lines, an intersection of half-planes, which is always convex (a <strong>Voronoi cell</strong>). So whatever the data looks like, k-means can only cut it with straight lines.</p>
+<p><strong>What it looks like.</strong> Two interleaved half-moons are each curved, so each moon's mean sits in the hollow, nearer to the other moon's tip than to its own. The best straight cut slices across both.</p>
+<p><img alt="k-means cuts two moons with a straight line; DBSCAN follows each moon" src="../img/kmeans-moons.png" /></p>
+<p><strong>How DBSCAN resolves it.</strong> DBSCAN never uses a centre. A cluster is a <strong>chain of dense neighbourhoods</strong>: a core point has at least minPts points within <span class="arithmatex">\(\varepsilon\)</span>, neighbouring core points link up, and the cluster is everything reachable along such links. A chain can bend, so a crescent, a ring, or a spiral is a single cluster. Two clusters are separate when there is a gap wider than <span class="arithmatex">\(\varepsilon\)</span> between them.</p>
+<p>Toy check (1-D, but the idea is the same along a curve): points along an arc spaced 0.1 apart, <span class="arithmatex">\(\varepsilon=0.15\)</span>, minPts <span class="arithmatex">\(=3\)</span>. Each point sees itself and two neighbours, so it is a core point, and the whole arc links into one cluster however much it curves. A second arc 0.5 away is out of reach, so it is a different cluster.</p>
+<p><strong>When DBSCAN also struggles:</strong> the gap between shapes is no wider than the spacing inside them, or a thin bridge of points connects them (the chain leaks across). Then <span class="arithmatex">\(\varepsilon\)</span> cannot separate them; see failure 3.</p>
+<p><strong>Other remedy: spectral clustering.</strong> Build a nearest-neighbour graph, then cut it into pieces with few links between them, which also follows curved shapes. It needs <span class="arithmatex">\(k\)</span> and is more expensive.</p>
+<h4 id="2-different-sizes">2. Different sizes<a class="headerlink" href="#2-different-sizes" title="Permanent link">&para;</a></h4>
+<p>"Size" here means the <strong>spread</strong> of a cluster (and, since the objective sums over points, how many points it has). k-means has a single squared-distance cost, so it will happily break up a big spread-out cluster if that lowers the total.</p>
+<p><strong>Worked example (1-D, <span class="arithmatex">\(k=2\)</span>).</strong> A big cluster of 100 points spread evenly over <span class="arithmatex">\([0,10]\)</span> and a tight small cluster of 10 points at 14.</p>
+<ul>
+<li><strong>Intended split.</strong> Centres at 5 and 14. The big cluster costs about <span class="arithmatex">\(100\times\text{variance}=100\times8.3\approx\)</span> 850 and the small one costs 0, so <span class="arithmatex">\(J\approx850\)</span>.</li>
+<li><strong>Split the big cluster instead.</strong> Left half <span class="arithmatex">\([0,5]\)</span> (50 points) costs about 104. The right half <span class="arithmatex">\([5,10]\)</span> together with the 10 points at 14 has centre <span class="arithmatex">\(\approx8.6\)</span> and costs about <span class="arithmatex">\(104+59+293=456\)</span>. Total <span class="arithmatex">\(J\approx560\)</span>.</li>
+</ul>
+<p><span class="arithmatex">\(560&lt;850\)</span>, so k-means prefers cutting the big cluster in half and absorbing the small one into the right piece. Nothing is wrong with the algorithm: the objective simply rewards that answer.</p>
+<p><img alt="k-means cuts the large cluster; a Gaussian mixture recovers both" src="../img/kmeans-sizes.png" /></p>
+<p><strong>Remedy: Gaussian mixture model (GMM).</strong> Each cluster gets its own mean <span class="arithmatex">\(\mu_j\)</span>, its own spread (variance <span class="arithmatex">\(\sigma_j^2\)</span> in the spherical version) and its own weight <span class="arithmatex">\(\pi_j\)</span>:</p>
+<div class="arithmatex">\[p(x)=\sum_j\pi_j\,\mathcal N(x\mid\mu_j,\sigma_j^2I).\]</div>
+<p>A wide cluster is allowed to be wide because its density is spread over a larger area; the likelihood does not charge it the same squared distance a tight cluster would pay. Points get <strong>soft</strong> assignments (probabilities) and the fit is done with EM. k-means is the special case where every cluster shares the same <span class="arithmatex">\(\sigma\)</span> and the same weight and the assignments are hard. In the figure the mixture recovers 99.7% of labels against 75% for k-means.</p>
+<p><strong>Other remedies.</strong> Over-cluster (use a larger <span class="arithmatex">\(k\)</span>) and then merge the pieces that touch; or use a method that ignores size, like DBSCAN.</p>
+<h4 id="3-different-densities">3. Different densities<a class="headerlink" href="#3-different-densities" title="Permanent link">&para;</a></h4>
+<p>For <strong>k-means</strong> this is mostly the same problem as failure 2, because a sparse cluster is a wide cluster and a dense one is a tight one. The remedy is the same (GMM).</p>
+<p>The more important case is <strong>DBSCAN</strong>, because it uses <em>one</em> global density threshold: "a point is dense if it has at least minPts neighbours within <span class="arithmatex">\(\varepsilon\)</span>". If clusters have different densities, there is no single <span class="arithmatex">\(\varepsilon\)</span> that suits them all.</p>
+<p><strong>Worked example (1-D, minPts <span class="arithmatex">\(=2\)</span>).</strong> A dense cluster at <span class="arithmatex">\(0,0.1,0.2,\dots,1.0\)</span> (spacing 0.1) and a sparse one at <span class="arithmatex">\(1.9,2.9,3.9,4.9,5.9\)</span> (spacing 1.0). The gap between the clusters is 0.9, bigger than the dense spacing but smaller than the sparse one.</p>
+<ul>
+<li><span class="arithmatex">\(\varepsilon=0.15\)</span>: the dense cluster is found, but every sparse point has no neighbour within 0.15, so all of it is labeled <strong>noise</strong>.</li>
+<li><span class="arithmatex">\(\varepsilon=1.0\)</span>: the sparse points link up (spacing 1.0), but then <span class="arithmatex">\(1.0\to1.9\)</span> (distance 0.9) also links, so <strong>everything merges into one cluster</strong>.</li>
+<li>Anything in between loses the sparse cluster or fuses the two. No value works.</li>
+</ul>
+<p><img alt="DBSCAN with a small eps shatters the sparse cluster, a large eps merges everything, HDBSCAN copes" src="../img/dbscan-density.png" /></p>
+<p><strong>Remedy: HDBSCAN.</strong> Instead of fixing one <span class="arithmatex">\(\varepsilon\)</span>, it considers <em>all</em> values of <span class="arithmatex">\(\varepsilon\)</span> at once.</p>
+<ol>
+<li>For each point, take the <strong>core distance</strong>: the distance to its minPts-th nearest neighbour (small in dense areas, large in sparse ones).</li>
+<li>Define the <strong>mutual reachability distance</strong> between two points as <span class="arithmatex">\(\max(\text{core}_a,\ \text{core}_b,\ d(a,b))\)</span>. Sparse points get pushed apart, so a sparse region cannot bridge two dense ones cheaply.</li>
+<li>Build a minimum spanning tree on these distances and cut it from the largest edge down, which is the same as running DBSCAN at every <span class="arithmatex">\(\varepsilon\)</span> from large to small. This gives a <strong>tree of clusters</strong>.</li>
+<li>Keep the clusters that <strong>persist over the widest range of <span class="arithmatex">\(\varepsilon\)</span></strong> (stability), and ignore splits that peel off fewer than <code>min_cluster_size</code> points. Each chosen cluster is effectively extracted at <em>its own</em> <span class="arithmatex">\(\varepsilon\)</span>.</li>
+</ol>
+<p>The figure shows what to expect: the dense cluster comes out cleanly and the core of the sparse cluster is found, while its thin outer tail is called noise. For coordinated bot networks (tight, dense groups) in otherwise organic, spread-out traffic, HDBSCAN is the usual choice. <strong>OPTICS</strong> is an older relative that produces a density ordering you read <span class="arithmatex">\(\varepsilon\)</span> from.</p>
+<h4 id="4-elongated-or-correlated-clusters">4. Elongated or correlated clusters<a class="headerlink" href="#4-elongated-or-correlated-clusters" title="Permanent link">&para;</a></h4>
+<p>k-means measures distance the same way in every direction, so its contours of equal distance are circles. A long thin cluster has points far from its centre <em>along</em> the stretch and very near <em>across</em> it, yet k-means treats a unit of either as equal cost. It would rather cut the long axis in pieces than keep the stretch together.</p>
+<p><strong>Worked example.</strong> Two parallel strips, each with standard deviation 4 along <span class="arithmatex">\(x\)</span> and 0.35 along <span class="arithmatex">\(y\)</span>, the second strip 2.6 higher.</p>
+<ul>
+<li><strong>Intended split</strong> (top strip vs bottom strip). Per point, the cost is the variance within a strip: <span class="arithmatex">\(4^2+0.35^2\approx16.1\)</span>.</li>
+<li><strong>Left half vs right half.</strong> Cutting at <span class="arithmatex">\(x=0\)</span> halves the long-axis spread: <span class="arithmatex">\(4^2(1-2/\pi)\approx5.8\)</span>. Each half still contains both strips, adding a between-strip term <span class="arithmatex">\((2.6/2)^2\approx1.7\)</span> plus <span class="arithmatex">\(0.35^2\approx0.1\)</span>, so about <span class="arithmatex">\(5.8+1.8\approx7.6\)</span> per point.</li>
+</ul>
+<p><span class="arithmatex">\(7.6&lt;16.1\)</span>, so k-means picks the left/right cut, which is wrong.</p>
+<p><img alt="k-means cuts across two stretched clusters; a full-covariance Gaussian mixture separates them" src="../img/kmeans-elongated.png" /></p>
+<p><strong>Remedy: full-covariance Gaussian mixture.</strong> Give every cluster its own covariance matrix <span class="arithmatex">\(\Sigma_j\)</span>. The distance it uses is the <strong>Mahalanobis distance</strong></p>
+<div class="arithmatex">\[d_M(x,\mu_j)=\sqrt{(x-\mu_j)^\top\Sigma_j^{-1}(x-\mu_j)},\]</div>
+<p>which rescales each direction by how much the cluster spreads in it (and rotates for correlated features). A stretched cluster becomes a ball in that rescaled space, so cutting across it is expensive. Here it recovers every label (k-means gets 57%).</p>
+<p><strong>Costs and caveats.</strong> A full covariance has about <span class="arithmatex">\(d^2/2\)</span> parameters per cluster, so it needs more data and can overfit in high dimensions. Cheaper choices: <code>diag</code> (axis-aligned stretch only), <code>tied</code> (one shared covariance), or shrinking the covariance estimate.</p>
+<p><strong>About "whitening".</strong> Standardizing or whitening the <em>whole</em> dataset can help, but it uses the pooled covariance, which mixes within-cluster shape with the between-cluster layout, so it is not guaranteed to make the clusters round. The mixture learns the shape cluster by cluster, which is the more reliable fix.</p>
+<p><strong>Correlated features</strong> are a close cousin: two near-duplicate features count the same direction twice in the squared distance. Remove duplicates, or decorrelate with PCA.</p>
+<h4 id="5-outliers-pull-the-mean">5. Outliers pull the mean<a class="headerlink" href="#5-outliers-pull-the-mean" title="Permanent link">&para;</a></h4>
+<p>The centre is a <strong>mean</strong>, and the mean minimizes the <em>sum of squared</em> distances, so a far point has a huge pull (the same effect as MSE vs MAE in <a href="../loss-functions/">Q15</a>).</p>
+<p><strong>Worked example.</strong> Points <span class="arithmatex">\(1,2,3,100\)</span> in one cluster.</p>
+<ul>
+<li>The mean is 26.5, which is far from every one of them. The cost is <span class="arithmatex">\(25.5^2+24.5^2+23.5^2+73.5^2\approx7205\)</span>, almost all from the outlier.</li>
+<li>Giving the outlier its own cluster brings the cost to 2. With a small <span class="arithmatex">\(k\)</span> k-means is tempted to <strong>waste a whole cluster on one stray point</strong> instead of finding a real group.</li>
+</ul>
+<p><strong>Remedies</strong></p>
+<ul>
+<li><strong>k-medians:</strong> the centre is the coordinate-wise median (2.5 here) and the distance is absolute (L1), which is the same median-vs-mean argument as MAE vs MSE.</li>
+<li><strong>k-medoids:</strong> the centre is an actual data point and works with any distance; robust, but slower.</li>
+<li><strong>Remove outliers first</strong> (IQR rules, an <a href="../anomaly-detection/#mock-q9-isolation-forest">isolation forest</a>), or add a trimmed variant that ignores the farthest few percent.</li>
+<li><strong>DBSCAN</strong> labels isolated points as noise by design.</li>
+</ul>
+<h4 id="6-high-dimensions">6. High dimensions<a class="headerlink" href="#6-high-dimensions" title="Permanent link">&para;</a></h4>
+<p>With many features, distances lose contrast. Squared distance between two random points is a sum of <span class="arithmatex">\(d\)</span> terms: its average grows like <span class="arithmatex">\(d\)</span> but its spread only like <span class="arithmatex">\(\sqrt d\)</span>. So the relative spread of distances shrinks like <span class="arithmatex">\(1/\sqrt d\)</span> and every point ends up about equally far from every centre. "Nearest centre" then rests on tiny differences and on irrelevant features that add noise but no signal.</p>
+<p><img alt="the gap between the farthest and the nearest point shrinks as dimension grows" src="../img/distance-concentration.png" /></p>
+<p>In the figure (300 random points), the farthest point is about 37 times as far as the nearest in 2 dimensions, but only about 11% farther in 1000 dimensions.</p>
+<p><strong>Remedies</strong></p>
+<ul>
+<li><strong>Reduce first:</strong> PCA, an autoencoder, or a learned embedding, then run k-means on 10 to 50 dimensions. Caveat: PCA keeps high-variance directions, which are not always the ones that separate the clusters.</li>
+<li><strong>Feature selection</strong>, dropping features unrelated to the structure you want.</li>
+<li><strong>A better distance</strong> for the data (cosine distance for text or embeddings).</li>
+</ul>
+<h4 id="7-unscaled-features">7. Unscaled features<a class="headerlink" href="#7-unscaled-features" title="Permanent link">&para;</a></h4>
+<p>Euclidean distance adds up squared differences in raw units, so the feature with the biggest numbers dominates. Take age (25 vs 60) and income (500,000 vs 510,000 rupees):</p>
+<div class="arithmatex">\[d=\sqrt{35^2+10{,}000^2}\approx10{,}000.06.\]</div>
+<p>The 35-year age gap contributes 0.006% of the squared distance, so age is effectively ignored.</p>
+<p><strong>Remedies</strong></p>
+<ul>
+<li><strong>Standardize</strong> each feature (subtract the mean, divide by the standard deviation), or <strong>robust-scale</strong> with median and IQR when outliers are present.</li>
+<li><strong>Log-transform</strong> heavily skewed features (income, counts) first.</li>
+<li>Remember that scaling <em>is</em> a statement about importance: if one feature matters more, weight it on purpose.</li>
+<li>For categorical features use one-hot with care, or k-modes / Gower distance.</li>
+</ul>
+<h4 id="8-local-minima">8. Local minima<a class="headerlink" href="#8-local-minima" title="Permanent link">&para;</a></h4>
+<p>The k-means loss is <strong>not convex</strong> in the centres, and Lloyd's algorithm only ever goes downhill, so it stops at whatever local minimum is closest to its starting point.</p>
+<p><strong>Worked example.</strong> Points <span class="arithmatex">\(0,1,10,11,20,21\)</span> with <span class="arithmatex">\(k=3\)</span>. The right answer is the three pairs, <span class="arithmatex">\(J=1.5\)</span>. Start the centres at <span class="arithmatex">\(0,\ 1,\ 15\)</span>:</p>
+<ul>
+<li><span class="arithmatex">\(0\to c_1\)</span>, <span class="arithmatex">\(1\to c_2\)</span>, and <span class="arithmatex">\(10,11,20,21\)</span> all go to <span class="arithmatex">\(c_3\)</span> (the nearest).</li>
+<li>Update: <span class="arithmatex">\(c_3\)</span> moves to 15.5. Reassigning changes nothing, so the algorithm <strong>stops</strong> with the first pair split in two and the other two pairs merged, <span class="arithmatex">\(J=101\)</span>.</li>
+</ul>
+<p><strong>Remedies</strong></p>
+<ul>
+<li><strong>Restarts:</strong> run many initializations (<code>n_init</code>) and keep the one with the lowest <span class="arithmatex">\(J\)</span>.</li>
+<li><strong>k-means++:</strong> choose each new centre with probability proportional to its squared distance from the nearest chosen centre. After picking 0 first, points 20 and 21 together have weight <span class="arithmatex">\(400+441=841\)</span> out of 1063, so there is a 79% chance the next centre lands in a far-away group, avoiding the bad start above.</li>
+<li>Also helpful: a sensible <span class="arithmatex">\(k\)</span> (see the elbow and silhouette above) and, for a huge dataset, mini-batch k-means with restarts.</li>
+</ul>
+<h3 id="mini-batch-k-means">Mini-batch k-means<a class="headerlink" href="#mini-batch-k-means" title="Permanent link">&para;</a></h3>
+<p>Each step takes a random mini-batch, assigns points to the nearest centroid, and updates centroids with a running average</p>
+<div class="arithmatex">\[\mu_j\leftarrow\mu_j+\frac1{n_j}(x-\mu_j)\]</div>
+<p>(<span class="arithmatex">\(n_j\)</span> = points received so far). It is much faster and streamable, with slightly higher <span class="arithmatex">\(J\)</span> (effectively SGD on the k-means objective).</p>
+<h2 id="q29-dbscan">Q29. DBSCAN<a class="headerlink" href="#q29-dbscan" title="Permanent link">&para;</a></h2>
+<p><em>The full discussion (choosing <span class="arithmatex">\(\varepsilon\)</span> and minPts, HDBSCAN, high dimensions, coordinated bots) is on <a href="../dbscan-hdbscan/">DBSCAN and HDBSCAN</a>.</em></p>
+<p>Symbols: <span class="arithmatex">\(\varepsilon\)</span> (epsilon, <code>eps</code>) the neighborhood radius; minPts (<code>min_samples</code>) the minimum number of points within <span class="arithmatex">\(\varepsilon\)</span> (counting itself).</p>
+<ul>
+<li><strong>Core point:</strong> at least minPts points within <span class="arithmatex">\(\varepsilon\)</span>.</li>
+<li><strong>Border point:</strong> not core, but within <span class="arithmatex">\(\varepsilon\)</span> of a core point.</li>
+<li><strong>Noise point:</strong> neither.</li>
+</ul>
+<p><strong>Algorithm.</strong> Take an unvisited point; if it is core, start a cluster and expand through all core points reachable within <span class="arithmatex">\(\varepsilon\)</span> (border points join but do not expand); points reached from no core point are noise. No <span class="arithmatex">\(k\)</span> is needed, clusters can have arbitrary shapes, and noise gets an explicit label.</p>
+<p><strong>Example (1-D).</strong> Points <span class="arithmatex">\(1,2,3,4,10,20,21\)</span> with <span class="arithmatex">\(\varepsilon=1.5\)</span> and minPts <span class="arithmatex">\(=3\)</span> give one cluster <span class="arithmatex">\(\{1,2,3,4\}\)</span> and noise <span class="arithmatex">\(\{10,20,21\}\)</span>. With minPts <span class="arithmatex">\(=2\)</span> the clusters become <span class="arithmatex">\(\{1,2,3,4\}\)</span> and <span class="arithmatex">\(\{20,21\}\)</span>, with 10 as noise.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.top", "search.suggest", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.min.js"></script>
+      
+        <script src="../../javascripts/ab-testing.js"></script>
+      
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+      
+        <script src="../../javascripts/classic-ml.js"></script>
+      
+        <script src="../../javascripts/deep-learning.js"></script>
+      
+        <script src="../../javascripts/probability-basics.js"></script>
+      
+        <script src="../../javascripts/transformers-illustrated.js"></script>
+      
+    
+  </body>
+</html>
