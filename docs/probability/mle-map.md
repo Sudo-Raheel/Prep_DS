@@ -124,17 +124,86 @@ Hence dividing by $n-1$ is unbiased, while $\mathbb{E}[\hat\sigma^2_{\text{MLE}}
 !!! tip "Core principle"
     **Minimizing a loss = maximizing a log-likelihood under some noise assumption.** Loss $=$ negative log-likelihood (NLL), purely because optimizers are conventionally written to *minimize*.
 
+### What the symbols mean (supervised learning)
+
+So far the data was just numbers $x_1,\dots,x_n$. In supervised learning each data point is a **pair** (input, label), and the notation changes:
+
+| Symbol | Meaning |
+| --- | --- |
+| $x_i$ | the **features** (input) of example $i$ |
+| $y_i$ | the **label** (the observed target) of example $i$ |
+| $\theta$ | the model's parameters (e.g. the weights) |
+| $f(x_i;\theta)$ | the model's **prediction** for input $x_i$, often written $\hat y_i$ |
+| $\varepsilon_i$ | the **noise**: whatever the model does not explain, $\varepsilon_i=y_i-f(x_i;\theta)$ |
+| $\sigma^2$ | the variance of that noise (how spread out labels are around the prediction) |
+
+!!! warning "The role of $x_i$ has changed"
+    In [MLE for the Gaussian](#mle-for-the-gaussian) above, $x_i$ was the quantity being modelled. Here the quantity being modelled is the **label $y_i$**, and $x_i$ is the given input. The likelihood is $p(y_i\mid x_i;\theta)$: how probable is this label, given these features and these parameters.
+
 ### Gaussian noise $\Rightarrow$ MSE
 
-For $y_i=f(x_i;\theta)+\varepsilon_i$, $\varepsilon_i\sim\mathcal N(0,\sigma^2)$:
+**The assumption.** The label is the model's prediction plus random Gaussian noise:
 
-$$\log L(\theta)=\text{const}-\frac{1}{2\sigma^2}\sum_i\big(y_i-f(x_i;\theta)\big)^2,$$
+$$
+y_i=f(x_i;\theta)+\varepsilon_i,\qquad \varepsilon_i\sim\mathcal N(0,\sigma^2)
+$$
 
-so maximizing $\log L$ $\Leftrightarrow$ minimizing the squared error (MSE up to the factor $1/n$).
+**What is the mean of the Gaussian?** For a given input, $f(x_i;\theta)$ is a fixed number and only $\varepsilon_i$ is random. Adding a constant to a zero-mean Gaussian just shifts its centre, so
+
+$$
+\boxed{\,y_i\mid x_i\ \sim\ \mathcal N\big(f(x_i;\theta),\ \sigma^2\big)\,}
+$$
+
+**The mean of the Gaussian is the model's prediction.** In the earlier section one mean $\mu$ was shared by all points. Here every input gets its own mean, $\mu_i=f(x_i;\theta)$.
+
+![Top: a bell curve at each input, centred on the prediction line, with labels scattered around it. Bottom: the prediction closer to the label gives that label a higher density](img/gaussian-mse.png)
+
+- **Top:** at every $x$ there is a bell curve over the possible labels, centred on the prediction. The red segment is the gap between the label and the prediction.
+- **Bottom:** one example with label $y_i=5$. Moving the prediction moves the whole bell. A prediction of 4.5 gives the observed label a density of 0.352; a prediction of 3.0 gives it only 0.054. MLE picks $\theta$ so that the bells sit as close to the labels as possible, over all examples at once.
+
+**The derivation, step by step.**
+
+1.  Density of one label: put $y_i$ where $x$ was in the Gaussian formula, and $f(x_i;\theta)$ where $\mu$ was.
+
+    $$
+    p(y_i\mid x_i;\theta)=\frac{1}{\sqrt{2\pi\sigma^2}}\exp\!\left(-\frac{\big(y_i-f(x_i;\theta)\big)^2}{2\sigma^2}\right)
+    $$
+
+2.  All $n$ examples, assumed independent: multiply.
+
+    $$
+    L(\theta)=\prod_{i=1}^n p(y_i\mid x_i;\theta)
+    $$
+
+3.  Take the log. The product becomes a sum and the $\exp$ disappears.
+
+    $$
+    \log L(\theta)=\underbrace{-\frac n2\log(2\pi\sigma^2)}_{\text{no }\theta\text{ in it}}\;-\;\frac{1}{2\sigma^2}\sum_{i=1}^n\big(y_i-f(x_i;\theta)\big)^2
+    $$
+
+4.  Maximize over $\theta$. The first term is a constant, and $\frac{1}{2\sigma^2}$ is a positive constant. Because of the minus sign, **maximizing** $\log L$ means **minimizing** the sum of squares. Dividing by $n$ does not move the minimum:
+
+    $$
+    \boxed{\hat\theta_{\text{MLE}}=\arg\min_\theta\ \frac1n\sum_{i=1}^n\big(f(x_i;\theta)-y_i\big)^2=\arg\min_\theta\ \mathrm{MSE}(\theta)}
+    $$
+
+**Where "predicted minus label" comes from.** It is the exponent of the Gaussian, $(\text{value}-\text{mean})^2$, with value = label and mean = prediction. The order does not matter, since $(y_i-f)^2=(f-y_i)^2$. The square in MSE is the square in the bell curve; a different noise shape gives a different loss (see Laplace below).
+
+**Numbers.** With $\sigma=1$ and $y_i=5$:
+
+| Prediction $f$ | Error $f-y_i$ | Squared error | Density of the label | $\log p$ |
+| --- | --- | --- | --- | --- |
+| 4.5 | −0.5 | 0.25 | 0.352 | −1.04 |
+| 3.0 | −2.0 | 4.00 | 0.054 | −2.92 |
+
+The difference in $\log p$ is $1.88$, exactly half the difference in squared error, $\tfrac12(4.00-0.25)$. Lower squared error and higher likelihood are the same statement.
+
+!!! note "What this assumes"
+    MSE as MLE assumes the noise is Gaussian with the **same** $\sigma^2$ for every example. If the spread changes with $x$, each squared error should be weighted by $1/\sigma_i^2$.
 
 ### Laplace noise $\Rightarrow$ MAE
 
-Density $p(y\mid f)=\frac{1}{2b}\exp(-|y-f|/b)$:
+Same setup, but the noise now follows a Laplace distribution, so $y_i$ is centred on the prediction $f=f(x_i;\theta)$ with scale $b>0$ (larger $b$ means more spread). Density $p(y\mid f)=\frac{1}{2b}\exp(-|y-f|/b)$:
 
 $$\log L(\theta)=-n\log(2b)-\frac1b\sum_i|y_i-f(x_i;\theta)| ,$$
 
