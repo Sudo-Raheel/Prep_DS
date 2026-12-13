@@ -1,8 +1,24 @@
 # Optimization
 
-!!! note "Draft"
-    Topics still to write up.
+!!! warning "TO DO"
+    This page is a placeholder. Content not written yet.
 
-1. Gradient descent
-2. Regularization
-3. Constrained optimization (Lagrange multipliers)
+## Gradient and Hessian
+
+**TO DO**
+
+## Convexity
+
+**TO DO**
+
+## Gradient descent and learning rate
+
+**TO DO**
+
+## Regularization
+
+**TO DO**
+
+## Constrained optimization (Lagrange multipliers)
+
+**TO DO**

@@ -64,6 +64,9 @@ nav:
       - Time series anomalies: ml-breadth/time-series.md
       - Self-supervised learning: ml-breadth/self-supervised-learning.md
       - GANs and oversampling: ml-breadth/gans.md
+  - Foundations:
+      - Linear algebra: foundations/linear-algebra.md
+      - Descriptive statistics and sampling: foundations/descriptive-statistics.md
   - Statistical inference:
       - p-values and tests:
           - Overview: statistical-inference/p-value/index.md
@@ -96,9 +99,21 @@ nav:
       - Q&A: probability/qa.md
   - Model evaluation:
       - Overview: model-evaluation/index.md
+      - Evaluation fundamentals: model-evaluation/evaluation-fundamentals.md
+      - Data preparation: model-evaluation/data-preparation.md
       - Data drift: model-evaluation/drift.md
   - Optimization: optimization.md
-  - SQL roadmap: sql/roadmap.md
+  - Advanced topics:
+      - Causal inference: advanced/causal-inference.md
+      - Time series forecasting: advanced/time-series-forecasting.md
+      - Bayesian statistics: advanced/bayesian-statistics.md
+      - Recommendation and ranking: advanced/recommendation-ranking.md
+      - LLM basics: advanced/llm-basics.md
+  - SQL:
+      - Roadmap: sql/roadmap.md
+      - Practice: sql/practice.md
+  - Coding:
+      - Python and coding round: coding/python-coding-round.md
   - System design roadmap: system-design/roadmap.md
   - Puzzles: puzzles/fermi.md
   - General Q&A: general-qa/interview-questions.md
