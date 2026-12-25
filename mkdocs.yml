@@ -40,6 +40,8 @@ nav:
       - Part 1 at a glance: deep-learning/summary.md
   - Transformers:
       - Illustrated: transformers/illustrated.md
+  - Graph neural networks:
+      - GCN for fraud detection: gnn/gcn-fraud.md
   - ML breadth mock round:
       - Overview: ml-breadth/index.md
       - Categorical features: ml-breadth/categorical-features.md
@@ -142,3 +144,4 @@ extra_javascript:
   - javascripts/deep-learning.js
   - javascripts/probability-basics.js
   - javascripts/transformers-illustrated.js
+  - javascripts/gcn-fraud.js

@@ -155,3 +155,20 @@
 .md-typeset .tfi .rel{position:relative}
 .md-typeset .tfi .note{font-size:13px;color:var(--ink2)}
 @media (max-width:720px){.md-typeset .tfi .grid2{grid-template-columns:1fr}}
+
+/* ---- Graph neural networks > GCN for fraud (.gcn): light card in both themes ---- */
+.md-typeset .gcn{background:#fff;color:#1f2933;border:1px solid #e1e5ea;border-radius:10px;padding:6px 18px;margin:14px 0;font-size:.8rem;line-height:1.7}
+.md-typeset .gcn p,.md-typeset .gcn ol,.md-typeset .gcn li{color:#1f2933}
+.md-typeset .gcn h3{color:#334155}
+.md-typeset .gcn .f{background:#eef2ff;border-radius:6px;padding:12px;text-align:center;font-family:Cambria,Georgia,serif;font-size:1rem;overflow-x:auto;margin:10px 0}
+.md-typeset .gcn .try,.md-typeset .gcn .bad,.md-typeset .gcn .fix,.md-typeset .gcn .you{border-left:4px solid;padding:8px 14px;margin:12px 0}
+.md-typeset .gcn .try{background:#eff6ff;border-color:#2563eb}
+.md-typeset .gcn .bad{background:#fef2f2;border-color:#dc2626}
+.md-typeset .gcn .fix{background:#f0fdf4;border-color:#16a34a}
+.md-typeset .gcn .you{background:#faf5ff;border-color:#9333ea}
+.md-typeset .gcn table{display:table;border-collapse:collapse;margin:8px auto;background:#fff;width:auto;box-shadow:none;border:0;font-size:.74rem}
+.md-typeset .gcn td,.md-typeset .gcn th{border:1px solid #d5dae1;padding:5px 11px;text-align:center;color:#1f2933;font-weight:400;min-width:0}
+.md-typeset .gcn th{background:#f1f4f8;font-weight:600}
+.md-typeset .gcn caption{font-weight:600;padding:4px;white-space:nowrap;caption-side:top}
+.md-typeset .gcn .row{display:flex;flex-wrap:wrap;gap:18px;justify-content:center;align-items:flex-start;overflow-x:auto}
+.md-typeset .gcn svg{display:block;margin:10px auto;max-width:100%;height:auto}
