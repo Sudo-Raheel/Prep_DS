@@ -1,0 +1,4636 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Data Science interview prep notes">
+      
+      
+      
+      
+        <link rel="prev" href="../../transformers/illustrated/">
+      
+      
+        <link rel="next" href="../../ml-breadth/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>GCN for fraud detection - Prep DS</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#graph-convolutional-networks-for-fraud-detection" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Prep DS" class="md-header__button md-logo" aria-label="Prep DS" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Prep DS
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              GCN for fraud detection
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Prep DS" class="md-nav__button md-logo" aria-label="Prep DS" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Prep DS
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cheatsheet/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cheat sheet
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Classification
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Classification
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../classification/logit-multiclass/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Logistic & multiclass
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../classification/auc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AUC & ROC
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../classification/naive-bayes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Naive Bayes for fraud
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../classification/qa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Q&A
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Classical ML algorithms
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Classical ML algorithms
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../classical-ml/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../classical-ml/linear-regression/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Linear regression
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../classical-ml/logistic-regression/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Logistic regression
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../classical-ml/svm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Support vector machines
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../classical-ml/naive-bayes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Naive Bayes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../classical-ml/knn/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    k-Nearest Neighbors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../classical-ml/decision-trees/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Decision trees
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../classical-ml/gradient-boosting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Gradient boosting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../classical-ml/comparison/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cross-model comparison
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deep learning basics
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Deep learning basics
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deep-learning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deep-learning/backpropagation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backpropagation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deep-learning/loss-functions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Loss functions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deep-learning/sgd-vs-adam/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SGD vs Adam
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deep-learning/dropout/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dropout
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deep-learning/batch-normalization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Batch normalization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deep-learning/overfitting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overfitting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deep-learning/summary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 1 at a glance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Transformers
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Transformers
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../transformers/illustrated/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Illustrated
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Graph neural networks
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Graph neural networks
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GCN for fraud detection
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GCN for fraud detection
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-why-look-at-neighbours-at-all" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Why look at neighbours at all?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-attempt-1-add-up-the-neighbours-ax" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Attempt 1: add up the neighbours, AX
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-attempt-2-the-sum-ax-depends-on-how-busy-you-are" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Attempt 2: the sum ÃX depends on how busy you are
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-why-the-mean-alone-is-not-enough" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Why the mean alone is not enough
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Why the mean alone is not enough">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#problem-1-every-neighbour-counts-the-same-however-unselective-it-is" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Problem 1: every neighbour counts the same, however unselective it is
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#problem-2-the-mean-also-forgets-how-many" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Problem 2: the mean also forgets how many
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-result-a-the-symmetrically-normalised-propagation-matrix" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The result: Â, the symmetrically normalised propagation matrix
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-the-renormalization-trick-precisely" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. The renormalization trick, precisely
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-adding-learning-weight-matrices-and-layers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Adding learning: weight matrices and layers
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Adding learning: weight matrices and layers">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-same-layer-one-node-at-a-time-summation-form" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The same layer, one node at a time (summation form)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#derivation-the-new-features-of-one-node-i" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Derivation: the new features of one node i
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-happens-from-layer-0-to-layer-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What happens from layer 0 to layer 1
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-weight-matrices-and-the-full-network" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The weight matrices and the full network
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#why-relu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why ReLU?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#layers-versus-hidden-size" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Layers versus hidden size
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-the-loss-only-labelled-nodes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. The loss: only labelled nodes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-backpropagation-how-the-weights-are-optimised-over-the-graph" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Backpropagation: how the weights are optimised over the graph
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. Backpropagation: how the weights are optimised over the graph">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#one-step-by-hand-rounded" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        One step by hand (rounded)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#repeat-for-100-steps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Repeat for 100 steps
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-over-smoothing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Over-smoothing
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-residual-connections" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Residual connections
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-labels-homophily-and-fraud-rings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Labels, homophily and fraud rings
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-attention-last" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. Attention (last)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#still-open-label-leakage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Still open: label leakage
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ML breadth mock round
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ML breadth mock round
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ml-breadth/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ml-breadth/categorical-features/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Categorical features
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ml-breadth/fundamentals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fundamentals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ml-breadth/dropout-and-normalization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dropout and normalization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ml-breadth/adam-vs-sgd/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Adam vs SGD
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ml-breadth/metrics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Evaluation metrics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ml-breadth/imbalanced-data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Imbalanced data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ml-breadth/anomaly-detection/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Anomaly detection
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ml-breadth/bias-variance-cv-leakage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bias-variance, CV, leakage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ml-breadth/loss-functions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Loss functions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ml-breadth/logistic-regression/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Logistic regression
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ml-breadth/trees-and-forests/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Trees and forests
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ml-breadth/gradient-boosting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Gradient boosting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ml-breadth/training-dynamics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Optimization and training
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ml-breadth/thresholds-and-retrieval/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Thresholds and retrieval
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ml-breadth/cost-sensitive-and-label-noise/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cost-sensitive and label noise
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ml-breadth/clustering/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Clustering
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ml-breadth/dbscan-hdbscan/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DBSCAN and HDBSCAN
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ml-breadth/graph-clustering/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Graph clustering for bot rings
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ml-breadth/pca/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PCA
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ml-breadth/time-series/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Time series anomalies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ml-breadth/self-supervised-learning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Self-supervised learning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ml-breadth/gans/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GANs and oversampling
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Foundations
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Foundations
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../foundations/linear-algebra/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Linear algebra
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../foundations/descriptive-statistics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Descriptive statistics and sampling
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" >
+        
+          
+          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Statistical inference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Statistical inference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_10_1" id="__nav_10_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    p-values and tests
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_10_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    p-values and tests
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../statistical-inference/p-value/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../statistical-inference/p-value/t-distribution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    t-distribution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../statistical-inference/p-value/one-sample-t/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    One-sample t-test
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../statistical-inference/p-value/two-sample-t/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Two-sample t-test
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../statistical-inference/p-value/paired-t/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Paired t-test
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../statistical-inference/p-value/z-test/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    z-test
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../statistical-inference/p-value/wilcoxon/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Wilcoxon signed-rank
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../statistical-inference/p-value/chi-square/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chi-square independence
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../statistical-inference/p-value/anova/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    One-way ANOVA
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../statistical-inference/ab-testing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    A/B testing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../statistical-inference/qa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Q&A
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11" >
+        
+          
+          <label class="md-nav__link" for="__nav_11" id="__nav_11_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Probability
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_11">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Probability
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_11_1" id="__nav_11_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Basics
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_11_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_11_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Basics
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../probability/basics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../probability/basics/conditional-probability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Conditional probability
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../probability/basics/total-probability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Total probability and trees
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../probability/basics/bayes-theorem/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Bayes' theorem
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../probability/basics/independence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Independence
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../probability/basics/expectation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Expectation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../probability/basics/variance-covariance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Variance and covariance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../probability/basics/bernoulli-binomial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7a. Bernoulli and Binomial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../probability/basics/poisson-exponential/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7b. Poisson and Exponential
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../probability/basics/normal-clt/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7c. Normal and CLT
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../probability/basics/qa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview Q&A
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../probability/basics/formula-sheet/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Formula sheet
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../probability/expectation-first-step/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    First-step expectation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../probability/mle-map/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MLE and MAP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../probability/qa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Q&A
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_12" >
+        
+          
+          <label class="md-nav__link" for="__nav_12" id="__nav_12_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Model evaluation
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_12_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_12">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Model evaluation
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../model-evaluation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../model-evaluation/evaluation-fundamentals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Evaluation fundamentals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../model-evaluation/data-preparation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data preparation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../model-evaluation/drift/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data drift
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../optimization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Optimization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_14" >
+        
+          
+          <label class="md-nav__link" for="__nav_14" id="__nav_14_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Advanced topics
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_14_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_14">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Advanced topics
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../advanced/causal-inference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Causal inference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../advanced/time-series-forecasting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Time series forecasting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../advanced/bayesian-statistics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bayesian statistics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../advanced/recommendation-ranking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Recommendation and ranking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../advanced/llm-basics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LLM basics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_15" >
+        
+          
+          <label class="md-nav__link" for="__nav_15" id="__nav_15_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SQL
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_15_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_15">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    SQL
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sql/roadmap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Roadmap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sql/practice/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practice
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_16" >
+        
+          
+          <label class="md-nav__link" for="__nav_16" id="__nav_16_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Coding
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_16_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_16">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Coding
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../coding/python-coding-round/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python and coding round
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../system-design/roadmap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    System design roadmap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../puzzles/fermi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Puzzles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../general-qa/interview-questions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    General Q&A
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-why-look-at-neighbours-at-all" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Why look at neighbours at all?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-attempt-1-add-up-the-neighbours-ax" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Attempt 1: add up the neighbours, AX
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-attempt-2-the-sum-ax-depends-on-how-busy-you-are" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Attempt 2: the sum ÃX depends on how busy you are
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-why-the-mean-alone-is-not-enough" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Why the mean alone is not enough
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Why the mean alone is not enough">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#problem-1-every-neighbour-counts-the-same-however-unselective-it-is" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Problem 1: every neighbour counts the same, however unselective it is
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#problem-2-the-mean-also-forgets-how-many" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Problem 2: the mean also forgets how many
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-result-a-the-symmetrically-normalised-propagation-matrix" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The result: Â, the symmetrically normalised propagation matrix
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-the-renormalization-trick-precisely" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. The renormalization trick, precisely
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-adding-learning-weight-matrices-and-layers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Adding learning: weight matrices and layers
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Adding learning: weight matrices and layers">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-same-layer-one-node-at-a-time-summation-form" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The same layer, one node at a time (summation form)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#derivation-the-new-features-of-one-node-i" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Derivation: the new features of one node i
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#what-happens-from-layer-0-to-layer-1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What happens from layer 0 to layer 1
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#the-weight-matrices-and-the-full-network" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The weight matrices and the full network
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#why-relu" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Why ReLU?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#layers-versus-hidden-size" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Layers versus hidden size
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-the-loss-only-labelled-nodes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. The loss: only labelled nodes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-backpropagation-how-the-weights-are-optimised-over-the-graph" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Backpropagation: how the weights are optimised over the graph
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. Backpropagation: how the weights are optimised over the graph">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#one-step-by-hand-rounded" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        One step by hand (rounded)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#repeat-for-100-steps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Repeat for 100 steps
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-over-smoothing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Over-smoothing
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-residual-connections" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Residual connections
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-labels-homophily-and-fraud-rings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Labels, homophily and fraud rings
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#12-attention-last" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        12. Attention (last)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#still-open-label-leakage" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Still open: label leakage
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="graph-convolutional-networks-for-fraud-detection">Graph convolutional networks for fraud detection<a class="headerlink" href="#graph-convolutional-networks-for-fraud-detection" title="Permanent link">&para;</a></h1>
+<p>Each idea follows the same pattern: <strong>try</strong> the simple thing, see <strong>where it fails</strong>, then <strong>fix</strong> it.</p>
+<p><strong>Route:</strong> features only → sum → self-loops → mean → symmetric normalisation → renormalization trick → weights and layers → loss and backpropagation → over-smoothing → residuals → labels and rings → attention.</p>
+<h2 id="1-why-look-at-neighbours-at-all">1. Why look at neighbours at all?<a class="headerlink" href="#1-why-look-at-neighbours-at-all" title="Permanent link">&para;</a></h2>
+<div class="gcn" markdown="0">
+<svg height="170" viewbox="0 0 560 170" width="560">
+<path d="M110 70H450" stroke="#64748b" stroke-width="3"></path>
+<circle cx="110" cy="70" fill="#fecaca" r="34" stroke="#b91c1c" stroke-width="2"></circle>
+<circle cx="280" cy="70" fill="#e2e8f0" r="34" stroke="#475569" stroke-width="2"></circle>
+<circle cx="450" cy="70" fill="#bbf7d0" r="34" stroke="#15803d" stroke-width="2"></circle>
+<g font-size="18" font-weight="bold" text-anchor="middle"><text x="110" y="76">A</text><text x="280" y="76">B</text><text x="450" y="76">C</text></g>
+<g font-size="13" text-anchor="middle"><text x="110" y="128">x = [1, 0]</text><text x="280" y="128">x = [0, 1]</text><text x="450" y="128">x = [1, 1]</text><text x="110" y="150">fraud (y = 1)</text><text x="280" y="150">unknown</text><text x="450" y="150">normal (y = 0)</text></g>
+</svg>
+<p>Each account has two features. Stacked row by row they form the <b>node feature matrix X</b> (3×2). Who transacts with whom is the <b>adjacency matrix A</b> (3×3). The labels on A and C are assumed for this example.</p>
+<div class="row" id="m0"></div>
+<div class="try"><b>Try:</b> classify each account from its own row of X.</div>
+<div class="bad"><b>Fails:</b> a fraudster whose features look ordinary (<i>camouflage</i>) is invisible. The connections are thrown away.</div>
+<div class="fix"><b>Fix:</b> let each account collect information from its neighbours (<b>aggregation</b>).</div>
+</div>
+
+<h2 id="2-attempt-1-add-up-the-neighbours-ax">2. Attempt 1: add up the neighbours, AX<a class="headerlink" href="#2-attempt-1-add-up-the-neighbours-ax" title="Permanent link">&para;</a></h2>
+<div class="gcn" markdown="0">
+<p>Multiplying by A adds the feature rows of each node's neighbours.</p>
+<div class="row" id="m1"></div>
+<div class="bad"><b>Fails:</b> look at A. Its new row is exactly B's features, [0, 1]. A has <b>forgotten itself</b>, because A<sub>ii</sub> = 0. A and C now look identical although they started different.</div>
+<div class="fix"><b>Fix: self-loops.</b> Ã = A + I, the <b>adjacency matrix with self-loops</b>.</div>
+<div class="row" id="m2"></div>
+</div>
+
+<h2 id="3-attempt-2-the-sum-ax-depends-on-how-busy-you-are">3. Attempt 2: the sum ÃX depends on how busy you are<a class="headerlink" href="#3-attempt-2-the-sum-ax-depends-on-how-busy-you-are" title="Permanent link">&para;</a></h2>
+<div class="gcn" markdown="0">
+<p>B has one more link than A or C, so its numbers are larger. Now imagine a payment merchant with 1,000 links and every neighbour carrying a feature of 1:</p>
+<table><tr><th>Account</th><th>Links, incl. self</th><th>Sum</th><th>Mean</th></tr><tr><td>Ordinary user</td><td>3</td><td>3</td><td>1</td></tr><tr><td>Merchant</td><td>1,000</td><td>1,000</td><td>1</td></tr></table>
+<div class="bad"><b>Fails:</b> the merchant's value is huge only because it is busy. With stacked layers, such values grow further and training becomes unstable.</div>
+<div class="fix"><b>Fix: take the mean.</b> Divide each row by the node's degree: D̃<sup>−1</sup>ÃX, where D̃ is the <b>degree matrix of Ã</b>, D̃<sub>ii</sub> = Σ<sub>j</sub> Ã<sub>ij</sub>.</div>
+<div class="row" id="m3"></div>
+</div>
+
+<h2 id="4-why-the-mean-alone-is-not-enough">4. Why the mean alone is not enough<a class="headerlink" href="#4-why-the-mean-alone-is-not-enough" title="Permanent link">&para;</a></h2>
+<h3 id="problem-1-every-neighbour-counts-the-same-however-unselective-it-is">Problem 1: every neighbour counts the same, however unselective it is<a class="headerlink" href="#problem-1-every-neighbour-counts-the-same-however-unselective-it-is" title="Permanent link">&para;</a></h3>
+<div class="gcn" markdown="0">
+<p>Account B transacts with a private counterparty P (2 links) and a large merchant M (100 links), both counts including self.</p>
+<svg font-size="13" height="150" text-anchor="middle" viewbox="0 0 520 150" width="520">
+<path d="M90 70H260H420" fill="none" stroke="#64748b" stroke-width="3"></path>
+<g stroke="#94a3b8"><path d="M420 70L480 20M420 70L500 55M420 70L500 90M420 70L480 125M420 70L440 135M420 70L440 12"></path></g>
+<g fill="#e2e8f0" stroke="#475569"><circle cx="90" cy="70" r="24"></circle><circle cx="260" cy="70" r="24"></circle><circle cx="420" cy="70" fill="#fde68a" r="36"></circle></g>
+<text x="90" y="75">P</text><text x="260" y="75">B</text><text x="420" y="75">M</text>
+<text x="175" y="60">strong tie</text><text x="335" y="60">everyone's tie</text>
+</svg>
+<p>A link to M says very little, because almost everyone has one. A link to P says much more. The mean gives both the weight 1/3.</p>
+<div class="fix"><b>Fix:</b> divide by the square roots of <b>both</b> degrees, the receiver's and the sender's: weight = 1/√(d̃<sub>i</sub> d̃<sub>j</sub>).</div>
+<table><tr><th>Weight into B (d̃<sub>B</sub> = 3)</th><th>Mean</th><th>Symmetric</th></tr><tr><td>from P (d̃ = 2)</td><td>0.333</td><td>1/√6 = 0.408</td></tr><tr><td>from M (d̃ = 100)</td><td>0.333</td><td>1/√300 = 0.058</td></tr></table>
+</div>
+
+<h3 id="problem-2-the-mean-also-forgets-how-many">Problem 2: the mean also forgets how many<a class="headerlink" href="#problem-2-the-mean-also-forgets-how-many" title="Permanent link">&para;</a></h3>
+<div class="gcn" markdown="0">
+<p>One fraud neighbour out of 2 and fifty out of 100 give the same mean, 0.5. A ring's <i>size</i> disappears. If size matters, add the degree as an input feature. Symmetric normalisation does not fully solve this either.</p>
+</div>
+
+<h3 id="the-result-a-the-symmetrically-normalised-propagation-matrix">The result: Â, the symmetrically normalised propagation matrix<a class="headerlink" href="#the-result-a-the-symmetrically-normalised-propagation-matrix" title="Permanent link">&para;</a></h3>
+<div class="gcn" markdown="0">
+<div class="f">Â = D̃<sup>−1/2</sup> Ã D̃<sup>−1/2</sup></div>
+<div class="row" id="m4"></div>
+<p>Compare the three aggregations on our graph:</p>
+<div class="row" id="m5"></div>
+<div class="bad"><b>Trade-off:</b> the rows of Â need not add to 1, so it is not a true average. It also down-weights a busy neighbour even when that neighbour is a fraudster's mule account. It is a sensible default, not a law.</div>
+</div>
+
+<h2 id="5-the-renormalization-trick-precisely">5. The renormalization trick, precisely<a class="headerlink" href="#5-the-renormalization-trick-precisely" title="Permanent link">&para;</a></h2>
+<div class="gcn" markdown="0">
+<p>Kipf and Welling's derivation from spectral graph theory first gave a layer that keeps "myself" separate from "my normalised neighbours":</p>
+<div class="f">first version: I + D<sup>−1/2</sup> A D<sup>−1/2</sup>  →  renormalised: D̃<sup>−1/2</sup> (A + I) D̃<sup>−1/2</sup></div>
+<div class="try"><b>Try:</b> normalise the neighbours first, then add yourself with weight 1.</div>
+<div class="bad"><b>Fails:</b> the largest eigenvalue of that matrix is 2. Applying it layer after layer can double the signal each time, giving exploding values or gradients.</div>
+<div class="fix"><b>Fix:</b> add the self-loop <b>first</b>, then normalise. The largest eigenvalue becomes 1. For our graph the eigenvalues are 1, 0.5 and −1/6.</div>
+<div id="renorm"></div>
+<p>"Renormalization trick" refers to this swap. It is more than "normalise by degree".</p>
+</div>
+
+<h2 id="6-adding-learning-weight-matrices-and-layers">6. Adding learning: weight matrices and layers<a class="headerlink" href="#6-adding-learning-weight-matrices-and-layers" title="Permanent link">&para;</a></h2>
+<div class="gcn" markdown="0">
+<p>Â only mixes. It has nothing to learn. We add <b>weight matrices</b> that build new features.</p>
+<div class="f">General GCN layer:   H<sup>(l+1)</sup> = σ( D̃<sup>−1/2</sup> Ã D̃<sup>−1/2</sup> H<sup>(l)</sup> W<sup>(l)</sup> ),   H<sup>(0)</sup> = X</div>
+</div>
+
+<h3 id="the-same-layer-one-node-at-a-time-summation-form">The same layer, one node at a time (summation form)<a class="headerlink" href="#the-same-layer-one-node-at-a-time-summation-form" title="Permanent link">&para;</a></h3>
+<div class="gcn" markdown="0">
+<div class="f">h<sub>i</sub><sup>(l+1)</sup> = σ( Σ<sub>j ∈ N(i) ∪ {i}</sub> <span style="white-space:nowrap">1 / √(d̃<sub>i</sub> d̃<sub>j</sub>)</span> · h<sub>j</sub><sup>(l)</sup> W<sup>(l)</sup> ),   h<sub>j</sub><sup>(0)</sup> = x<sub>j</sub></div>
+<table>
+<tr><th>Term</th><th>Meaning</th></tr>
+<tr><td>h<sub>i</sub><sup>(l)</sup></td><td>Feature row of node i after l layers</td></tr>
+<tr><td>N(i) ∪ {i}</td><td>Neighbours of i, plus i itself (the self-loop)</td></tr>
+<tr><td>d̃<sub>i</sub>, d̃<sub>j</sub></td><td>Degrees of receiver and sender, counting self-loops</td></tr>
+<tr><td>1 / √(d̃<sub>i</sub> d̃<sub>j</sub>)</td><td>The entry Â<sub>ij</sub></td></tr>
+<tr><td>W<sup>(l)</sup></td><td>Weight matrix, shared by all nodes</td></tr>
+</table>
+<p>X appears only in the first layer. Every later layer uses the previous layer's output h<sup>(l)</sup>.</p>
+</div>
+
+<h3 id="derivation-the-new-features-of-one-node-i">Derivation: the new features of one node i<a class="headerlink" href="#derivation-the-new-features-of-one-node-i" title="Permanent link">&para;</a></h3>
+<div class="gcn" markdown="0">
+<p><b>Start: the GCN layer.</b></p>
+<div class="f">H<sup>(l+1)</sup> = σ( D̃<sup>−1/2</sup> Ã D̃<sup>−1/2</sup> H<sup>(l)</sup> W<sup>(l)</sup> )</div>
+<p>To keep it short, write S = D̃<sup>−1/2</sup>:</p>
+<div class="f">H<sup>(l+1)</sup> = σ( S Ã S H<sup>(l)</sup> W<sup>(l)</sup> )</div>
+<p>We want <b>one number</b>: feature k of node i, which is H<sub>ik</sub><sup>(l+1)</sup>. Since σ acts on each entry separately, we only need entry (i, k) of the product inside it.</p>
+<p><b>Step 1: write the matrix product as sums.</b> We need only one rule. For any two matrices P and Q:</p>
+<div class="f">(PQ)<sub>ik</sub> = Σ<sub>p</sub> P<sub>ip</sub> Q<sub>pk</sub></div>
+<p>The index where the two matrices meet (p) is the one we sum over. We have five matrices, so there are <b>four meeting places and four sums</b>. We open them one at a time, from left to right.</p>
+<p><b>Meeting 1:</b> the first S meets the rest (index p).</p>
+<div class="f">H<sub>ik</sub><sup>(l+1)</sup> = σ( Σ<sub>p</sub> S<sub>ip</sub> (Ã S H<sup>(l)</sup> W<sup>(l)</sup>)<sub>pk</sub> )</div>
+<p><b>Meeting 2:</b> Ã meets the rest (index j).</p>
+<div class="f">H<sub>ik</sub><sup>(l+1)</sup> = σ( Σ<sub>p</sub> Σ<sub>j</sub> S<sub>ip</sub> Ã<sub>pj</sub> (S H<sup>(l)</sup> W<sup>(l)</sup>)<sub>jk</sub> )</div>
+<p><b>Meeting 3:</b> the second S meets the rest (index q).</p>
+<div class="f">H<sub>ik</sub><sup>(l+1)</sup> = σ( Σ<sub>p</sub> Σ<sub>j</sub> Σ<sub>q</sub> S<sub>ip</sub> Ã<sub>pj</sub> S<sub>jq</sub> (H<sup>(l)</sup> W<sup>(l)</sup>)<sub>qk</sub> )</div>
+<p><b>Meeting 4:</b> H<sup>(l)</sup> meets W<sup>(l)</sup> (index m).</p>
+<div class="f"><b>H<sub>ik</sub><sup>(l+1)</sup> = σ( Σ<sub>p</sub> Σ<sub>j</sub> Σ<sub>q</sub> Σ<sub>m</sub> S<sub>ip</sub> Ã<sub>pj</sub> S<sub>jq</sub> H<sub>qm</sub><sup>(l)</sup> W<sub>mk</sub><sup>(l)</sup> )</b></div>
+<p><b>Reading the indices:</b> neighbouring terms share an index, forming a chain from i to k.</p>
+<table>
+<tr><th>Term</th><td>S<sub>ip</sub></td><td>Ã<sub>pj</sub></td><td>S<sub>jq</sub></td><td>H<sub>qm</sub><sup>(l)</sup></td><td>W<sub>mk</sub><sup>(l)</sup></td></tr>
+<tr><th>Shape</th><td>N×N</td><td>N×N</td><td>N×N</td><td>N×F<sub>l</sub></td><td>F<sub>l</sub>×F<sub>l+1</sub></td></tr>
+<tr><th>Indices</th><td>i → p</td><td>p → j</td><td>j → q</td><td>q → m</td><td>m → k</td></tr>
+</table>
+<p>Here p, j and q run over the N nodes, and m runs over the F<sub>l</sub> input features.</p>
+<p><b>Step 2: write the diagonal matrix S with the Kronecker delta.</b> δ<sub>ip</sub> is 1 when i = p and 0 otherwise (two subscripts; it is not the error δ of section 8). It shortens the sums because only one term survives: Σ<sub>p</sub> δ<sub>ip</sub> f<sub>p</sub> = f<sub>i</sub>.</p>
+<div class="f">S<sub>ip</sub> = δ<sub>ip</sub> / √d̃<sub>i</sub> ,    S<sub>jq</sub> = δ<sub>jq</sub> / √d̃<sub>j</sub></div>
+<p>Substitute both into Step 1:</p>
+<div class="f">H<sub>ik</sub><sup>(l+1)</sup> = σ( Σ<sub>p</sub> Σ<sub>j</sub> Σ<sub>q</sub> Σ<sub>m</sub> <span style="white-space:nowrap">(δ<sub>ip</sub> / √d̃<sub>i</sub>)</span> Ã<sub>pj</sub> <span style="white-space:nowrap">(δ<sub>jq</sub> / √d̃<sub>j</sub>)</span> H<sub>qm</sub><sup>(l)</sup> W<sub>mk</sub><sup>(l)</sup> )</div>
+<p>The sum over p sets p = i, and the sum over q sets q = j. Four sums become two: j runs over the sending nodes and m over the features.</p>
+<div class="f">H<sub>ik</sub><sup>(l+1)</sup> = σ( Σ<sub>j</sub> <span style="white-space:nowrap">Ã<sub>ij</sub> / √(d̃<sub>i</sub> d̃<sub>j</sub>)</span> · Σ<sub>m</sub> H<sub>jm</sub><sup>(l)</sup> W<sub>mk</sub><sup>(l)</sup> )</div>
+<p><b>Step 3: recognise the inner sum.</b> Σ<sub>m</sub> H<sub>jm</sub><sup>(l)</sup> W<sub>mk</sub><sup>(l)</sup> is feature k of h<sub>j</sub><sup>(l)</sup> W<sup>(l)</sup>. Collecting all features k gives the whole row:</p>
+<div class="f">h<sub>i</sub><sup>(l+1)</sup> = σ( Σ<sub>j</sub> <span style="white-space:nowrap">Ã<sub>ij</sub> / √(d̃<sub>i</sub> d̃<sub>j</sub>)</span> · h<sub>j</sub><sup>(l)</sup> W<sup>(l)</sup> )</div>
+<p><b>Step 4: drop the zero terms.</b> Ã<sub>ij</sub> is 1 when j is i itself or a neighbour of i, and 0 otherwise.</p>
+<div class="f">h<sub>i</sub><sup>(l+1)</sup> = σ( Σ<sub>j ∈ N(i) ∪ {i}</sub> <span style="white-space:nowrap">1 / √(d̃<sub>i</sub> d̃<sub>j</sub>)</span> · h<sub>j</sub><sup>(l)</sup> W<sup>(l)</sup> )</div>
+</div>
+
+<h3 id="what-happens-from-layer-0-to-layer-1">What happens from layer 0 to layer 1<a class="headerlink" href="#what-happens-from-layer-0-to-layer-1" title="Permanent link">&para;</a></h3>
+<div class="gcn" markdown="0">
+<p>At layer 0, h<sup>(0)</sup> = x. The degrees are d̃<sub>A</sub> = 2, d̃<sub>B</sub> = 3, d̃<sub>C</sub> = 2, and σ is ReLU. Each line, read from left to right, shows what a node receives, with its coefficient.</p>
+<svg font-size="13" height="230" text-anchor="middle" viewbox="0 0 460 230" width="460">
+<g stroke="#64748b" stroke-width="2"><path d="M80 55L380 55M80 115L380 115M80 175L380 175M80 55L380 115M80 115L380 55M80 115L380 175M80 175L380 115"></path></g>
+<g fill="#eef2ff" stroke="#1d4ed8"><circle cx="80" cy="55" r="22"></circle><circle cx="80" cy="115" r="22"></circle><circle cx="80" cy="175" r="22"></circle><circle cx="380" cy="55" r="22"></circle><circle cx="380" cy="115" r="22"></circle><circle cx="380" cy="175" r="22"></circle></g>
+<g font-weight="bold"><text x="80" y="60">A</text><text x="80" y="120">B</text><text x="80" y="180">C</text><text x="380" y="60">A</text><text x="380" y="120">B</text><text x="380" y="180">C</text><text x="80" y="18">layer 0</text><text x="380" y="18">layer 1</text></g>
+<g fill="#b91c1c" style="paint-order:stroke;stroke:#fff;stroke-width:4px"><text x="230" y="50">1/2</text><text x="135" y="73">1/√6</text><text x="135" y="102">1/√6</text><text x="230" y="110">1/3</text><text x="135" y="138">1/√6</text><text x="135" y="164">1/√6</text><text x="230" y="192">1/2</text></g>
+</svg>
+<p><b>First, each node's message h<sub>j</sub><sup>(0)</sup> W<sup>(0)</sup>.</b> W<sup>(0)</sup> (called W<sub>1</sub> in the tables) turns 2 features into 4: f1, f2, f1+f2 and f1−f2.</p>
+<table><tr><th>Sender j</th><th>x<sub>j</sub></th><th>x<sub>j</sub> W<sup>(0)</sup></th></tr><tr><td>A</td><td>[1, 0]</td><td>[1, 0, 1, 1]</td></tr><tr><td>B</td><td>[0, 1]</td><td>[0, 1, 1, −1]</td></tr><tr><td>C</td><td>[1, 1]</td><td>[1, 1, 2, 0]</td></tr></table>
+<p><b>Then each node takes its weighted sum and applies ReLU.</b></p>
+<p><b>Node A</b> hears from A and B:</p>
+<div class="f">h<sub>A</sub><sup>(1)</sup> = ReLU( (1/2)[1, 0, 1, 1] + (1/√6)[0, 1, 1, −1] )<br/>= ReLU( [0.5, 0, 0.5, 0.5] + [0, 0.408, 0.408, −0.408] )<br/>= [0.5, 0.408, 0.908, 0.092]</div>
+<p><b>Node B</b> hears from A, B and C:</p>
+<div class="f">h<sub>B</sub><sup>(1)</sup> = ReLU( (1/√6)[1, 0, 1, 1] + (1/3)[0, 1, 1, −1] + (1/√6)[1, 1, 2, 0] )<br/>= ReLU( [0.408, 0, 0.408, 0.408] + [0, 0.333, 0.333, −0.333] + [0.408, 0.408, 0.816, 0] )<br/>= [0.816, 0.742, 1.558, 0.075]</div>
+<p><b>Node C</b> hears from B and C:</p>
+<div class="f">h<sub>C</sub><sup>(1)</sup> = ReLU( (1/√6)[0, 1, 1, −1] + (1/2)[1, 1, 2, 0] )<br/>= ReLU( [0.5, 0.908, 1.408, −0.408] )<br/>= [0.5, 0.908, 1.408, 0]</div>
+<p><b>What changed:</b> every account now has 4 features that mix its own information with its neighbours'. A has heard from B but not yet from C; that takes a second layer. ReLU set C's negative fourth value to 0.</p>
+</div>
+
+<h3 id="the-weight-matrices-and-the-full-network">The weight matrices and the full network<a class="headerlink" href="#the-weight-matrices-and-the-full-network" title="Permanent link">&para;</a></h3>
+<div class="gcn" markdown="0">
+<table>
+<tr><th>Matrix</th><th>Name</th><th>Shape</th><th>Role</th><th>Learned?</th></tr>
+<tr><td>Â</td><td>Propagation matrix</td><td>3×3</td><td>Aggregates neighbours</td><td>No</td></tr>
+<tr><td>X</td><td>Node feature matrix</td><td>3×2</td><td>Input features</td><td>No</td></tr>
+<tr><td>W<sub>1</sub></td><td>Input-to-hidden weights</td><td>2×4</td><td>Makes 4 new features</td><td>Yes</td></tr>
+<tr><td>W<sub>2</sub></td><td>Hidden-to-output weights</td><td>4×1</td><td>Turns them into a score</td><td>Yes</td></tr>
+</table>
+<p>The <b>hidden layer</b> is a new set of features for every node. We hand-pick four readable recipes as the columns of W<sub>1</sub>: f1, f2, f1+f2 and f1−f2.</p>
+<div class="row" id="fw1"></div>
+<div class="row" id="fw2"></div>
+</div>
+
+<h3 id="why-relu">Why ReLU?<a class="headerlink" href="#why-relu" title="Permanent link">&para;</a></h3>
+<div class="gcn" markdown="0">
+<div class="try"><b>Try:</b> stack two layers with no activation: Â(ÂXW<sub>1</sub>)W<sub>2</sub>.</div>
+<div class="bad"><b>Fails:</b> it collapses to Â²X(W<sub>1</sub>W<sub>2</sub>) = Â²XW, where W is just 2×1. The hidden layer adds no expressive power. This linear model is called <b>SGC</b> (Wu et al., 2019).</div>
+<div class="fix"><b>Fix:</b> ReLU between the layers. Here it turns C's negative f1−f2 value into 0, which no single matrix product can imitate for all inputs.</div>
+</div>
+
+<h3 id="layers-versus-hidden-size">Layers versus hidden size<a class="headerlink" href="#layers-versus-hidden-size" title="Permanent link">&para;</a></h3>
+<div class="gcn" markdown="0">
+<p><b>Layers</b> set how far a node sees. <b>Hidden size</b> sets how many numbers describe it. With two layers, A receives information from C through B, even though they are not directly linked:</p>
+<div class="row" id="m6"></div>
+</div>
+
+<h2 id="7-the-loss-only-labelled-nodes">7. The loss: only labelled nodes<a class="headerlink" href="#7-the-loss-only-labelled-nodes" title="Permanent link">&para;</a></h2>
+<div class="gcn" markdown="0">
+<div class="f">L = −(1/|V<sub>L</sub>|) Σ<sub>i ∈ V<sub>L</sub></sub> [ y<sub>i</sub> log p<sub>i</sub> + (1 − y<sub>i</sub>) log(1 − p<sub>i</sub>) ],   V<sub>L</sub> = {A, C}</div>
+<p id="lossText"></p>
+<p>B has no label, so it is left out of the sum, but its features still shape the predictions for A and C. This is <b>semi-supervised node classification</b>.</p>
+<div class="bad"><b>Imbalance:</b> if 1 account in 1,000 is fraud, predicting "normal" for everyone is 99.9% accurate and useless.</div>
+<div class="fix"><b>Fix: class-weighted loss</b>, which makes a missed fraud cost more. This was your suggestion. It changes the <i>cost of mistakes</i>, not which neighbours get weight. Judge the model with precision and recall, not accuracy.</div>
+</div>
+
+<h2 id="8-backpropagation-how-the-weights-are-optimised-over-the-graph">8. Backpropagation: how the weights are optimised over the graph<a class="headerlink" href="#8-backpropagation-how-the-weights-are-optimised-over-the-graph" title="Permanent link">&para;</a></h2>
+<div class="gcn" markdown="0">
+<p>Write Z<sub>1</sub> = ÂXW<sub>1</sub>, H = ReLU(Z<sub>1</sub>), z = ÂHW<sub>2</sub>. The forward pass goes left to right; the error comes back right to left.</p>
+<svg font-size="13" height="130" text-anchor="middle" viewbox="0 0 660 130" width="660">
+<g fill="#eef2ff" stroke="#1d4ed8"><rect height="40" rx="6" width="80" x="5" y="40"></rect><rect height="40" rx="6" width="90" x="140" y="40"></rect><rect height="40" rx="6" width="80" x="285" y="40"></rect><rect height="40" rx="6" width="90" x="420" y="40"></rect><rect height="40" rx="6" width="85" x="565" y="40"></rect></g>
+<text x="45" y="65">X</text><text x="185" y="65">Z₁ = ÂXW₁</text><text x="325" y="65">H</text><text x="465" y="65">z = ÂHW₂</text><text x="607" y="65">p, L</text>
+<path d="M85 52H138M230 52H283M365 52H418M510 52H563" stroke="#1d4ed8" stroke-width="2"></path>
+<path d="M563 72H510M418 72H365M283 72H230" stroke="#dc2626" stroke-dasharray="5 3" stroke-width="2"></path>
+<text fill="#1d4ed8" x="330" y="25">forward →</text><text fill="#dc2626" x="330" y="110">← gradient</text>
+</svg>
+<table>
+<tr><th>Step</th><th>Formula</th><th>In words</th></tr>
+<tr><td>1. Output error</td><td>δ = (p − y)/2 for A, C; 0 for B</td><td>How wrong each labelled node is</td></tr>
+<tr><td>2. Output weights</td><td>∂L/∂W<sub>2</sub> = (ÂH)<sup>T</sup> δ</td><td>Error × the input that produced it</td></tr>
+<tr><td>3. To hidden layer</td><td>∂L/∂H = Â<sup>T</sup> δ W<sub>2</sub><sup>T</sup></td><td>Error travels back along edges</td></tr>
+<tr><td>4. Through ReLU</td><td>∂L/∂Z<sub>1</sub> = ∂L/∂H ⊙ [Z<sub>1</sub> &gt; 0]</td><td>Switched-off units pass nothing</td></tr>
+<tr><td>5. Input weights</td><td>∂L/∂W<sub>1</sub> = (ÂX)<sup>T</sup> ∂L/∂Z<sub>1</sub></td><td>Gradient of the first layer</td></tr>
+<tr><td>6. Update</td><td>W ← W − η ∂L/∂W, η = 0.5</td><td>A small step downhill</td></tr>
+</table>
+</div>
+
+<h3 id="one-step-by-hand-rounded">One step by hand (rounded)<a class="headerlink" href="#one-step-by-hand-rounded" title="Permanent link">&para;</a></h3>
+<div class="gcn" markdown="0">
+<ol>
+<li>Predictions: p<sub>A</sub> ≈ 0.538 (should be 1), p<sub>C</sub> ≈ 0.464 (should be 0).</li>
+<li>Errors: δ<sub>A</sub> = (0.538 − 1)/2 ≈ −0.231, δ<sub>C</sub> = 0.464/2 ≈ +0.232.</li>
+<li>The f2 column of ÂH is 0.507 for A and 0.757 for C.</li>
+<li>Gradient for the f2 output weight: 0.507 × (−0.231) + 0.757 × 0.232 ≈ +0.059.</li>
+<li>Update: −1 − 0.5 × 0.059 ≈ −1.029. The f2 feature is stronger in the normal account C, so it now counts more strongly <i>against</i> fraud.</li>
+</ol>
+<div class="row" id="bp"></div>
+<p><b>Graph detail:</b> B has no error of its own, but it can receive blame from A and C: its row of Â<sup>T</sup>δ is 0.408 × (δ<sub>A</sub> + δ<sub>C</sub>). In this first step the two errors are almost equal and opposite, so B's row is close to zero. They cancel; the path is still there.</p>
+<p id="check"></p>
+</div>
+
+<h3 id="repeat-for-100-steps">Repeat for 100 steps<a class="headerlink" href="#repeat-for-100-steps" title="Permanent link">&para;</a></h3>
+<div class="gcn" markdown="0">
+<div id="curve"></div>
+<div class="row" id="after"></div>
+<p>Fitting two labelled nodes does not show that the model works on new accounts. That needs a separate test set.</p>
+</div>
+
+<h2 id="9-over-smoothing">9. Over-smoothing<a class="headerlink" href="#9-over-smoothing" title="Permanent link">&para;</a></h2>
+<div class="gcn" markdown="0">
+<div class="try"><b>Try:</b> use many layers so each account can see further.</div>
+<p>To isolate the effect of aggregation, drop the weights and ReLU and apply Â K times.</p>
+<div class="row" id="smooth"></div>
+<div id="smoothBars"></div>
+<div class="bad"><b>Fails:</b> A and C started different and become identical. B differs only by the factor √(3/2), which comes from its degree. The original features are washed out, so a classifier cannot separate fraud from normal.</div>
+<p>ReLU does not reliably prevent this. Oono and Suzuki (2020) showed that deep ReLU GCNs can lose this information exponentially fast, under conditions on the size of the weights.</p>
+</div>
+
+<h2 id="10-residual-connections">10. Residual connections<a class="headerlink" href="#10-residual-connections" title="Permanent link">&para;</a></h2>
+<div class="gcn" markdown="0">
+<div class="fix"><b>Fix:</b> keep a copy of where you were, or of where you started.</div>
+<table>
+<tr><th>Method</th><th>Update</th><th>A–C gap: K = 1</th><th>K = 2</th><th>K = 4</th><th>Very deep</th></tr>
+<tr><td>Plain</td><td>H′ = ÂH</td><td>0.500</td><td>0.250</td><td>0.063</td><td>0</td></tr>
+<tr><td>Residual (averaged)</td><td>H′ = ½ÂH + ½H</td><td>0.750</td><td>0.563</td><td>0.316</td><td>0</td></tr>
+<tr><td>Initial residual</td><td>H′ = 0.8ÂH + 0.2X</td><td>0.600</td><td>0.440</td><td>0.350</td><td>0.333</td></tr>
+</table>
+<div id="res"></div>
+<p>A plain residual only <b>slows</b> the fading. An initial residual <b>keeps a floor</b>, because the original features are added back at every layer. APPNP uses this idea; GCNII adds identity mapping as well. These are linear demonstrations; trained weights also affect the outcome.</p>
+</div>
+
+<h2 id="11-labels-homophily-and-fraud-rings">11. Labels, homophily and fraud rings<a class="headerlink" href="#11-labels-homophily-and-fraud-rings" title="Permanent link">&para;</a></h2>
+<div class="gcn" markdown="0">
+<div class="you"><b>Your idea:</b> fraudsters interact heavily with fraudsters, so rings can be revealed even when features look ordinary, given previously labelled data. This is <b>homophily</b>, or guilt by association.</div>
+<div class="bad"><b>Catch:</b> in the GCN above, labels appear only in the loss. They do not travel along edges in the forward pass.</div>
+<div class="fix"><b>Fix:</b> give the network the information as input.</div>
+<table><tr><th>Information</th><th>Example</th></tr><tr><td>Known labels as features</td><td>Number of neighbours confirmed as fraud</td></tr><tr><td>Edge features</td><td>Amount, time, frequency</td></tr><tr><td>Shared identifiers</td><td>Same device, IP address or phone</td></tr><tr><td>Graph structure</td><td>Money moving in cycles, dense clusters</td></tr></table>
+<p>A dense cluster alone is not proof: families and businesses also transact heavily.</p>
+</div>
+
+<h2 id="12-attention-last">12. Attention (last)<a class="headerlink" href="#12-attention-last" title="Permanent link">&para;</a></h2>
+<div class="gcn" markdown="0">
+<div class="bad"><b>Where GCN fails:</b> B has 10 neighbours of equal degree, 9 ordinary and 1 fraudster. Each gets the same weight, so the fraudster holds only 1/10 and its signal is <b>diluted</b>. Degrees alone cannot say who matters.</div>
+<div class="fix"><b>Fix: Graph Attention Network</b> (GAT, Veličković et al., 2018): learn the weights from features.</div>
+<div class="f">e<sub>ij</sub> = LeakyReLU( a<sup>T</sup> [W h<sub>i</sub> ‖ W h<sub>j</sub>] )    α<sub>ij</sub> = exp(e<sub>ij</sub>) / Σ<sub>k</sub> exp(e<sub>ik</sub>)    h<sub>i</sub>′ = σ( Σ<sub>j</sub> α<sub>ij</sub> W h<sub>j</sub> )</div>
+<p>If the fraudster scores 2 and each ordinary account 0 (self-loop left out for simplicity):</p>
+<div id="att"></div>
+<div class="you"><b>Your answer:</b> with identical features the attention is equal. Correct: identical inputs get identical scores. That limits this layer with these features, and section 11 lists what else can break the tie.</div>
+<p>Hiding behind ordinary-looking features is <b>feature camouflage</b>. Connecting to many normal accounts is <b>relation camouflage</b>. CARE-GNN (Dou et al., 2020) targets both.</p>
+</div>
+
+<h2 id="still-open-label-leakage">Still open: label leakage<a class="headerlink" href="#still-open-label-leakage" title="Permanent link">&para;</a></h2>
+<div class="gcn" markdown="0">
+<p>Suppose each account gets the feature "number of neighbours known to be fraud".</p>
+<ol><li>Should B's <b>own</b> label be allowed to reach its input features, for example by going to a neighbour and back over two layers? (Look at the diagonal of Â² in section 6.)</li>
+<li>When scoring a brand-new account, which labels would we <b>not</b> yet have?</li></ol>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.top", "search.suggest", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.min.js"></script>
+      
+        <script src="../../javascripts/ab-testing.js"></script>
+      
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+      
+        <script src="../../javascripts/classic-ml.js"></script>
+      
+        <script src="../../javascripts/deep-learning.js"></script>
+      
+        <script src="../../javascripts/probability-basics.js"></script>
+      
+        <script src="../../javascripts/transformers-illustrated.js"></script>
+      
+        <script src="../../javascripts/gcn-fraud.js"></script>
+      
+    
+  </body>
+</html>
