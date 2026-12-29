@@ -18,7 +18,8 @@ nav:
       - Logistic & multiclass: classification/logit-multiclass.md
       - AUC & ROC: classification/auc.md
       - Naive Bayes for fraud: classification/naive-bayes.md
-      - Q&A: classification/qa.md
+      - Interview Q&A: classification/interview-qa.md
+      - Deep-dive Q&A (loss functions): classification/qa.md
   - Classical ML algorithms:
       - Overview: classical-ml/index.md
       - Linear regression: classical-ml/linear-regression.md
@@ -29,6 +30,7 @@ nav:
       - Decision trees: classical-ml/decision-trees.md
       - Gradient boosting: classical-ml/gradient-boosting.md
       - Cross-model comparison: classical-ml/comparison.md
+      - Interview Q&A: classical-ml/interview-qa.md
   - Deep learning basics:
       - Overview: deep-learning/index.md
       - Backpropagation: deep-learning/backpropagation.md
@@ -38,8 +40,10 @@ nav:
       - Batch normalization: deep-learning/batch-normalization.md
       - Overfitting: deep-learning/overfitting.md
       - Part 1 at a glance: deep-learning/summary.md
+      - Interview Q&A: deep-learning/interview-qa.md
   - Transformers:
       - Illustrated: transformers/illustrated.md
+      - Interview Q&A: transformers/interview-qa.md
   - Graph neural networks:
       - GCN for fraud detection: gnn/gcn-fraud.md
   - ML breadth mock round:
@@ -81,7 +85,7 @@ nav:
           - Chi-square independence: statistical-inference/p-value/chi-square.md
           - One-way ANOVA: statistical-inference/p-value/anova.md
       - A/B testing: statistical-inference/ab-testing.md
-      - Q&A: statistical-inference/qa.md
+      - Interview Q&A: statistical-inference/interview-qa.md
   - Probability:
       - Basics:
           - Overview: probability/basics/index.md
@@ -104,6 +108,7 @@ nav:
       - Evaluation fundamentals: model-evaluation/evaluation-fundamentals.md
       - Data preparation: model-evaluation/data-preparation.md
       - Data drift: model-evaluation/drift.md
+      - Interview Q&A: model-evaluation/interview-qa.md
   - Optimization: optimization.md
   - Advanced topics:
       - Causal inference: advanced/causal-inference.md
