@@ -46,6 +46,7 @@ nav:
       - Interview Q&A: transformers/interview-qa.md
   - Graph neural networks:
       - GCN for fraud detection: gnn/gcn-fraud.md
+      - Interview Q&A: gnn/interview-qa.md
   - ML breadth mock round:
       - Overview: ml-breadth/index.md
       - Categorical features: ml-breadth/categorical-features.md
@@ -121,6 +122,7 @@ nav:
       - Practice: sql/practice.md
   - Coding:
       - Python and coding round: coding/python-coding-round.md
+      - PyTorch interview Q&A: coding/pytorch-qa.md
   - System design roadmap: system-design/roadmap.md
   - Puzzles: puzzles/fermi.md
   - General Q&A: general-qa/interview-questions.md
