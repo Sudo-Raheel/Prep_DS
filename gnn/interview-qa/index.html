@@ -1,0 +1,6329 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Data Science interview prep notes">
+      
+      
+      
+      
+        <link rel="prev" href="../gcn-fraud/">
+      
+      
+        <link rel="next" href="../../ml-breadth/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Interview Q&A - Prep DS</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#graph-neural-networks-interview-qa" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Prep DS" class="md-header__button md-logo" aria-label="Prep DS" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Prep DS
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Interview Q&A
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Prep DS" class="md-nav__button md-logo" aria-label="Prep DS" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Prep DS
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cheatsheet/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cheat sheet
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Classification
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Classification
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../classification/logit-multiclass/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Logistic & multiclass
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../classification/auc/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AUC & ROC
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../classification/naive-bayes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Naive Bayes for fraud
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../classification/interview-qa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Interview Q&A
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../classification/qa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deep-dive Q&A (loss functions)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Classical ML algorithms
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Classical ML algorithms
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../classical-ml/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../classical-ml/linear-regression/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Linear regression
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../classical-ml/logistic-regression/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Logistic regression
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../classical-ml/svm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Support vector machines
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../classical-ml/naive-bayes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Naive Bayes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../classical-ml/knn/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    k-Nearest Neighbors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../classical-ml/decision-trees/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Decision trees
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../classical-ml/gradient-boosting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Gradient boosting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../classical-ml/comparison/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cross-model comparison
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../classical-ml/interview-qa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Interview Q&A
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deep learning basics
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Deep learning basics
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deep-learning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deep-learning/backpropagation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Backpropagation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deep-learning/loss-functions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Loss functions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deep-learning/sgd-vs-adam/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SGD vs Adam
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deep-learning/dropout/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dropout
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deep-learning/batch-normalization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Batch normalization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deep-learning/overfitting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overfitting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deep-learning/summary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 1 at a glance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../deep-learning/interview-qa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Interview Q&A
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Transformers
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Transformers
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../transformers/illustrated/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Illustrated
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../transformers/interview-qa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Interview Q&A
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Graph neural networks
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Graph neural networks
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../gcn-fraud/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GCN for fraud detection
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Interview Q&A
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Interview Q&A
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#a-basics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A. Basics
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#b-architectures" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        B. Architectures
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#c-depth-and-expressivity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C. Depth and expressivity
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#d-tasks-and-training" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D. Tasks and training
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#e-imbalance-and-fraud" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        E. Imbalance and fraud
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#f-practical-and-code" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        F. Practical and code
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ML breadth mock round
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ML breadth mock round
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ml-breadth/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ml-breadth/categorical-features/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Categorical features
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ml-breadth/fundamentals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fundamentals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ml-breadth/dropout-and-normalization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dropout and normalization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ml-breadth/adam-vs-sgd/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Adam vs SGD
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ml-breadth/metrics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Evaluation metrics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ml-breadth/imbalanced-data/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Imbalanced data
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ml-breadth/anomaly-detection/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Anomaly detection
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ml-breadth/bias-variance-cv-leakage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bias-variance, CV, leakage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ml-breadth/loss-functions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Loss functions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ml-breadth/logistic-regression/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Logistic regression
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ml-breadth/trees-and-forests/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Trees and forests
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ml-breadth/gradient-boosting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Gradient boosting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ml-breadth/training-dynamics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Optimization and training
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ml-breadth/thresholds-and-retrieval/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Thresholds and retrieval
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ml-breadth/cost-sensitive-and-label-noise/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cost-sensitive and label noise
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ml-breadth/clustering/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Clustering
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ml-breadth/dbscan-hdbscan/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DBSCAN and HDBSCAN
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ml-breadth/graph-clustering/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Graph clustering for bot rings
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ml-breadth/pca/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PCA
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ml-breadth/time-series/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Time series anomalies
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ml-breadth/self-supervised-learning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Self-supervised learning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../ml-breadth/gans/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GANs and oversampling
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Foundations
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Foundations
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../foundations/linear-algebra/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Linear algebra
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../foundations/descriptive-statistics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Descriptive statistics and sampling
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10" >
+        
+          
+          <label class="md-nav__link" for="__nav_10" id="__nav_10_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Statistical inference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Statistical inference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_10_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_10_1" id="__nav_10_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    p-values and tests
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_10_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_10_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    p-values and tests
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../statistical-inference/p-value/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../statistical-inference/p-value/t-distribution/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    t-distribution
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../statistical-inference/p-value/one-sample-t/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    One-sample t-test
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../statistical-inference/p-value/two-sample-t/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Two-sample t-test
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../statistical-inference/p-value/paired-t/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Paired t-test
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../statistical-inference/p-value/z-test/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    z-test
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../statistical-inference/p-value/wilcoxon/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Wilcoxon signed-rank
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../statistical-inference/p-value/chi-square/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chi-square independence
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../statistical-inference/p-value/anova/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    One-way ANOVA
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../statistical-inference/ab-testing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    A/B testing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../statistical-inference/interview-qa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Interview Q&A
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11" >
+        
+          
+          <label class="md-nav__link" for="__nav_11" id="__nav_11_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Probability
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_11">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Probability
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_11_1" id="__nav_11_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Basics
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_11_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_11_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Basics
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../probability/basics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../probability/basics/conditional-probability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. Conditional probability
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../probability/basics/total-probability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Total probability and trees
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../probability/basics/bayes-theorem/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Bayes' theorem
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../probability/basics/independence/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Independence
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../probability/basics/expectation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Expectation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../probability/basics/variance-covariance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. Variance and covariance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../probability/basics/bernoulli-binomial/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7a. Bernoulli and Binomial
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../probability/basics/poisson-exponential/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7b. Poisson and Exponential
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../probability/basics/normal-clt/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7c. Normal and CLT
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../probability/basics/qa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview Q&A
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../probability/basics/formula-sheet/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Formula sheet
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../probability/expectation-first-step/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    First-step expectation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../probability/mle-map/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MLE and MAP
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../probability/qa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Q&A
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_12" >
+        
+          
+          <label class="md-nav__link" for="__nav_12" id="__nav_12_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Model evaluation
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_12_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_12">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Model evaluation
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../model-evaluation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../model-evaluation/evaluation-fundamentals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Evaluation fundamentals
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../model-evaluation/data-preparation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data preparation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../model-evaluation/drift/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Data drift
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../model-evaluation/interview-qa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Interview Q&A
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../optimization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Optimization
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_14" >
+        
+          
+          <label class="md-nav__link" for="__nav_14" id="__nav_14_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Advanced topics
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_14_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_14">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Advanced topics
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../advanced/causal-inference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Causal inference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../advanced/time-series-forecasting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Time series forecasting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../advanced/bayesian-statistics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bayesian statistics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../advanced/recommendation-ranking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Recommendation and ranking
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../advanced/llm-basics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LLM basics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_15" >
+        
+          
+          <label class="md-nav__link" for="__nav_15" id="__nav_15_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SQL
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_15_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_15">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    SQL
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sql/roadmap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Roadmap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../sql/practice/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practice
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_16" >
+        
+          
+          <label class="md-nav__link" for="__nav_16" id="__nav_16_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Coding
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_16_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_16">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Coding
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../coding/python-coding-round/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python and coding round
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../coding/pytorch-qa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PyTorch interview Q&A
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../system-design/roadmap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    System design roadmap
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../puzzles/fermi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Puzzles
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../general-qa/interview-questions/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    General Q&A
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#a-basics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A. Basics
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#b-architectures" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        B. Architectures
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#c-depth-and-expressivity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        C. Depth and expressivity
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#d-tasks-and-training" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        D. Tasks and training
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#e-imbalance-and-fraud" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        E. Imbalance and fraud
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#f-practical-and-code" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        F. Practical and code
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="graph-neural-networks-interview-qa">Graph neural networks: interview Q&amp;A<a class="headerlink" href="#graph-neural-networks-interview-qa" title="Permanent link">&para;</a></h1>
+<p>Forty questions on message passing, architectures, depth, training, class imbalance and fraud, and practical code. Click a question to reveal the answer. Try answering aloud first. The PyTorch and PyTorch Geometric questions are under Coding.</p>
+<h2 id="a-basics">A. Basics<a class="headerlink" href="#a-basics" title="Permanent link">&para;</a></h2>
+<details class="question">
+<summary>Q1. Why not feed a graph into an ordinary neural network?</summary>
+<p><strong>Symbols:</strong> N = number of nodes, F = features per node, A = N × N adjacency matrix (1 where two nodes are connected, else 0), X = N × F feature matrix.</p>
+<p>An ordinary multi-layer perceptron (MLP) takes a <strong>fixed-size input in a fixed order</strong>. Flattening A and X into one long vector breaks in three ways.</p>
+<p><strong>1. Order is arbitrary.</strong> Take the path A — B — C.</p>
+<table>
+<thead>
+<tr>
+<th>Node order</th>
+<th>Rows of A</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A, B, C</td>
+<td>010, 101, 010</td>
+</tr>
+<tr>
+<td>B, A, C</td>
+<td>011, 100, 100</td>
+</tr>
+</tbody>
+</table>
+<p>It is the <strong>same graph</strong>, but the flattened input differs.</p>
+<p><strong>2. Size is fixed.</strong> An MLP built for 3 nodes can't take a fourth.</p>
+<p><strong>3. It doesn't scale.</strong> The input has N² + N × F numbers. With 1,000,000 accounts, A alone has 10¹² entries.</p>
+<p><strong>What a graph neural network does instead:</strong> it applies the <strong>same small function at every node</strong>, combining the node's features with a summary of its neighbours'. The summary ignores order, the weights don't depend on N, and only real edges are followed.</p>
+<p><strong>One-line answer:</strong> "Graphs have no node order and no fixed size, so I need shared weights and order-independent aggregation."</p>
+</details>
+<details class="question">
+<summary>Q2. What is message passing?</summary>
+<p><strong>Symbols:</strong> i = node being updated, j = a neighbour, N(i) = neighbours of i, h_i^(l) = vector of node i after layer l (at l = 0, its features).</p>
+<ol>
+<li><strong>Message:</strong> each neighbour j sends a vector to i.</li>
+<li><strong>Aggregate:</strong> combine messages with sum, mean or max.</li>
+<li><strong>Update:</strong> merge the result with node i's own vector.</li>
+</ol>
+<p><strong>h_i^(l+1) = UPDATE( h_i^(l), AGG{ MSG(h_j^(l)) : j in N(i) } )</strong></p>
+<p><strong>Example:</strong> account B receives from A and C. Risk scores: A = 1, B = 2, C = 3. Message = neighbour's value, aggregate = sum, update = own + aggregate.</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Result for B</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Messages</td>
+<td>1 (from A), 3 (from C)</td>
+</tr>
+<tr>
+<td>Aggregate</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Update</td>
+<td>2 + 4 = <strong>6</strong></td>
+</tr>
+</tbody>
+</table>
+<p>All nodes update <strong>at the same time</strong>, using old values. In a real network MSG and UPDATE have <strong>learned weights</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Aggregation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GCN (graph convolutional network)</td>
+<td>degree-normalized sum</td>
+</tr>
+<tr>
+<td>GraphSAGE</td>
+<td>often mean, kept separate from the node itself</td>
+</tr>
+<tr>
+<td>GAT (graph attention network)</td>
+<td>attention-weighted sum</td>
+</tr>
+<tr>
+<td>GIN (graph isomorphism network)</td>
+<td>plain sum</td>
+</tr>
+</tbody>
+</table>
+</details>
+<details class="question">
+<summary>Q3. What does a node see after L layers?</summary>
+<p>Everything within <strong>L hops</strong>: its <strong>receptive field</strong>.</p>
+<p><strong>Symbols:</strong> L = number of layers, hop = one edge step, k = average neighbours per node.</p>
+<p>Chain <strong>A — B — C — D</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>After layer</th>
+<th>A has information from</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>A</td>
+</tr>
+<tr>
+<td>1</td>
+<td>A, B</td>
+</tr>
+<tr>
+<td>2</td>
+<td>A, B, C</td>
+</tr>
+<tr>
+<td>3</td>
+<td>A, B, C, D</td>
+</tr>
+</tbody>
+</table>
+<p>At layer 1 B absorbs C; at layer 2 A reads B's <strong>updated</strong> vector, so C reaches A through B.</p>
+<p>The neighbourhood is up to about <strong>1 + k + k² + … + k^L</strong> nodes. For k = 100: L = 1 gives 101, L = 2 about 10,000, L = 3 about 1,000,000.</p>
+<p><strong>Why not many layers?</strong> Over-smoothing (Q16), over-squashing (Q17) and neighbour explosion (Q25). So 2 or 3 layers are common.</p>
+<p><strong>Fraud view:</strong> a laundering chain 5 transfers long is <strong>out of reach</strong> of 2 layers unless you add layers or path features. <strong>Trap:</strong> on a directed graph, information moves only along the edge direction unless you add reverse edges.</p>
+</details>
+<details class="question">
+<summary>Q4. Permutation invariance versus equivariance?</summary>
+<p>A <strong>permutation</strong> means renumbering the nodes.</p>
+<p><strong>Symbols:</strong> X = feature matrix, A = adjacency, P = permutation matrix (reorders rows), ᵀ = transpose, f = the network.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Meaning</th>
+<th>Formula</th>
+<th>Used for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Equivariant</strong></td>
+<td>outputs reorder <strong>with</strong> inputs</td>
+<td>f(PX, PAPᵀ) = P f(X, A)</td>
+<td>node predictions</td>
+</tr>
+<tr>
+<td><strong>Invariant</strong></td>
+<td>output <strong>doesn't change</strong></td>
+<td>f(PX, PAPᵀ) = f(X, A)</td>
+<td>graph predictions</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Example:</strong> path A — B — C, features 1, 2, 3; f gives each node the <strong>sum of its neighbours</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Order</th>
+<th>Input</th>
+<th>Output</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A, B, C</td>
+<td>(1, 2, 3)</td>
+<td>(2, 4, 2)</td>
+</tr>
+<tr>
+<td>C, A, B</td>
+<td>(3, 1, 2)</td>
+<td>(2, 2, 4)</td>
+</tr>
+</tbody>
+</table>
+<p>Each account keeps its value; only positions move (<strong>equivariance</strong>). The total is 8 either way (<strong>invariance</strong>).</p>
+<p>Message-passing layers are equivariant; the final <strong>readout</strong> makes the result invariant. <strong>Trap:</strong> concatenating neighbours in node-ID order breaks this.</p>
+</details>
+<details class="question">
+<summary>Q5. Write the GCN layer.</summary>
+<p><strong>H^(l+1) = σ( D̃^(-1/2) Ã D̃^(-1/2) H^(l) W^(l) )</strong></p>
+<p><strong>Symbols:</strong> H^(l) = node vectors at layer l, one row per node (H^(0) = X); A = adjacency; I = identity; <strong>Ã = A + I</strong> (adds self-loops); <strong>D̃</strong> = diagonal degree matrix of Ã; W^(l) = learned weights; σ = activation such as ReLU, max(0, x).</p>
+<table>
+<thead>
+<tr>
+<th>Part (read right to left)</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>H W</td>
+<td>transforms each node's features</td>
+</tr>
+<tr>
+<td>Ã (…)</td>
+<td>adds up neighbours including itself</td>
+</tr>
+<tr>
+<td>D̃^(-1/2) on both sides</td>
+<td>scales by degree</td>
+</tr>
+<tr>
+<td>σ</td>
+<td>non-linearity</td>
+</tr>
+</tbody>
+</table>
+<p><strong>For one node:</strong> h_i' = σ( Σ_j (1/√(d̃_i d̃_j)) W h_j ), over neighbours and itself (here h_j is a column, so W is the transpose of the one above).</p>
+<p><strong>Path A — B — C:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Ã</th>
+<th>A</th>
+<th>B</th>
+<th>C</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A</strong></td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td><strong>B</strong></td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td><strong>C</strong></td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p>D̃ = diag(2, 3, 2). B's message to A is scaled by 1/√(2×3) ≈ <strong>0.41</strong>, A's own by 1/2. The same W is used by all nodes, so weight count doesn't depend on graph size.</p>
+</details>
+<details class="question">
+<summary>Q6. Why self-loops, and why that normalization?</summary>
+<p><strong>Symbols:</strong> h_i, h_i' = old and new features, d̃_i = degree counting the self-loop.</p>
+<p><strong>Self-loops:</strong> without them a node's new vector comes only from its neighbours, and its own features are lost. A fraudster B between genuine A and C would be described entirely by them.</p>
+<p><strong>Normalization:</strong> a plain sum grows with degree. With every neighbour = 1, an account with 3 neighbours sums to 3 and a merchant with 100,000 sums to 100,000.</p>
+<p>Weight <strong>1/√(d̃_i d̃_j)</strong> reduces a message if the <strong>receiver</strong> or the <strong>sender</strong> has many neighbours. A link from a huge merchant says little about you. It is also symmetric and stable (largest eigenvalue 1).</p>
+<table>
+<thead>
+<tr>
+<th>Choice</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sum</td>
+<td>keeps counts, can blow up</td>
+</tr>
+<tr>
+<td>Mean, 1/d̃_i</td>
+<td>ignores sender's degree</td>
+</tr>
+<tr>
+<td>GCN, 1/√(d̃_i d̃_j)</td>
+<td>discounts hubs on both sides</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Trap:</strong> it is not exactly an average. Degree can itself be a fraud signal (fan-in), so add it as a feature.</p>
+</details>
+<details class="question">
+<summary>Q7. Compute one GCN step by hand.</summary>
+<p><strong>Symbols:</strong> h_i = old value, h_i' = new value, d̃_i = degree with self-loop, W = 1.</p>
+<p><strong>h_i' = Σ_j h_j / √(d̃_i d̃_j)</strong>, over neighbours and itself; no activation.</p>
+<p>Path <strong>1 — 2 — 3</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Node</th>
+<th>h</th>
+<th>Includes</th>
+<th>d̃</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>1</td>
+<td>itself, 2</td>
+<td>2</td>
+</tr>
+<tr>
+<td>2</td>
+<td>2</td>
+<td>itself, 1, 3</td>
+<td>3</td>
+</tr>
+<tr>
+<td>3</td>
+<td>3</td>
+<td>itself, 2</td>
+<td>2</td>
+</tr>
+</tbody>
+</table>
+<p>Factors: self (node 1 or 3) 0.5; self (node 2) 0.333; across an edge 1/√6 = 0.408.</p>
+<table>
+<thead>
+<tr>
+<th>Node</th>
+<th>Calculation</th>
+<th>h'</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>0.5×1 + 0.408×2</td>
+<td><strong>1.32</strong></td>
+</tr>
+<tr>
+<td>2</td>
+<td>0.408×1 + 0.333×2 + 0.408×3</td>
+<td><strong>2.30</strong></td>
+</tr>
+<tr>
+<td>3</td>
+<td>0.408×2 + 0.5×3</td>
+<td><strong>2.32</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The spread fell from 2 to 1: nodes moved closer. That is smoothing; repeated, it becomes over-smoothing. Matches the code in Q33.</p>
+</details>
+<h2 id="b-architectures">B. Architectures<a class="headerlink" href="#b-architectures" title="Permanent link">&para;</a></h2>
+<details class="question">
+<summary>Q8. What is GraphSAGE (sample and aggregate)?</summary>
+<p>It <strong>samples</strong> neighbours, <strong>aggregates</strong> them and combines with the node's own vector.</p>
+<p><strong>Symbols:</strong> h_i, h_i' = current and new vector, N(i) = neighbours, S(i) = sampled subset, ‖ = concatenation, W = weights, σ = activation, AGG = mean, max or similar.</p>
+<ol>
+<li>n_i = AGG{ h_j : j in S(i) }</li>
+<li><strong>h_i' = σ( W · [h_i ‖ n_i] )</strong> (the original method also often scales to length 1)</li>
+</ol>
+<p><strong>Example:</strong> h_i = 2, neighbours 1, 3, 5, 7; sample 3 and 7. n_i = 5, [h_i ‖ n_i] = (2, 5), W = (1, 0.5), ReLU: h_i' = 2 + 2.5 = <strong>4.5</strong>. A different sample gives a slightly different result.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>GCN (basic)</th>
+<th>GraphSAGE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Own features</td>
+<td>mixed with neighbours</td>
+<td>kept <strong>separate</strong></td>
+</tr>
+<tr>
+<td>Neighbours</td>
+<td>all</td>
+<td>a <strong>sample</strong></td>
+</tr>
+<tr>
+<td>Large graphs</td>
+<td>full graph in memory</td>
+<td>mini-batches</td>
+</tr>
+</tbody>
+</table>
+<p>It learns a <strong>rule</strong>, not one vector per node, so it works on new accounts (inductive).</p>
+<p><strong>Traps:</strong> GCN can also be used inductively; the real contrast is with per-node embeddings such as node2vec. PyG's <code>SAGEConv</code> <strong>adds</strong> two weighted parts instead of concatenating, equivalent for one layer before activation.</p>
+<p><strong>Discussion: does GraphSAGE leave the initial features untouched?</strong>
+<strong>Partly right.</strong> Own features are kept <strong>separate</strong> while combining, but the output is still <strong>updated</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Vector</th>
+<th>Own value changed?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Concatenate</td>
+<td>(2, 5)</td>
+<td>no, still 2</td>
+</tr>
+<tr>
+<td>Apply W = (1, 0.5), ReLU</td>
+<td>4.5</td>
+<td><strong>yes</strong>, mixed</td>
+</tr>
+</tbody>
+</table>
+<p><strong>h_i' = σ( W_self h_i + W_neigh n_i )</strong>. The next layer receives 4.5, not (2, 5). Separate weights let the model trust its own features and down-weight neighbours, useful when a fraudster hides among genuine accounts. Basic GCN uses one shared W.</p>
+<p>The input X is never overwritten. To give later layers the original features, use a skip connection: [x_i ‖ h_i^(1) ‖ h_i^(2)] (<strong>jumping knowledge</strong>).</p>
+<p><strong>Discussion: one weight matrix or two?</strong>
+With the <strong>mean</strong> aggregator, <strong>aggregation has no weights</strong>: n_i = mean(h_j) is arithmetic. Only the combine step learns. The one W splits into two blocks:</p>
+<p><strong>W · [h_i ‖ n_i] = W_self h_i + W_neigh n_i</strong></p>
+<p>Here W_self = 1, W_neigh = 0.5 (in PyG: <code>lin_r</code> self, <code>lin_l</code> neighbours).</p>
+<table>
+<thead>
+<tr>
+<th>Aggregator</th>
+<th>Weights in aggregation?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mean, sum, max</td>
+<td>no</td>
+</tr>
+<tr>
+<td>Pooling</td>
+<td>yes: n_i = max over j of σ(W_pool h_j + b)</td>
+</tr>
+<tr>
+<td>LSTM (long short-term memory)</td>
+<td>yes</td>
+</tr>
+</tbody>
+</table>
+<p><code>project=True</code> in <code>SAGEConv</code> adds the extra transformation before aggregating.</p>
+<p><strong>Discussion: weight dimensions, GraphSAGE versus GraphConv</strong>
+16 input features, 32 output. <strong>Symbols:</strong> N = nodes, X = [N, 16], n = [N, 16] neighbour summaries, H' = [N, 32]. PyTorch stores weights as <strong>[out, in]</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Neighbour weight</th>
+<th>Self weight</th>
+<th>Bias</th>
+<th>Parameters</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SAGEConv</code></td>
+<td><code>lin_l</code> [32, 16]</td>
+<td><code>lin_r</code> [32, 16]</td>
+<td>32</td>
+<td><strong>1,056</strong></td>
+</tr>
+<tr>
+<td><code>GraphConv</code></td>
+<td><code>lin_rel</code> [32, 16]</td>
+<td><code>lin_root</code> [32, 16]</td>
+<td>32</td>
+<td><strong>1,056</strong></td>
+</tr>
+<tr>
+<td><code>GCNConv</code></td>
+<td>one shared <code>lin</code> [32, 16]</td>
+<td>same</td>
+<td>32</td>
+<td><strong>544</strong></td>
+</tr>
+</tbody>
+</table>
+<p><code>SAGEConv</code> and <code>GraphConv</code> differ only in n: <strong>mean</strong> versus <strong>sum</strong> (optionally edge-weighted).</p>
+<p>H' [1000, 32] = X [1000, 16] × W_selfᵀ [16, 32] + n [1000, 16] × W_neighᵀ [16, 32] + bias</p>
+<p>In the concatenation view, [X ‖ n] is [1000, 32] and one W of shape [32, 32] is the two blocks side by side. The number of nodes and edges never appears in a weight shape.</p>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">torch_geometric.nn</span><span class="w"> </span><span class="kn">import</span> <span class="n">SAGEConv</span>
+<span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">SAGEConv</span><span class="p">(</span><span class="mi">16</span><span class="p">,</span> <span class="mi">32</span><span class="p">)</span><span class="o">.</span><span class="n">named_parameters</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="nb">list</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">shape</span><span class="p">))</span>
+</code></pre></div>
+<p><strong>Discussion: what does "self weight" mean?</strong>
+It is the matrix applied to the node's <strong>own</strong> features. It takes <strong>16</strong> features and produces <strong>32</strong> ([32, 16] means [out, in]).</p>
+<p><strong>h_i' [32] = W_self [32×16] h_i [16] + W_neigh [32×16] n_i [16] + b [32]</strong></p>
+<p>Small example, 2 inputs (5, 10) to 3 outputs:</p>
+<table>
+<thead>
+<tr>
+<th>W_self row</th>
+<th>weights</th>
+<th>output</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>1, 0</td>
+<td>5</td>
+</tr>
+<tr>
+<td>2</td>
+<td>0, 1</td>
+<td>10</td>
+</tr>
+<tr>
+<td>3</td>
+<td>1, 1</td>
+<td>15</td>
+</tr>
+</tbody>
+</table>
+<p>Each row builds one new feature. In code you write in first: <code>SAGEConv(16, 32)</code>.</p>
+<p><strong>Discussion: are there GNNs with a score or geometric factor per neighbour?</strong>
+Yes. <strong>Symbols:</strong> α_ij = score of neighbour j for node i, r_ij = physical distance, φ = a small network, ⊙ = elementwise product.</p>
+<ul>
+<li><strong>Learned scores:</strong> GAT, GATv2: h_i' = Σ_j α_ij W h_j</li>
+<li><strong>Several aggregations:</strong> PNA (principal neighbourhood aggregation), <code>PNAConv</code>: mean, max, min, standard deviation, rescaled by degree.</li>
+<li><strong>Actual geometry:</strong></li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Geometric factor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CGCNN (crystal graph convolutional network)</td>
+<td>bond distance as edge feature (<code>CGConv</code>)</td>
+</tr>
+<tr>
+<td>SchNet</td>
+<td>filter depends on r_ij</td>
+</tr>
+<tr>
+<td>DimeNet</td>
+<td>distances and angles</td>
+</tr>
+<tr>
+<td>EGNN (equivariant GNN)</td>
+<td>distances, updates coordinates</td>
+</tr>
+<tr>
+<td>CurvGN (curvature graph network)</td>
+<td>curvature of each edge</td>
+</tr>
+</tbody>
+</table>
+<p>General distance form: <strong>h_i' = h_i + Σ_j φ(r_ij) ⊙ W h_j</strong>. With W = 1, φ(r) = e^(−r), h_i = 0, two neighbours of value 10 at distances 0.5 and 3 contribute 6.1 and 0.5, so h_i' ≈ 6.6.</p>
+<p>For fraud graphs, substitutes for distance are <strong>time gap or amount difference</strong> as edge features; curvature is positive inside tight rings and negative on bridges.</p>
+</details>
+<details class="question">
+<summary>Q9. What is a graph attention network (GAT)?</summary>
+<p>It <strong>learns how much each neighbour matters</strong> instead of using fixed weights.</p>
+<p><strong>The distinction from GCN:</strong> it is graph convolution with <strong>one change: where the neighbour weights come from</strong>.</p>
+<p><strong>h_i' = σ( Σ_j c_ij W h_j )</strong></p>
+<ul>
+<li><strong>GCN:</strong> c_ij comes from <strong>degrees</strong>, c_ij = 1/√(d̃_i d̃_j).</li>
+<li><strong>GAT:</strong> c_ij = α_ij comes from a <strong>small learned function of the two nodes' features</strong>.</li>
+</ul>
+<p><strong>Symbols:</strong> h_i = node features, N(i) = neighbours of i <strong>including itself</strong>, W = shared weight matrix, z = W h, a = learned scoring vector, ‖ = concatenation, e_ij = raw score, α_ij = attention weight, d̃ = degree with self-loop, σ = activation (left out in the numbers), LeakyReLU = ReLU with a small slope for negative inputs.</p>
+<ol>
+<li><strong>Score:</strong> e_ij = LeakyReLU( aᵀ [W h_i ‖ W h_j] )</li>
+<li><strong>Normalize:</strong> α_ij = exp(e_ij) / Σ_k exp(e_ik), k over N(i)</li>
+<li><strong>Combine:</strong> h_i' = σ( Σ_j α_ij W h_j )</li>
+</ol>
+<p><strong>What is learned:</strong> only <strong>W</strong> and <strong>a</strong>. With 2 inputs and 1 output: W = [1, 1] (shape [1, 2]), a = (0.5, 1), one number for "me" and one for "the neighbour". Neither shape depends on the graph. <strong>α is not stored; it is calculated.</strong></p>
+<p><strong>At inference, for node i:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Node</th>
+<th>h</th>
+<th>z = W h</th>
+<th>e = 0.5 z_i + 1 z_j</th>
+<th>α = softmax(e)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>i (itself)</td>
+<td>(1, 0)</td>
+<td>1</td>
+<td>1.5</td>
+<td>0.045</td>
+</tr>
+<tr>
+<td>neighbour A</td>
+<td>(0, 1)</td>
+<td>1</td>
+<td>1.5</td>
+<td>0.045</td>
+</tr>
+<tr>
+<td>neighbour B</td>
+<td>(2, 2)</td>
+<td>4</td>
+<td>4.5</td>
+<td>0.91</td>
+</tr>
+</tbody>
+</table>
+<p>h_i' = 0.045×1 + 0.045×1 + 0.91×4 ≈ <strong>3.73</strong></p>
+<p><strong>A new node never seen in training:</strong> features (1, 0), one neighbour (1, 1), so z = 1 and 2. <strong>Same W and a:</strong> scores 1.5 and 2.5, α = 0.27 and 0.73, output <strong>1.73</strong>. The same scoring rule runs on every edge, and softmax handles any number of neighbours.</p>
+<p><strong>Training:</strong> if paying more attention to B-like neighbours reduces the loss, gradient descent adjusts a and W so they score higher.</p>
+<p><strong>Multi-head:</strong> K independent attentions; <strong>concatenate</strong> in hidden layers, <strong>average</strong> in the last.</p>
+<p><strong>Traps:</strong> weights sum to 1, so like a mean they lose the neighbour count. A high weight is not proof that a neighbour caused the prediction.</p>
+<p><strong>Discussion: is LLM attention a GNN on a fully connected graph?</strong>
+<strong>Yes.</strong> Self-attention is a GAT on a <strong>fully connected graph</strong> with self-loops.</p>
+<p><strong>Symbols:</strong> W_Q, W_K, W_V = query, key, value matrices, d_k = key length.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>GAT</th>
+<th>Transformer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Score e_ij</td>
+<td>LeakyReLU(aᵀ[W h_i ‖ W h_j])</td>
+<td>(W_Q h_i)ᵀ(W_K h_j) / √d_k</td>
+</tr>
+<tr>
+<td>Message</td>
+<td>W h_j</td>
+<td>W_V h_j</td>
+</tr>
+<tr>
+<td>Neighbours</td>
+<td>graph edges</td>
+<td>all tokens</td>
+</tr>
+<tr>
+<td>Update</td>
+<td>Σ_j α_ij × message</td>
+<td>same</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>α_ij is not α_ji: A is symmetric but attention is directed.</li>
+<li>The pair function is learned through W_Q and W_K and computed fresh for every input.</li>
+<li>GPT uses a causal mask, so A_ij = 1 only if j ≤ i.</li>
+<li>The all-ones graph carries <strong>no word order</strong>, hence positional encodings.</li>
+<li>Cost grows as n² tokens; a sparse GAT grows with the number of edges.</li>
+</ul>
+<p><strong>Discussion: does GAT attention work between unlabelled nodes?</strong>
+<strong>Yes.</strong> It needs only <strong>features</strong>, W, a and the other neighbours for the softmax. No labels, and no attention labels.</p>
+<p>It is learned <strong>indirectly</strong>: compute α and update vectors, predict the labelled nodes, measure the loss, backpropagate.</p>
+<table>
+<thead>
+<tr>
+<th>Edge</th>
+<th>Is α computed?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>labelled ↔ labelled</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>labelled ↔ unlabelled</td>
+<td>yes, unlabelled features help the prediction</td>
+</tr>
+<tr>
+<td>unlabelled ↔ unlabelled</td>
+<td>yes, it can affect a labelled node in a deeper layer</td>
+</tr>
+<tr>
+<td>brand-new nodes</td>
+<td>yes, with frozen W and a</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Cautions:</strong> α_ij exists only on edges and self-loops. It is <strong>not</strong> the probability that two nodes share a class or that the link is fraud. For pair predictions, train an edge head (Q22).</p>
+</details>
+<details class="question">
+<summary>Q10. What does GATv2 fix?</summary>
+<p><strong>Symbols:</strong> h_i = node asking, h_j = neighbour, W, a, e_ij as above.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Score</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GAT</td>
+<td>e_ij = LeakyReLU( aᵀ [W h_i ‖ W h_j] )</td>
+</tr>
+<tr>
+<td>GATv2</td>
+<td>e_ij = aᵀ LeakyReLU( W [h_i ‖ h_j] )</td>
+</tr>
+</tbody>
+</table>
+<p>In GAT the inside splits into (part from i) + (part from j). LeakyReLU only increases, so the neighbour with the biggest "j part" <strong>always ranks first, whoever asks</strong>: <strong>static attention</strong>. GATv2 puts the non-linearity <strong>between</strong> W and a so i and j interact: <strong>dynamic attention</strong>.</p>
+<p><strong>Example, "prefer neighbours like me":</strong> W builds h_j − h_i and h_i − h_j, a = (−1, −1), slope 0.2, so e_ij = −0.8 |h_i − h_j|. Neighbours B = 1, C = 5:</p>
+<table>
+<thead>
+<tr>
+<th>Asking node</th>
+<th>Score B</th>
+<th>Score C</th>
+<th>Prefers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>0</td>
+<td>−3.2</td>
+<td><strong>B</strong></td>
+</tr>
+<tr>
+<td>5</td>
+<td>−3.2</td>
+<td>0</td>
+<td><strong>C</strong></td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">torch_geometric.nn</span><span class="w"> </span><span class="kn">import</span> <span class="n">GATv2Conv</span>
+<span class="n">conv</span> <span class="o">=</span> <span class="n">GATv2Conv</span><span class="p">(</span><span class="mi">16</span><span class="p">,</span> <span class="mi">32</span><span class="p">,</span> <span class="n">heads</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>   <span class="c1"># output width 128</span>
+</code></pre></div>
+<p><strong>One line:</strong> "In GAT the neighbour ranking is the same for every query node; GATv2 lets it depend on the query."</p>
+</details>
+<details class="question">
+<summary>Q11. What is a graph isomorphism network (GIN)?</summary>
+<p>A GNN built to <strong>tell neighbourhoods apart</strong> as well as message passing can. Two graphs are isomorphic if they are the same graph renumbered.</p>
+<p><strong>Symbols:</strong> ε = small number (learned or fixed), MLP = multi-layer perceptron.</p>
+<p><strong>h_i' = MLP( (1 + ε) h_i + Σ_j h_j )</strong></p>
+<p>Sum keeps the neighbour count, (1 + ε) separates the node from its neighbours, the MLP turns different sums into different outputs.</p>
+<table>
+<thead>
+<tr>
+<th>Neighbours</th>
+<th>Mean</th>
+<th>Max</th>
+<th><strong>Sum</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>{1}</td>
+<td>1</td>
+<td>1</td>
+<td><strong>1</strong></td>
+</tr>
+<tr>
+<td>{1, 1, 1}</td>
+<td>1</td>
+<td>1</td>
+<td><strong>3</strong></td>
+</tr>
+</tbody>
+</table>
+<p>No degree weights and no attention. <strong>Traps:</strong> large degrees give large sums (use batch normalization); more power doesn't guarantee accuracy; still limited by the WL test (Q19).</p>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">torch_geometric.nn</span><span class="w"> </span><span class="kn">import</span> <span class="n">GINConv</span>
+<span class="n">mlp</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Sequential</span><span class="p">(</span><span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="mi">16</span><span class="p">,</span> <span class="mi">32</span><span class="p">),</span> <span class="n">nn</span><span class="o">.</span><span class="n">ReLU</span><span class="p">(),</span> <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="mi">32</span><span class="p">,</span> <span class="mi">32</span><span class="p">))</span>
+<span class="n">conv</span> <span class="o">=</span> <span class="n">GINConv</span><span class="p">(</span><span class="n">mlp</span><span class="p">,</span> <span class="n">train_eps</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>    <span class="c1"># nn is torch.nn</span>
+</code></pre></div>
+</details>
+<details class="question">
+<summary>Q12. Sum, mean or max?</summary>
+<p><strong>Symbols:</strong> {…} = multiset (repeats count, order doesn't).</p>
+<table>
+<thead>
+<tr>
+<th>Aggregator</th>
+<th>Question it answers</th>
+<th>Loses</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sum</td>
+<td>how much in total?</td>
+<td>mixes up count and size</td>
+</tr>
+<tr>
+<td>Mean</td>
+<td>typical neighbour?</td>
+<td>the count</td>
+</tr>
+<tr>
+<td>Max</td>
+<td>any extreme neighbour?</td>
+<td>count and the rest</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Neighbourhoods</th>
+<th>Sum</th>
+<th>Mean</th>
+<th>Max</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>{1} vs {1, 1, 1}</td>
+<td><strong>differ</strong></td>
+<td>same</td>
+<td>same</td>
+</tr>
+<tr>
+<td>{2, 4} vs {3, 3}</td>
+<td>same</td>
+<td>same</td>
+<td><strong>differ</strong></td>
+</tr>
+<tr>
+<td>{1, 1} vs {2}</td>
+<td>same</td>
+<td><strong>differ</strong></td>
+<td><strong>differ</strong></td>
+</tr>
+</tbody>
+</table>
+<p>No single one captures everything, so PNA uses several.</p>
+<p><strong>Fraud:</strong> 49 senders of risk 0.1 and one of 0.9: sum 5.8, mean 0.116 (looks harmless), max 0.9.</p>
+<p><strong>GIN's claim:</strong> with suitable feature transforms sum can give every multiset a different result; a plain sum of raw numbers can't (second row).</p>
+</details>
+<details class="question">
+<summary>Q13. Spectral versus spatial GNNs?</summary>
+<p><strong>Spatial:</strong> collect messages from neighbours. <strong>Spectral:</strong> split the graph signal into smooth and rough parts and scale each.</p>
+<p><strong>Symbols:</strong> <strong>L = I − D^(-1/2) A D^(-1/2)</strong> (normalized Laplacian), x = one number per node, λ_k, u_k = eigenvalues and eigenvectors, U = eigenvectors as columns, Λ = diagonal eigenvalues, g(λ) = filter.</p>
+<p>L = U Λ Uᵀ, and filtering is <strong>y = U g(Λ) Uᵀ x</strong>: split into patterns, scale, put back. A Fourier transform for graphs.</p>
+<p>Path 1 — 2 — 3 (before scaling to length 1):</p>
+<table>
+<thead>
+<tr>
+<th>λ</th>
+<th>Pattern</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>(1, √2, 1)</td>
+<td>smooth</td>
+</tr>
+<tr>
+<td>1</td>
+<td>(1, 0, −1)</td>
+<td>changes across the graph</td>
+</tr>
+<tr>
+<td>2</td>
+<td>(1, −√2, 1)</td>
+<td>rough</td>
+</tr>
+</tbody>
+</table>
+<p>With g(λ) = 1 − λ: U (I − Λ) Uᵀ x = D^(-1/2) A D^(-1/2) x, just neighbour aggregation. Add self-loops and you get GCN.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Spectral</th>
+<th>Spatial</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Eigenvectors</td>
+<td>yes (early)</td>
+<td>no</td>
+</tr>
+<tr>
+<td>New graphs</td>
+<td>filters don't transfer easily</td>
+<td>natural</td>
+</tr>
+<tr>
+<td>Examples</td>
+<td>spectral CNN (convolutional neural network), ChebNet</td>
+<td>GraphSAGE, GAT</td>
+</tr>
+</tbody>
+</table>
+</details>
+<details class="question">
+<summary>Q14. Why is GCN called a low-pass filter?</summary>
+<p>It keeps slow variation across the graph and damps fast variation.</p>
+<p><strong>Symbols:</strong> S = D̃^(-1/2) Ã D̃^(-1/2), μ = an eigenvalue of S (factor per application).</p>
+<p>Path 1 — 2 — 3 with self-loops (S alone):</p>
+<table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>μ</th>
+<th>After 1 layer</th>
+<th>After 5</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>smooth</td>
+<td>1</td>
+<td>100%</td>
+<td><strong>100%</strong></td>
+</tr>
+<tr>
+<td>middle</td>
+<td>0.5</td>
+<td>50%</td>
+<td>3%</td>
+</tr>
+<tr>
+<td>rough</td>
+<td>−0.17</td>
+<td>17% (sign flipped)</td>
+<td>about 0.01%</td>
+</tr>
+</tbody>
+</table>
+<p>With homophily, smoothing removes noise. In fraud, a fraudster linked to genuine accounts is a <strong>sharp difference</strong>, and it gets washed out.</p>
+<p><strong>Remedies:</strong> separate self features; use h_i − h_j (high-pass); mix filters, as in FAGCN (frequency adaptive GCN).</p>
+</details>
+<details class="question">
+<summary>Q15. Several node or edge types?</summary>
+<p>A <strong>heterogeneous graph</strong> has several kinds. Key idea: <strong>separate weights per relation</strong>.</p>
+<p><strong>Symbols:</strong> R = relation types, N_r(i) = neighbours through relation r, W_r = weights for r, W_0 = self weights.</p>
+<p><strong>R-GCN:</strong> h_i' = σ( W_0 h_i + Σ_r Σ_j (1/|N_r(i)|) W_r h_j )</p>
+<table>
+<thead>
+<tr>
+<th>Relation</th>
+<th>Summary</th>
+<th>Weight</th>
+<th>Contribution</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>uses device</td>
+<td>4</td>
+<td>2</td>
+<td>8</td>
+</tr>
+<tr>
+<td>pays merchant</td>
+<td>10</td>
+<td>0.1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>self</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p>h_i' = <strong>10</strong>: sharing a risky device matters more than paying a popular merchant.</p>
+<p><strong>Others:</strong> HAN (heterogeneous graph attention network, attention over paths like account → device → account); HGT (heterogeneous graph transformer, type-dependent attention).</p>
+<p><strong>Traps:</strong> many relations mean many parameters (R-GCN can share basis matrices); add reverse relations or some types receive nothing. In PyG: <code>HeteroData</code> with <code>to_hetero</code>.</p>
+</details>
+<h2 id="c-depth-and-expressivity">C. Depth and expressivity<a class="headerlink" href="#c-depth-and-expressivity" title="Permanent link">&para;</a></h2>
+<details class="question">
+<summary>Q16. What is over-smoothing?</summary>
+<p>With many layers node vectors become almost identical.</p>
+<p><strong>Symbols:</strong> E_D = Dirichlet energy, how different connected nodes are.</p>
+<p>Path 1 — 2 — 3, plain average of self and neighbours:</p>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Node 1</th>
+<th>Node 2</th>
+<th>Node 3</th>
+<th>Spread</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>1</td>
+<td>2</td>
+<td>9</td>
+<td>8</td>
+</tr>
+<tr>
+<td>1</td>
+<td>1.5</td>
+<td>4</td>
+<td>5.5</td>
+<td>4</td>
+</tr>
+<tr>
+<td>2</td>
+<td>2.75</td>
+<td>3.67</td>
+<td>4.75</td>
+<td>2</td>
+</tr>
+<tr>
+<td>3</td>
+<td>3.21</td>
+<td>3.72</td>
+<td>4.21</td>
+<td>1</td>
+</tr>
+</tbody>
+</table>
+<p>The spread halves every layer. (With GCN scaling, vectors line up in proportion to √degree.)</p>
+<p><strong>Detect:</strong> E_D = Σ ‖h_i − h_j‖² over edges; a fall towards zero is a warning. Compare 2, 4, 8 layers.</p>
+<table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>What goes wrong</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Over-smoothing</td>
+<td>nodes become alike</td>
+</tr>
+<tr>
+<td>Over-squashing</td>
+<td>far information is compressed</td>
+</tr>
+<tr>
+<td>Overfitting</td>
+<td>good on train, poor on new data</td>
+</tr>
+<tr>
+<td>Vanishing gradients</td>
+<td>early layers barely learn</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Discussion: is E_D the absolute difference summed over all pairs?</strong>
+<strong>Close, but it is the squared difference</strong>, and only over <strong>connected pairs</strong>.</p>
+<p><strong>E_D = Σ over edges (i, j) of ‖h_i − h_j‖²</strong>, where ‖h_i − h_j‖² = Σ_k (h_ik − h_jk)².</p>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Values</th>
+<th>Calculation</th>
+<th>E_D</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>1, 2, 9</td>
+<td>1² + 7²</td>
+<td><strong>50</strong></td>
+</tr>
+<tr>
+<td>1</td>
+<td>1.5, 4, 5.5</td>
+<td>2.5² + 1.5²</td>
+<td><strong>8.5</strong></td>
+</tr>
+<tr>
+<td>2</td>
+<td>2.75, 3.67, 4.75</td>
+<td>0.92² + 1.08²</td>
+<td><strong>2.0</strong></td>
+</tr>
+<tr>
+<td>3</td>
+<td>3.21, 3.72, 4.21</td>
+<td>0.51² + 0.49²</td>
+<td><strong>0.5</strong></td>
+</tr>
+</tbody>
+</table>
+<p>GCN variant: divide each vector by √(1 + d_i), take ½ the sum over both directions of each edge. <strong>Trap:</strong> E_D also falls if all vectors shrink, so compare to Σ ‖h_i‖².</p>
+</details>
+<details class="question">
+<summary>Q17. What is over-squashing?</summary>
+<p>Information from many distant nodes is compressed into one fixed-size vector.</p>
+<p><strong>Symbols:</strong> k = new neighbours per node, d = vector length, x_s = features of a distant source node.</p>
+<p>The receptive field grows like k^L but the vector stays length d. With k = 10 and d = 64: 10 nodes at L = 1, 1,000 at L = 3, 100,000 at L = 5.</p>
+<p><strong>Bottleneck:</strong> (1,000 accounts) — A — B — (1,000 accounts): everything passes through one link.</p>
+<p><strong>Measure:</strong> ‖∂h_i^(L)/∂x_s‖; near zero means the signal doesn't arrive.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Over-smoothing</th>
+<th>Over-squashing</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Symptom</td>
+<td>nodes look alike</td>
+<td>far information lost</td>
+</tr>
+<tr>
+<td>Cause</td>
+<td>repeated averaging</td>
+<td>too much through a narrow path</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Fixes:</strong> rewiring (curvature finds bottlenecks), a virtual node, graph transformers; wider vectors help only a little. <strong>Fraud:</strong> a laundering chain through a busy intermediary can be drowned out.</p>
+</details>
+<details class="question">
+<summary>Q18. How do you go deeper without over-smoothing?</summary>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Idea</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Residual connection</td>
+<td>h^(l+1) = h^(l) + F(h^(l)), F = one layer</td>
+</tr>
+<tr>
+<td>Jumping knowledge</td>
+<td>final vector uses all layers</td>
+</tr>
+<tr>
+<td>APPNP</td>
+<td>keeps mixing the original back in</td>
+</tr>
+<tr>
+<td>DropEdge</td>
+<td>randomly removes edges in training</td>
+</tr>
+<tr>
+<td>PairNorm</td>
+<td>stops vectors collapsing</td>
+</tr>
+</tbody>
+</table>
+<p>APPNP (approximate personalized propagation of neural predictions): <strong>H^(k+1) = (1 − α) S H^(k) + α H^(0)</strong>, where S = normalized adjacency, α = fraction of the original kept, H^(0) comes from an MLP, so learning and spreading are separated.</p>
+<p>Path 1 — 2 — 3, S = plain average, α = 0.5:</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Node 1</th>
+<th>Node 2</th>
+<th>Node 3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>1</td>
+<td>2</td>
+<td>9</td>
+</tr>
+<tr>
+<td>1</td>
+<td>1.25</td>
+<td>3</td>
+<td>7.25</td>
+</tr>
+<tr>
+<td>2</td>
+<td>1.56</td>
+<td>2.92</td>
+<td>7.06</td>
+</tr>
+</tbody>
+</table>
+<p>Nodes settle on different values.</p>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">torch_geometric.nn</span><span class="w"> </span><span class="kn">import</span> <span class="n">APPNP</span>
+<span class="n">prop</span> <span class="o">=</span> <span class="n">APPNP</span><span class="p">(</span><span class="n">K</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.1</span><span class="p">)</span>   <span class="c1"># K = number of steps</span>
+</code></pre></div>
+<p><strong>Trap:</strong> depth helps only if the task needs distant information.</p>
+</details>
+<details class="question">
+<summary>Q19. What is the Weisfeiler-Lehman (WL) test?</summary>
+<p>It checks whether two graphs might be the same by repeatedly relabelling nodes (1-dimensional version).</p>
+<p><strong>Symbols:</strong> c_i = label of node i, t = round, {{…}} = multiset, HASH = gives each distinct input a new label.</p>
+<p><strong>c_i^(t+1) = HASH( c_i^(t), {{ c_j^(t) : j in N(i) }} )</strong>. Stop when the grouping stops changing; different label counts mean different graphs.</p>
+<p>All nodes start as a:</p>
+<table>
+<thead>
+<tr>
+<th>Graph</th>
+<th>Neighbour labels, round 1</th>
+<th>Count</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Path 1—2—3—4</td>
+<td>ends {a}, middles {a, a}</td>
+<td>2 of x, 2 of y</td>
+</tr>
+<tr>
+<td>Star with 3 leaves</td>
+<td>leaves {a}, centre {a, a, a}</td>
+<td>3 of x, 1 of z</td>
+</tr>
+</tbody>
+</table>
+<p>Not isomorphic. <strong>GNN link:</strong> label = node vector, neighbour labels = aggregation, HASH = update. A message-passing GNN is at most as powerful; GIN can match it. <strong>Trap:</strong> identical counts don't prove graphs are the same.</p>
+</details>
+<details class="question">
+<summary>Q20. Two graphs a standard GNN cannot separate?</summary>
+<p><strong>Two triangles</strong> versus <strong>one six-node cycle</strong>: 6 nodes, 6 edges, every node has 2 neighbours. Start all at 1; update = own + sum of neighbours.</p>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Two triangles</th>
+<th>Six-cycle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>1</td>
+<td>3</td>
+<td>3</td>
+</tr>
+<tr>
+<td>2</td>
+<td>9</td>
+<td>9</td>
+</tr>
+</tbody>
+</table>
+<p>A node never learns that its two neighbours are connected to each other.</p>
+<table>
+<thead>
+<tr>
+<th>Fix</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Triangle counts as features</td>
+<td>1 versus 0</td>
+</tr>
+<tr>
+<td>Structural encodings (random-walk return probability)</td>
+<td>a 3-step walk returns only in a triangle</td>
+</tr>
+<tr>
+<td>Subgraph GNNs</td>
+<td>process each neighbourhood as its own graph</td>
+</tr>
+<tr>
+<td>Higher-order GNNs</td>
+<td>messages between node groups</td>
+</tr>
+<tr>
+<td>Random node features</td>
+<td>breaks symmetry, results vary</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Fraud:</strong> A → B → C → A is a warning sign, so add cycle or triangle counts.</p>
+</details>
+<h2 id="d-tasks-and-training">D. Tasks and training<a class="headerlink" href="#d-tasks-and-training" title="Permanent link">&para;</a></h2>
+<details class="question">
+<summary>Q21. The three main tasks?</summary>
+<p><strong>Symbols:</strong> h_G = whole-graph vector, ŷ = prediction, σ = sigmoid.</p>
+<table>
+<thead>
+<tr>
+<th>Task</th>
+<th>Prediction for</th>
+<th>Head</th>
+<th>Fraud example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Node</td>
+<td>one node</td>
+<td>σ(Wh_i)</td>
+<td>mule account?</td>
+</tr>
+<tr>
+<td>Edge</td>
+<td>a pair</td>
+<td>σ(h_iᵀh_j)</td>
+<td>suspicious payment?</td>
+</tr>
+<tr>
+<td>Graph</td>
+<td>a graph</td>
+<td>σ(Wh_G), h_G = Σ h_i</td>
+<td>fraud ring?</td>
+</tr>
+</tbody>
+</table>
+<p>Same backbone; only head and labels change. h_i = (1, 2), h_j = (2, −1): dot product 0, score 0.5 (undecided).</p>
+<p><strong>Traps:</strong> node: random splits leak through neighbours and time. Edge: need negative pairs, and remove the target edge from message passing. Graph: split by whole graph. <strong>Edge classification</strong> ("is this existing payment fraud?", use amount) differs from <strong>link prediction</strong> ("should this link exist?").</p>
+</details>
+<details class="question">
+<summary>Q22. How do you score an edge?</summary>
+<p>Get node vectors from the GNN, then feed the two endpoints into a scorer.</p>
+<p><strong>Symbols:</strong> x_ij = edge features, s_ij = raw score, R = learned matrix.</p>
+<table>
+<thead>
+<tr>
+<th>Scorer</th>
+<th>Formula</th>
+<th>Direction aware?</th>
+<th>Edge features?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dot</td>
+<td>h_iᵀh_j</td>
+<td>no</td>
+<td>no</td>
+</tr>
+<tr>
+<td>Bilinear</td>
+<td>h_iᵀRh_j</td>
+<td>if R not symmetric</td>
+<td>no</td>
+</tr>
+<tr>
+<td>MLP</td>
+<td>MLP([h_i ‖ h_j ‖ x_ij])</td>
+<td><strong>yes</strong></td>
+<td><strong>yes</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Loss:</strong> −Σ log σ(s_pos) − Σ log(1 − σ(s_neg)), positives = real edges, negatives = sampled non-edges.</p>
+<div class="highlight"><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">score</span><span class="p">(</span><span class="n">h</span><span class="p">,</span> <span class="n">edge_index</span><span class="p">,</span> <span class="n">edge_attr</span><span class="p">,</span> <span class="n">mlp</span><span class="p">):</span>
+    <span class="n">src</span> <span class="o">=</span> <span class="n">h</span><span class="p">[</span><span class="n">edge_index</span><span class="p">[</span><span class="mi">0</span><span class="p">]]</span>
+    <span class="n">dst</span> <span class="o">=</span> <span class="n">h</span><span class="p">[</span><span class="n">edge_index</span><span class="p">[</span><span class="mi">1</span><span class="p">]]</span>
+    <span class="n">z</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">cat</span><span class="p">([</span><span class="n">src</span><span class="p">,</span> <span class="n">dst</span><span class="p">,</span> <span class="n">edge_attr</span><span class="p">],</span> <span class="n">dim</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">mlp</span><span class="p">(</span><span class="n">z</span><span class="p">)</span><span class="o">.</span><span class="n">squeeze</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>    <span class="c1"># one score per edge</span>
+</code></pre></div>
+<p><strong>Traps:</strong> leakage from the target edge; random negatives are too easy, so add hard ones (two hops apart).</p>
+<p><strong>Discussion: how does the MLP compute, is it trained, and why is it direction aware?</strong>
+An MLP is a small ordinary network: it takes both node vectors and edge features joined into one list z and returns one score.</p>
+<p>u = ReLU(W₁z), s = w₂·u. Take h_i = 1, h_j = 3, x = 2, W₁ rows (1, 0, 0.5) and (0, 1, 0), w₂ = (−1, 1):</p>
+<table>
+<thead>
+<tr>
+<th>Direction</th>
+<th>z</th>
+<th>u</th>
+<th>s</th>
+<th>σ(s)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>i → j</td>
+<td>(1, 3, 2)</td>
+<td>(2, 3)</td>
+<td><strong>1</strong></td>
+<td><strong>0.73</strong></td>
+</tr>
+<tr>
+<td>j → i</td>
+<td>(3, 1, 2)</td>
+<td>(4, 1)</td>
+<td><strong>−3</strong></td>
+<td><strong>0.05</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Direction aware</strong> because position in z matters: the sender slot meets different weights from the receiver slot. A dot product can't (1×3 = 3×1). The MLP <em>can</em> learn direction but isn't forced to.</p>
+<p><strong>Training:</strong> W₁ and w₂ start random and train <strong>together with the GNN</strong>: GNN computes vectors, MLP scores labelled edges, loss, backpropagation updates both. At inference all weights are frozen.</p>
+</details>
+<details class="question">
+<summary>Q23. Transductive versus inductive?</summary>
+<p>The difference is <strong>what the model sees during training</strong>.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Transductive</th>
+<th>Inductive</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Test nodes in training graph</td>
+<td>yes, without labels</td>
+<td>no</td>
+</tr>
+<tr>
+<td>New node later</td>
+<td>often retrain</td>
+<td>just run the model</td>
+</tr>
+<tr>
+<td>Example</td>
+<td>node2vec</td>
+<td>GraphSAGE on new accounts</td>
+</tr>
+</tbody>
+</table>
+<p>Account D opens in February: a lookup-table embedding has no row for D; GraphSAGE stored a <strong>rule</strong>, so it computes D from its features and neighbours. <strong>GCN can be run either way</strong>, since weights act on features.</p>
+<p><strong>Fraud split:</strong> train on edges up to March, validate on April adding edges as they arrive, test on May likewise. <strong>Trap:</strong> transductive setups let training see future connections.</p>
+</details>
+<details class="question">
+<summary>Q24. Training on a graph too big for memory?</summary>
+<p><strong>Seed nodes</strong> = nodes whose loss is computed in a batch.</p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>One batch is</th>
+<th>Weak point</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Neighbour sampling</td>
+<td>seeds plus sampled neighbours</td>
+<td>grows with each layer</td>
+</tr>
+<tr>
+<td>Cluster-GCN</td>
+<td>a few clusters</td>
+<td>edges to unchosen clusters dropped</td>
+</tr>
+<tr>
+<td>GraphSAINT</td>
+<td>a sampled subgraph</td>
+<td>needs bias corrections</td>
+</tr>
+<tr>
+<td>SGC or SIGN</td>
+<td>precomputed neighbour features</td>
+<td>less flexible</td>
+</tr>
+</tbody>
+</table>
+<p>SGC = simple graph convolution, SIGN = scalable inception graph neural network.</p>
+<p><strong>Sampling steps:</strong> pick 1,024 seeds; sample up to 10 neighbours each; then up to 5 of those; load only these features to the GPU (graphics processing unit); run 2 layers; loss on seeds only.</p>
+<p><strong>Precompute (SGC):</strong> compute SX and S²X once, train an ordinary model on [X, SX, S²X].</p>
+<p><strong>Inference:</strong> compute embeddings layer by layer for all nodes with all neighbours.</p>
+</details>
+<details class="question">
+<summary>Q25. What is neighbour explosion?</summary>
+<p>Nodes needed for one prediction grow roughly exponentially with layers. With k = 50: 50, 2,500, 125,000 at L = 1, 2, 3. One hub can pull in much of the graph.</p>
+<p>With sampling, at most 1 + s₁ + s₁s₂ + … per seed (s_l = sample size at hop l):</p>
+<table>
+<thead>
+<tr>
+<th>Fan-out</th>
+<th>Per seed</th>
+<th>Batch of 1,024</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>[10, 5]</td>
+<td>61</td>
+<td>up to 62,464</td>
+</tr>
+<tr>
+<td>[25, 10]</td>
+<td>276</td>
+<td>up to 282,624</td>
+</tr>
+</tbody>
+</table>
+<p>Smaller fan-out is faster but noisier and may miss a suspicious link. <strong>Remedies:</strong> fixed fan-out, fewer layers, sample by recency or importance, precompute.</p>
+<p><strong>Discussion: fan-in and fan-out in a payment graph</strong></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Meaning</th>
+<th>Fraud pattern</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Fan-in</strong></td>
+<td>many send into one (high in-degree)</td>
+<td>collector or mule</td>
+</tr>
+<tr>
+<td><strong>Fan-out</strong></td>
+<td>one sends to many (high out-degree)</td>
+<td>stolen money dispersed</td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code>Fan-in              Fan-out
+A ─┐                  ┌─→ D
+B ─┼─→ M              M ─┼─→ E
+C ─┘                  └─→ F
+</code></pre></div>
+<p>Fan-in followed quickly by fan-out is a classic mule signature, but shops have high fan-in and payroll high fan-out. In sampling, "fan-out" means sample sizes per hop. In weight initialization, fan-in and fan-out are a layer's inputs and outputs.</p>
+</details>
+<details class="question">
+<summary>Q26. One vector for a whole graph?</summary>
+<p>A <strong>readout</strong> (global pooling). β_i = attention weight.</p>
+<table>
+<thead>
+<tr>
+<th>Readout</th>
+<th>Formula</th>
+<th>Keeps</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sum</td>
+<td>Σ h_i</td>
+<td>size and totals</td>
+</tr>
+<tr>
+<td>Mean</td>
+<td>(1/&#124;V&#124;) Σ h_i</td>
+<td>proportions</td>
+</tr>
+<tr>
+<td>Max</td>
+<td>per-feature largest</td>
+<td>extremes</td>
+</tr>
+<tr>
+<td>Attention</td>
+<td>Σ β_i h_i</td>
+<td>what the model finds important</td>
+</tr>
+</tbody>
+</table>
+<p>Vectors (1,0), (3,2), (2,7): sum (6,9), mean (2,3), max (3,7), which is not any single node.</p>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">torch_geometric.nn</span><span class="w"> </span><span class="kn">import</span> <span class="n">global_add_pool</span><span class="p">,</span> <span class="n">global_mean_pool</span><span class="p">,</span> <span class="n">global_max_pool</span>
+<span class="n">h_G</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">cat</span><span class="p">([</span><span class="n">global_add_pool</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">batch</span><span class="p">),</span> <span class="n">global_max_pool</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">batch</span><span class="p">)],</span> <span class="n">dim</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+</code></pre></div>
+<p><code>batch</code> records each node's graph. <strong>Hierarchical pooling:</strong> <code>TopKPooling</code>, DiffPool (differentiable pooling). <strong>Fraud:</strong> sum captures ring volume, max one very risky member.</p>
+</details>
+<h2 id="e-imbalance-and-fraud">E. Imbalance and fraud<a class="headerlink" href="#e-imbalance-and-fraud" title="Permanent link">&para;</a></h2>
+<details class="question">
+<summary>Q27. Why is class imbalance harder on graphs?</summary>
+<p>It hits <strong>twice</strong>: in the loss and in the message passing.</p>
+<p><strong>1. Few labelled frauds:</strong> the loss is dominated by genuine nodes.</p>
+<p><strong>2. Neighbours wash out the signal:</strong> fraud node value 1, nine genuine neighbours of 0, mean including itself: (1 + 9×0)/10 = <strong>0.1</strong>. 90% lost in one layer, and genuine neighbours pick up some fraud signal.</p>
+<p><strong>3. Topology imbalance:</strong> a labelled node central in its class spreads a clean signal; one near the boundary spreads a confusing one.</p>
+<p><strong>4. Balancing is not simple:</strong> a SMOTE node has no edges (Q31).</p>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Method</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Loss</td>
+<td>class weights, focal loss</td>
+</tr>
+<tr>
+<td>Sampling</td>
+<td>balanced seeds, careful neighbour choice</td>
+</tr>
+<tr>
+<td>Architecture</td>
+<td>separate self and neighbour features</td>
+</tr>
+<tr>
+<td>Graph</td>
+<td>synthesize nodes and edges</td>
+</tr>
+</tbody>
+</table>
+<p><strong>One line:</strong> "A minority node is also outvoted by its neighbours, so reweighting the loss alone isn't enough."</p>
+</details>
+<details class="question">
+<summary>Q28. What is homophily, and why care?</summary>
+<p><strong>Homophily:</strong> connected nodes tend to share a class; opposite is <strong>heterophily</strong>.</p>
+<p><strong>h = (edges joining same-class nodes) / |E|</strong>; h_fraud = (fraud neighbours of fraud nodes) / (all neighbours of fraud nodes).</p>
+<table>
+<thead>
+<tr>
+<th>Edge type</th>
+<th>Count</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>genuine — genuine</td>
+<td>970</td>
+</tr>
+<tr>
+<td>fraud — genuine</td>
+<td>27</td>
+</tr>
+<tr>
+<td>fraud — fraud</td>
+<td>3</td>
+</tr>
+</tbody>
+</table>
+<p>Overall h = <strong>0.97</strong>, but h_fraud = 6/33 ≈ <strong>0.18</strong>: most neighbours of fraud are genuine.</p>
+<p>High homophily: averaging helps. Low: it hurts. Measure <strong>per class</strong> with <strong>training labels only</strong>; if low, keep self features separate; compare with an MLP. <strong>Trap:</strong> low homophily doesn't mean a useless graph.</p>
+<p><strong>Discussion: "imbalanced sets like NPCI have high homophily but are still useless"</strong>
+<strong>Overall</strong> homophily is useless there, but the graph need not be.</p>
+<p>Random connections with fraud rate π give <strong>h = π² + (1 − π)²</strong> ≈ <strong>0.998</strong> at π = 0.001, with zero information.</p>
+<p>Look at <strong>lift = h_fraud / π</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>h_fraud</th>
+<th>π</th>
+<th>Lift</th>
+<th>Reading</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.001</td>
+<td>0.001</td>
+<td>1×</td>
+<td>no better than random</td>
+</tr>
+<tr>
+<td>0.18</td>
+<td>0.001</td>
+<td><strong>180×</strong></td>
+<td>very informative</td>
+</tr>
+</tbody>
+</table>
+<p>A plain GCN may still dilute it, so: separate self and neighbour features, use max or attention, add the count of known-fraud neighbours (<strong>only labels available at that time</strong>).</p>
+<p><strong>Interview line:</strong> "With heavy imbalance, overall homophily is inflated by the majority class, so I report per-class homophily against the base rate."</p>
+</details>
+<details class="question">
+<summary>Q29. What do you do under heterophily?</summary>
+<p>Stop assuming "my neighbours are like me". <strong>Symbols:</strong> n_i = 1-hop summary, m_i = 2-hop summary.</p>
+<table>
+<thead>
+<tr>
+<th>Idea</th>
+<th>How</th>
+<th>Model</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Keep self separate</td>
+<td>[h_i ‖ n_i]</td>
+<td>GraphSAGE, H2GCN</td>
+</tr>
+<tr>
+<td>Two hops</td>
+<td>[h_i ‖ n_i ‖ m_i]</td>
+<td>H2GCN, MixHop</td>
+</tr>
+<tr>
+<td>Differences</td>
+<td>h_i − h_j</td>
+<td>high-pass filters</td>
+</tr>
+<tr>
+<td>Negative weights</td>
+<td>α_ij from −1 to 1</td>
+<td>FAGCN, GPR-GNN (generalized PageRank)</td>
+</tr>
+<tr>
+<td>Filter neighbours</td>
+<td>drop unlike ones</td>
+<td>CARE-GNN</td>
+</tr>
+</tbody>
+</table>
+<p><strong>2 hops:</strong> mule A — victim — mule B: A's direct neighbour is genuine, its 2-hop neighbour is a mule. <strong>Differences:</strong> value 1 among 0s: neighbour mean 0 looks normal, own − mean = 1 stands out.</p>
+<p><strong>Order:</strong> MLP baseline, GraphSAGE, differences and 2-hop, specialized models. <strong>Trap:</strong> use several seeds; a tuned simple GNN often matches specialized ones.</p>
+</details>
+<details class="question">
+<summary>Q30. Which imbalance methods are specific to graphs?</summary>
+<p>They change which nodes and edges the model learns from, not just the loss.</p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Idea</th>
+<th>Fixes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GraphSMOTE</td>
+<td>synthetic minority nodes and edges</td>
+<td>too few minority nodes</td>
+</tr>
+<tr>
+<td>PC-GNN (pick and choose)</td>
+<td>balanced node sampling, useful neighbours</td>
+<td>majority domination</td>
+</tr>
+<tr>
+<td>CARE-GNN (camouflage-resistant)</td>
+<td>drop dissimilar neighbours</td>
+<td>camouflage</td>
+</tr>
+<tr>
+<td>ReNode</td>
+<td>reweight labelled nodes by position</td>
+<td>topology imbalance</td>
+</tr>
+</tbody>
+</table>
+<p><strong>GraphSMOTE:</strong> embed with a GNN; h_new = h_i + δ(h_j − h_i), δ random in [0, 1]; an edge predictor connects it; train the classifier.
+<strong>PC-GNN:</strong> samples rare and sparsely connected nodes more often; a distance function chooses neighbours.
+<strong>CARE-GNN:</strong> keeps the most similar fraction of neighbours; reinforcement learning tunes the fraction per relation.
+<strong>ReNode:</strong> lower weight near class boundaries.</p>
+<p>Try weighted loss, balanced seeds and separate self weights first; judge on <strong>precision-recall</strong> at the real fraud rate.</p>
+<p><strong>Discussion: how does PC-GNN pick neighbours?</strong>
+It keeps neighbours whose <strong>predicted fraud probability is close</strong> to the centre node's.</p>
+<p><strong>Symbols:</strong> v = centre, u = candidate, U = learned weight row, p_v = σ(U h_v), D(v,u) = |p_v − p_u|.</p>
+<ol>
+<li>A small classifier, trained on labelled nodes alongside the GNN, scores every node.</li>
+<li>Sort real neighbours by D and keep the closest, per relation.</li>
+<li><strong>Training only:</strong> a known-fraud v can borrow other <strong>labelled fraud</strong> nodes with small D, even with no edge.</li>
+</ol>
+<p>Centre fraud, p_v = 0.8:</p>
+<table>
+<thead>
+<tr>
+<th>Node</th>
+<th>Connected?</th>
+<th>p_u</th>
+<th>D</th>
+<th>Kept?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>a</td>
+<td>yes</td>
+<td>0.7</td>
+<td>0.1</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>b</td>
+<td>yes</td>
+<td>0.6</td>
+<td>0.2</td>
+<td>yes</td>
+</tr>
+<tr>
+<td>c</td>
+<td>yes</td>
+<td>0.1</td>
+<td>0.7</td>
+<td>no</td>
+</tr>
+<tr>
+<td>d</td>
+<td>yes</td>
+<td>0.05</td>
+<td>0.75</td>
+<td>no</td>
+</tr>
+<tr>
+<td>e (known fraud)</td>
+<td><strong>no</strong></td>
+<td>0.82</td>
+<td>0.02</td>
+<td><strong>added</strong></td>
+</tr>
+</tbody>
+</table>
+<p>At test time there is no borrowing. A wrong p drops useful neighbours, and similarity filtering can remove informative unlike ones (a mule's victims).</p>
+<p><strong>Discussion: leakage in PC-GNN</strong>
+Borrowing uses <strong>labels to build the graph</strong>. Safe only if borrowed frauds are from the <strong>training set</strong>, only <strong>training</strong> centres borrow, and test-time filtering uses <strong>predicted</strong> p.</p>
+<table>
+<thead>
+<tr>
+<th>Mistake</th>
+<th>Why it leaks</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Borrowing validation or test frauds</td>
+<td>their labels shape the graph</td>
+</tr>
+<tr>
+<td>Using v's true label at test</td>
+<td>it is the answer</td>
+</tr>
+<tr>
+<td>Training the small classifier on all labels</td>
+<td>p encodes test labels</td>
+</tr>
+<tr>
+<td>Borrowing frauds confirmed later</td>
+<td>uses the future</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Payments:</strong> labels arrive late. A 1 March transaction may be confirmed on 20 March; on 5 March that label did not exist. Filter by <strong>label confirmation time</strong>.</p>
+<p>Side effect (not leakage): training fraud nodes get easy fraud neighbours that test nodes won't, a <strong>train-test mismatch</strong>. If removing the borrowing drops validation sharply, investigate.</p>
+</details>
+<details class="question">
+<summary>Q31. Why is plain SMOTE not enough on a graph?</summary>
+<p>SMOTE (synthetic minority oversampling technique) makes features but <strong>no edges</strong>.</p>
+<p><strong>x_new = x_i + δ(x_j − x_i)</strong>. i = (2, 10), j = (4, 20), δ = 0.5 gives <strong>(3, 15)</strong>.</p>
+<div class="highlight"><pre><span></span><code>real fraud:       B ── i ── C      (has a neighbourhood)
+synthetic fraud:        new         (isolated)
+</code></pre></div>
+<p>The new node gets nothing from aggregation, the model may learn "isolated = fraud", and it sends no messages. Copying the parent's edges is arbitrary, repeats structure and inflates degrees.</p>
+<p><strong>GraphSMOTE:</strong> interpolate in <strong>embedding space</strong>, train an edge predictor e_new,u = σ(h_newᵀ S h_u) (S learned), connect where high. <strong>Trap:</strong> generate only from training frauds; never put synthetic nodes in validation or test.</p>
+</details>
+<h2 id="f-practical-and-code">F. Practical and code<a class="headerlink" href="#f-practical-and-code" title="Permanent link">&para;</a></h2>
+<details class="question">
+<summary>Q32. Weighted loss for node classification.</summary>
+<p><strong>Symbols:</strong> z_i = logit, p_i = σ(z_i), y_i = label, w = fraud weight.</p>
+<p><strong>L = −mean[ w y_i ln p_i + (1 − y_i) ln(1 − p_i) ]</strong>, commonly w = genuine / fraud.</p>
+<div class="highlight"><pre><span></span><code><span class="n">out</span> <span class="o">=</span> <span class="n">model</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">data</span><span class="o">.</span><span class="n">edge_index</span><span class="p">)</span><span class="o">.</span><span class="n">squeeze</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>    <span class="c1"># one logit per node</span>
+
+<span class="n">y_train</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">y</span><span class="p">[</span><span class="n">data</span><span class="o">.</span><span class="n">train_mask</span><span class="p">]</span><span class="o">.</span><span class="n">float</span><span class="p">()</span>
+<span class="n">pos</span> <span class="o">=</span> <span class="n">y_train</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
+<span class="n">neg</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">y_train</span><span class="p">)</span> <span class="o">-</span> <span class="n">pos</span>
+
+<span class="n">loss_fn</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">nn</span><span class="o">.</span><span class="n">BCEWithLogitsLoss</span><span class="p">(</span><span class="n">pos_weight</span><span class="o">=</span><span class="n">neg</span> <span class="o">/</span> <span class="n">pos</span><span class="p">)</span>
+<span class="n">loss</span> <span class="o">=</span> <span class="n">loss_fn</span><span class="p">(</span><span class="n">out</span><span class="p">[</span><span class="n">data</span><span class="o">.</span><span class="n">train_mask</span><span class="p">],</span> <span class="n">y_train</span><span class="p">)</span>
+<span class="n">loss</span><span class="o">.</span><span class="n">backward</span><span class="p">()</span>
+</code></pre></div>
+<p>BCE = binary cross-entropy; <code>squeeze(1)</code> turns [N, 1] into [N].</p>
+<p>990 genuine and 10 fraud gives w = 99, equal total weight. All nodes pass messages; only training nodes enter the loss. Compute w from training labels, pass logits, and if 99 is unstable try √(neg/pos) ≈ 10.</p>
+<p><strong>Calibration:</strong> logit_true ≈ z − ln w. With w = 99 and p = 0.5, corrected ≈ 1%. Verify on a calibration set.</p>
+</details>
+<details class="question">
+<summary>Q33. GCN step from scratch, without vectorisation.</summary>
+<p><strong>h_i' = Σ_j x_j / √(d_i d_j)</strong>, over neighbours and itself.</p>
+<p><strong>Symbols:</strong> X = [N, F] feature matrix (N nodes, F features), H = output, d_i = degree with self-loop.</p>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">gcn_step</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">edges</span><span class="p">):</span>
+    <span class="n">N</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">X</span><span class="p">)</span>       <span class="c1"># number of nodes (rows of X)</span>
+    <span class="n">F</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">X</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>    <span class="c1"># features per node (columns of X)</span>
+
+    <span class="c1"># every node is its own neighbour (self-loop)</span>
+    <span class="n">neighbours</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">N</span><span class="p">):</span>
+        <span class="n">neighbours</span><span class="o">.</span><span class="n">append</span><span class="p">([</span><span class="n">i</span><span class="p">])</span>
+
+    <span class="k">for</span> <span class="n">u</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">edges</span><span class="p">:</span>
+        <span class="n">neighbours</span><span class="p">[</span><span class="n">u</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">v</span><span class="p">)</span>
+        <span class="n">neighbours</span><span class="p">[</span><span class="n">v</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">u</span><span class="p">)</span>
+
+    <span class="n">H</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">N</span><span class="p">):</span>
+        <span class="n">h</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="n">F</span>
+        <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="n">neighbours</span><span class="p">[</span><span class="n">i</span><span class="p">]:</span>
+            <span class="n">di</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">neighbours</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
+            <span class="n">dj</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">neighbours</span><span class="p">[</span><span class="n">j</span><span class="p">])</span>
+            <span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">F</span><span class="p">):</span>
+                <span class="n">h</span><span class="p">[</span><span class="n">f</span><span class="p">]</span> <span class="o">=</span> <span class="n">h</span><span class="p">[</span><span class="n">f</span><span class="p">]</span> <span class="o">+</span> <span class="n">X</span><span class="p">[</span><span class="n">j</span><span class="p">][</span><span class="n">f</span><span class="p">]</span> <span class="o">/</span> <span class="n">math</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">di</span> <span class="o">*</span> <span class="n">dj</span><span class="p">)</span>
+        <span class="n">H</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">h</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">H</span>
+
+<span class="n">X</span> <span class="o">=</span> <span class="p">[[</span><span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="p">[</span><span class="mi">3</span><span class="p">]]</span>          <span class="c1"># shape [3, 1]</span>
+<span class="n">edges</span> <span class="o">=</span> <span class="p">[[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">]]</span>     <span class="c1"># path 0 - 1 - 2, each edge listed once</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">gcn_step</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">edges</span><span class="p">))</span>    <span class="c1"># about [[1.32], [2.3], [2.32]]</span>
+</code></pre></div>
+<p>Results go into a new list so all nodes use old values. Time O(N + E). A real layer also multiplies by W and applies an activation. <strong>GraphSAGE mean follow-up:</strong> exclude i, average neighbours, then w_self × h_i + w_neigh × mean.</p>
+<p><strong>Discussion: what is the neighbours list, and what is len(X)?</strong>
+<code>neighbours.append([i])</code> gives each node its own list starting with <strong>itself</strong>. We store node <strong>numbers</strong>, not values.</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>neighbours</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>i = 0, 1, 2</td>
+<td>[[0], [1], [2]]</td>
+</tr>
+<tr>
+<td>edge (0, 1)</td>
+<td>[[0, 1], [1, 0], [2]]</td>
+</tr>
+<tr>
+<td>edge (1, 2)</td>
+<td>[[0, 1], [1, 0, 2], [2, 1]]</td>
+</tr>
+</tbody>
+</table>
+<p>The number looks up both the value X[j] and the degree len(neighbours[j]).</p>
+<p><code>len(X)</code> counts <strong>rows</strong>, so it is the number of nodes N; <code>len(X[0])</code> is features per node F. Every node needs a row, even one with no edges.</p>
+<p><strong>Discussion: if edges are already undirected, is one append enough?</strong>
+<strong>Yes, using the v line:</strong></p>
+<div class="highlight"><pre><span></span><code><span class="k">for</span> <span class="n">u</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">edges</span><span class="p">:</span>
+    <span class="n">neighbours</span><span class="p">[</span><span class="n">v</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">u</span><span class="p">)</span>    <span class="c1"># v receives from u</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Edge list</th>
+<th>Meaning</th>
+<th>Code</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>each undirected edge once</td>
+<td>undirected</td>
+<td>append both ways</td>
+</tr>
+<tr>
+<td>both directions listed</td>
+<td>undirected</td>
+<td>append u to neighbours[v] only</td>
+</tr>
+<tr>
+<td>one direction</td>
+<td>directed</td>
+<td>append u to neighbours[v] only</td>
+</tr>
+</tbody>
+</table>
+<p>If both directions are listed and you append both ways, <code>[[0,1],[1,0]]</code> gives neighbours[0] = [0, 1, 1]: node 1 counted twice. For directed graphs the degree then means in-degree plus self-loop. In PyG, <code>data.is_undirected()</code> tells you which case you have. Saying your assumption aloud scores well in an interview.</p>
+</details>
+<details class="question">
+<summary>Q34. What does <code>edge_index</code> look like?</summary>
+<p>Shape <strong>[2, E]</strong>: row 0 sources, row 1 targets, one column per edge.</p>
+<div class="highlight"><pre><span></span><code><span class="n">edge_index</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span>     <span class="c1"># sources</span>
+                           <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">]])</span>    <span class="c1"># targets: path 0 - 1 - 2</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code><span class="n">pairs</span> <span class="o">=</span> <span class="p">[[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">]]</span>
+<span class="n">edge_index</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">(</span><span class="n">pairs</span><span class="p">)</span><span class="o">.</span><span class="n">t</span><span class="p">()</span><span class="o">.</span><span class="n">contiguous</span><span class="p">()</span>   <span class="c1"># [E, 2] -&gt; [2, E]</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">torch_geometric.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">to_undirected</span>
+<span class="n">edge_index</span> <span class="o">=</span> <span class="n">to_undirected</span><span class="p">(</span><span class="n">edge_index</span><span class="p">)</span>              <span class="c1"># E goes from 2 to 4</span>
+</code></pre></div>
+<p>Type <code>torch.long</code>; indices 0 to N − 1; map raw account IDs first; <code>edge_attr</code> is [E, features] in the same order.</p>
+<p><strong>Traps:</strong> passing [E, 2]; <code>to_undirected</code> erases who-paid-whom; pass <code>edge_attr</code> to it too.</p>
+</details>
+<details class="question">
+<summary>Q35. Why not store the dense adjacency matrix?</summary>
+<p>It needs N² entries, nearly all zeros. N = 10⁶, E = 10⁷:</p>
+<table>
+<thead>
+<tr>
+<th>Format</th>
+<th>Calculation</th>
+<th>Memory</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dense floats</td>
+<td>10¹² × 4 bytes</td>
+<td><strong>4 TB</strong></td>
+</tr>
+<tr>
+<td><code>edge_index</code></td>
+<td>2 × 10⁷ × 8 bytes</td>
+<td><strong>160 MB</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Formats:</strong> COO (coordinate list, <code>edge_index</code>) for building; CSR (compressed sparse row) for fast "neighbours of i".</p>
+<p>Path 0 — 1 — 2: <code>col = [1, 0, 2, 1]</code>, <code>rowptr = [0, 1, 3, 4]</code>; node 1's neighbours are <code>col[1:3]</code> = [0, 2].</p>
+<p>Dense is fine for small molecules. <strong>Trap:</strong> features and embeddings often use more memory (10⁶ × 128 floats = 512 MB per layer).</p>
+</details>
+<details class="question">
+<summary>Q36. Two-layer GCN in PyG.</summary>
+<div class="highlight"><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">torch.nn.functional</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">F</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">torch_geometric.nn</span><span class="w"> </span><span class="kn">import</span> <span class="n">GCNConv</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">GCN</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">nn</span><span class="o">.</span><span class="n">Module</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">num_features</span><span class="p">,</span> <span class="n">hidden</span><span class="p">,</span> <span class="n">num_classes</span><span class="p">):</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">conv1</span> <span class="o">=</span> <span class="n">GCNConv</span><span class="p">(</span><span class="n">num_features</span><span class="p">,</span> <span class="n">hidden</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">conv2</span> <span class="o">=</span> <span class="n">GCNConv</span><span class="p">(</span><span class="n">hidden</span><span class="p">,</span> <span class="n">num_classes</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">forward</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">edge_index</span><span class="p">):</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">conv1</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">edge_index</span><span class="p">)</span>     <span class="c1"># [N, hidden]</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="n">F</span><span class="o">.</span><span class="n">relu</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="n">F</span><span class="o">.</span><span class="n">dropout</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">p</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">training</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">training</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">conv2</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">edge_index</span><span class="p">)</span>  <span class="c1"># [N, num_classes]</span>
+
+<span class="n">X</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
+<span class="n">edge_index</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">]])</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">GCN</span><span class="p">(</span><span class="n">num_features</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">hidden</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">num_classes</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">model</span><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">edge_index</span><span class="p">)</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>    <span class="c1"># torch.Size([3, 2])</span>
+</code></pre></div>
+<p>(<code>F</code> in code is PyTorch's functions module.)</p>
+<table>
+<thead>
+<tr>
+<th>Line</th>
+<th>Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>super().__init__()</code></td>
+<td>registers layers</td>
+</tr>
+<tr>
+<td><code>relu</code> between layers</td>
+<td>otherwise two layers collapse to one linear step</td>
+</tr>
+<tr>
+<td><code>training=self.training</code></td>
+<td>dropout off in eval</td>
+</tr>
+<tr>
+<td>no final activation</td>
+<td>loss expects raw scores</td>
+</tr>
+</tbody>
+</table>
+<p>Parameters: conv1 4×8+8 = 40, conv2 8×2+2 = 18. <strong>Trap:</strong> <code>GCNConv</code> adds self-loops and normalizes by default.</p>
+</details>
+<details class="question">
+<summary>Q37. In a <code>NeighborLoader</code> mini-batch, where do you compute the loss?</summary>
+<p><strong>Only on the seed nodes</strong>, which come <strong>first</strong> in the batch.</p>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">torch_geometric.loader</span><span class="w"> </span><span class="kn">import</span> <span class="n">NeighborLoader</span>
+
+<span class="n">loader</span> <span class="o">=</span> <span class="n">NeighborLoader</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">num_neighbors</span><span class="o">=</span><span class="p">[</span><span class="mi">10</span><span class="p">,</span> <span class="mi">5</span><span class="p">],</span> <span class="n">batch_size</span><span class="o">=</span><span class="mi">1024</span><span class="p">,</span>
+                        <span class="n">input_nodes</span><span class="o">=</span><span class="n">data</span><span class="o">.</span><span class="n">train_mask</span><span class="p">,</span> <span class="n">shuffle</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+<span class="k">for</span> <span class="n">batch</span> <span class="ow">in</span> <span class="n">loader</span><span class="p">:</span>
+    <span class="n">optimizer</span><span class="o">.</span><span class="n">zero_grad</span><span class="p">()</span>
+    <span class="n">out</span> <span class="o">=</span> <span class="n">model</span><span class="p">(</span><span class="n">batch</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">batch</span><span class="o">.</span><span class="n">edge_index</span><span class="p">)</span>
+    <span class="n">out</span> <span class="o">=</span> <span class="n">out</span><span class="p">[:</span><span class="n">batch</span><span class="o">.</span><span class="n">batch_size</span><span class="p">]</span>          <span class="c1"># seeds only</span>
+    <span class="n">y</span> <span class="o">=</span> <span class="n">batch</span><span class="o">.</span><span class="n">y</span><span class="p">[:</span><span class="n">batch</span><span class="o">.</span><span class="n">batch_size</span><span class="p">]</span>
+    <span class="n">loss</span> <span class="o">=</span> <span class="n">F</span><span class="o">.</span><span class="n">cross_entropy</span><span class="p">(</span><span class="n">out</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span>
+    <span class="n">loss</span><span class="o">.</span><span class="n">backward</span><span class="p">()</span>
+    <span class="n">optimizer</span><span class="o">.</span><span class="n">step</span><span class="p">()</span>
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>batch nodes:  [ seeds | hop-1 neighbours | hop-2 neighbours ]
+                ^ loss     context only
+</code></pre></div>
+<p>Other nodes have <strong>incomplete</strong> neighbourhoods and may belong to validation or test. <code>batch.batch_size</code> = number of seeds, <code>batch.n_id</code> = original IDs, <code>batch.edge_index</code> uses local indices. Save predictions with <code>preds[batch.n_id[:batch.batch_size]] = out</code>. Use one <code>num_neighbors</code> entry per layer.</p>
+<p><strong>What is in a batch.</strong> If <code>batch_size</code> is 1,000, those 1,000 are seeds. Their sampled neighbours are loaded <strong>in addition</strong>, but only the 1,000 enter the loss.</p>
+<table>
+<thead>
+<tr>
+<th><code>num_neighbors</code></th>
+<th>Loaded at most</th>
+<th>In loss</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>[10]</code></td>
+<td>11,000</td>
+<td>1,000</td>
+</tr>
+<tr>
+<td><code>[10, 5]</code></td>
+<td>61,000</td>
+<td>1,000</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Neighbour features flow into seeds, so gradients pass through them into the shared weights.</li>
+<li>You get <strong>up to</strong> that many, random by default, not the "nearest".</li>
+<li>Only incoming neighbours (source → target) by default.</li>
+<li>A neighbour here can be a seed in another batch.</li>
+</ul>
+<p><strong>Discussion: what does NeighborLoader do?</strong>
+It cuts a big graph into mini-batches of target nodes plus sampled neighbours: PyG's <code>DataLoader</code> for one large graph. Plain row batching would cut the edges.</p>
+<p><code>num_neighbors=[2, 1]</code>, seed 0 linked to 1 to 5: hop 1 picks 1 and 4; hop 2 picks 7 (for 1) and 9 (for 4). Batch = [0, 1, 4, 7, 9], so <code>n_id</code> shows local node 2 is original node 4. Needs <code>pyg-lib</code> or <code>torch-sparse</code>.</p>
+<p><strong>Discussion: doesn't cutting the graph hurt fidelity?</strong>
+<strong>Yes, somewhat.</strong> Each batch is an approximation. With k = 1,000 neighbours, 1 fraud and s = 10 samples, the fraud neighbour is picked with probability s/k = <strong>1%</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Affected</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mean</td>
+<td>right on average, noisy</td>
+</tr>
+<tr>
+<td>Sum</td>
+<td>true count lost</td>
+</tr>
+<tr>
+<td>Max</td>
+<td>often misses the rare extreme</td>
+</tr>
+<tr>
+<td>GCN degrees</td>
+<td>computed on the subgraph</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Limit the damage:</strong> bigger samples (especially hop 1), sample recent or important edges, store true degree as a feature (from past data), use all neighbours at inference (<code>[-1, -1]</code>), or Cluster-GCN. Different samples each epoch cover more over time. <strong>Check:</strong> compare precision-recall for [5,5], [15,10] and all.</p>
+</details>
+<details class="question">
+<summary>Q38. Your validation score is suspiciously high. What leakage do you check?</summary>
+<p><strong>Symbols:</strong> t = time of the transaction scored.</p>
+<table>
+<thead>
+<tr>
+<th>Leak</th>
+<th>Example</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Future edges</td>
+<td>20 March payments when scoring 5 March</td>
+<td>only edges before t</td>
+</tr>
+<tr>
+<td>Future features</td>
+<td>"total this month"</td>
+<td>compute as of t</td>
+</tr>
+<tr>
+<td>Labels as features</td>
+<td>fraud-neighbour count from test labels</td>
+<td>labels known by t</td>
+</tr>
+<tr>
+<td>Target edge visible</td>
+<td>used while predicting it</td>
+<td>remove it</td>
+</tr>
+<tr>
+<td>Transductive split</td>
+<td>test nodes connected in training</td>
+<td>evaluate inductively</td>
+</tr>
+<tr>
+<td>Linked entities split</td>
+<td>one ring in train and test</td>
+<td>split by time or ring</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The graph-specific one:</strong> a node's own label can return through a neighbour (A's label feeds B's count, B messages A). Don't let a seed's label reach it.</p>
+<p><strong>Detect:</strong> strict time split, drop suspect features one at a time, check newest edge &lt; t, compare with live.</p>
+<div class="highlight"><pre><span></span><code><span class="k">assert</span> <span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">edge_time</span><span class="p">[</span><span class="n">data</span><span class="o">.</span><span class="n">train_edge_mask</span><span class="p">]</span> <span class="o">&lt;</span> <span class="n">cutoff</span><span class="p">)</span><span class="o">.</span><span class="n">all</span><span class="p">()</span>
+</code></pre></div>
+<p>(your own timestamps, mask and cutoff).</p>
+</details>
+<details class="question">
+<summary>Q39. Your GNN does no better than XGBoost. What next?</summary>
+<p><strong>1. Baseline ladder</strong> (PR-AUC = area under the precision-recall curve):</p>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>If just as good</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MLP on features X</td>
+<td>GNN isn't using edges</td>
+</tr>
+<tr>
+<td>XGBoost on X</td>
+<td>the bar for features</td>
+</tr>
+<tr>
+<td>XGBoost on X + degree, neighbour averages</td>
+<td>edges help, simply</td>
+</tr>
+<tr>
+<td>GNN</td>
+<td>must beat the row above</td>
+</tr>
+</tbody>
+</table>
+<p><strong>2. Check the graph:</strong> h_fraud well above π? Are edges meaningful ("same device" strong, "same city" noisy)? Isolated nodes?
+<strong>3. Fix the model:</strong> separate self features, 2 layers, edge features and reverse direction, handle imbalance.
+<strong>4. Combine:</strong> feed [X ‖ h] (GNN vectors) into XGBoost, using only data available at prediction time.
+<strong>5. Compare fairly:</strong> same splits, tuning effort, several seeds, PR-AUC with spread.</p>
+<p>"If it still doesn't beat XGBoost with graph features, I'd ship XGBoost: cheaper to serve, easier to explain."</p>
+</details>
+<details class="question">
+<summary>Q40. Loss is falling but every node is predicted genuine. Debug.</summary>
+<p><strong>Why loss can fall anyway:</strong> predicting p ≈ π for everyone already gives a low loss: about 0.0079 at π = 0.001, against 0.69 for p = 0.5.</p>
+<ol>
+<li><strong>Only the threshold?</strong> If fraud gets 0.05 and genuine 0.001, a 0.5 cut-off predicts all genuine but ranking is good. Check PR-AUC first.</li>
+<li><strong>Data and labels:</strong></li>
+</ol>
+<div class="highlight"><pre><span></span><code><span class="nb">print</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">y</span><span class="p">[</span><span class="n">data</span><span class="o">.</span><span class="n">train_mask</span><span class="p">]</span><span class="o">.</span><span class="n">bincount</span><span class="p">())</span>   <span class="c1"># fraud present?</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">edge_index</span><span class="o">.</span><span class="n">max</span><span class="p">(),</span> <span class="n">data</span><span class="o">.</span><span class="n">num_nodes</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">isnan</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">x</span><span class="p">)</span><span class="o">.</span><span class="n">any</span><span class="p">())</span>
+</code></pre></div>
+<ol>
+<li><strong>Overfit a tiny set:</strong> 10 fraud + 10 genuine, dropout off. If it fails, suspect a bug.</li>
+<li><strong>Features</strong> scaled? Huge amounts swamp everything.</li>
+<li><strong>Imbalance:</strong> <code>pos_weight</code> or balanced seeds, then recalibrate.</li>
+<li><strong>Graph:</strong> if an MLP finds fraud and the GNN doesn't, neighbours are washing out the signal.</li>
+</ol>
+<p><strong>One line:</strong> "I check ranking metrics first, then overfit a tiny balanced set, and only then treat it as imbalance."</p>
+</details>
+<p><strong>The five to know cold:</strong> 2, 5, 16, 27, 38.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.top", "search.suggest", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.min.js"></script>
+      
+        <script src="../../javascripts/ab-testing.js"></script>
+      
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+      
+        <script src="../../javascripts/classic-ml.js"></script>
+      
+        <script src="../../javascripts/deep-learning.js"></script>
+      
+        <script src="../../javascripts/probability-basics.js"></script>
+      
+        <script src="../../javascripts/transformers-illustrated.js"></script>
+      
+        <script src="../../javascripts/gcn-fraud.js"></script>
+      
+    
+  </body>
+</html>
